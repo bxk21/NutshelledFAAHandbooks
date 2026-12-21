@@ -1,0 +1,7 @@
+[
+  {
+    "why": "V<sub>MC</sub> and VMC read the same once Nutshell drops markup and case, so a link could never reach the second. Qualify the speed with its definition's first words.",
+    "find": "### V<sub>MC</sub>\n",
+    "replace": "### V<sub>MC</sub> (minimum control airspeed)\n"
+  }
+]

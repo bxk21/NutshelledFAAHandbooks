@@ -1,0 +1,29 @@
+{
+  "phak": {
+    "title": "Pilot's Handbook of Aeronautical Knowledge",
+    "shortTitle": "PHAK",
+    "edition": "FAA-H-8083-25C",
+    "page": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+    "fullPdf": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf",
+    "profile": "faa-2col",
+    "parts": [
+      {
+        "slug": "04-principles-of-flight",
+        "kind": "chapter",
+        "chapter": 4,
+        "title": "Principles of Flight",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/06_phak_ch4_0.pdf",
+        "sha256": "ec455bdbf28ef33f70dc8e0a339aa482c35b09137b13b43b8a96d62f41bfcbce",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "glossary",
+        "kind": "glossary",
+        "title": "Glossary",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf",
+        "sha256": "210d7cebd33f4094af682b49cb83a93505bebfe3d22e7db4de25dbdaa5476140",
+        "retrieved": "2026-12-22"
+      }
+    ]
+  }
+}

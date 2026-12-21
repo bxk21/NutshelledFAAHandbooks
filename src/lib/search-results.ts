@@ -1,0 +1,121 @@
+// Renders search hits into #search-results, a plain element outside Preact.
+// Nutshell rewrites the links it converts and inserts bubbles beside them, so
+// it must never touch DOM that Preact also diffs; Preact owns only the form.
+//
+// Re-rendering on every keystroke follows three rules (see docs/risks.md):
+// 1. Never call Nutshell.start() again: it would re-cache this page's HTML as
+//    the results list (breaking links back into the chapter), reset the count
+//    of open bubbles, and add another copy of Nutshell's stylesheet.
+// 2. Keep each hit's element while it is still in the results, so a bubble the
+//    reader opened stays open as they keep typing. Only new elements are
+//    passed to Nutshell.convertLinksToExpandables().
+// 3. Close a hit's open bubbles before removing it, or Nutshell's count of
+//    open bubbles stays high and "close all" shows with nothing open.
+import { sectionHash } from './nutshell-match.mjs';
+import type { PagefindResultData, PagefindSubResult } from './pagefind';
+
+export interface Hit {
+  key: string;
+  title: string;
+  /** Page URL plus a Nutshell heading hash: opens the section in place. */
+  nutshellHref: string;
+  /** Plain URL of the heading in its chapter. */
+  pageHref: string;
+  source: string;
+  excerpt: string;
+}
+
+/** Pagefind indexes dist/phak/glossary.html; the site serves /phak/glossary. */
+const cleanUrl = (url: string) => url.replace(/\.html(?=#|$)/, '');
+
+const score = (sub: PagefindSubResult) => (sub.weighted_locations ?? []).reduce((sum, l) => sum + l.balanced_score, 0);
+
+/** Pages keep Pagefind's order; within a page, Pagefind lists sections in page order, so rank them. */
+export function hitsFrom(pages: PagefindResultData[], perPage = 3): Hit[] {
+  const hits: Hit[] = [];
+  for (const page of pages) {
+    const pageUrl = cleanUrl(page.url).split('#')[0];
+    const pageTitle = page.meta.title ?? pageUrl;
+    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
+    for (const sub of subs.slice(0, perPage)) {
+      hits.push({
+        key: cleanUrl(sub.url),
+        title: sub.title,
+        nutshellHref: `${pageUrl}${sectionHash(sub.title)}`,
+        pageHref: cleanUrl(sub.url),
+        source: sub.title === pageTitle ? pageTitle : `${pageTitle} › ${sub.title}`,
+        excerpt: sub.excerpt,
+      });
+    }
+  }
+  return hits;
+}
+
+interface HitParts {
+  source: HTMLElement;
+  excerpt: HTMLElement;
+}
+const partsOf = new WeakMap<HTMLElement, HitParts>();
+
+function createHit(hit: Hit): HTMLElement {
+  const el = document.createElement('article');
+  el.className = 'result result-hit';
+  el.dataset.key = hit.key;
+  const source = document.createElement('p');
+  source.className = 'result-source';
+  const title = document.createElement('p');
+  const link = document.createElement('a');
+  link.href = hit.nutshellHref;
+  link.textContent = `:${hit.title}`;
+  title.append(link);
+  const excerpt = document.createElement('p');
+  excerpt.className = 'excerpt';
+  const open = document.createElement('a');
+  open.className = 'open-in-chapter';
+  open.href = hit.pageHref;
+  open.textContent = 'Open in chapter →';
+  el.append(source, title, excerpt, open);
+  partsOf.set(el, { source, excerpt });
+  return el;
+}
+
+function fillHit(el: HTMLElement, hit: Hit) {
+  const parts = partsOf.get(el);
+  if (!parts) return;
+  parts.source.textContent = hit.source;
+  // Pagefind builds excerpts from indexed text, escaped, with <mark> around matches.
+  parts.excerpt.innerHTML = hit.excerpt;
+}
+
+export function closeBubblesIn(el: Element) {
+  for (const ex of el.querySelectorAll<NutshellExpandable>('.nutshell-expandable')) {
+    if (ex.isOpen && !ex.parentElement?.closest('.nutshell-bubble')) ex.close();
+  }
+}
+
+export function renderHits(container: HTMLElement, list: HTMLElement, hits: Hit[]) {
+  const existing = new Map<string, HTMLElement>();
+  for (const el of list.querySelectorAll<HTMLElement>(':scope > .result-hit')) existing.set(el.dataset.key ?? '', el);
+
+  const wanted = new Set(hits.map((h) => h.key));
+  for (const [key, el] of existing) {
+    if (!wanted.has(key)) {
+      closeBubblesIn(el);
+      el.remove();
+      existing.delete(key);
+    }
+  }
+
+  let previous: Element | null = null;
+  for (const hit of hits) {
+    let el = existing.get(hit.key);
+    const isNew = !el;
+    el ??= createHit(hit);
+    fillHit(el, hit);
+    const expected: Element | null = previous ? previous.nextElementSibling : list.firstElementChild;
+    if (expected !== el) list.insertBefore(el, expected);
+    if (isNew) Nutshell.convertLinksToExpandables(el);
+    previous = el;
+  }
+  container.hidden = false;
+}

@@ -1,0 +1,40 @@
+{
+  "name": "nutshelled-faa-handbooks",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "predev": "node scripts/build-vendor.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/build-vendor.mjs",
+    "build": "astro build --force && node scripts/check-headings.mjs dist && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:headings": "node scripts/check-headings.mjs dist",
+    "fetch:pdfs": "node tools/fetch-pdfs.mjs",
+    "convert": "node tools/convert/convert.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "test:e2e": "playwright test --grep-invert @screens",
+    "screenshots": "playwright test --grep @screens"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/preact": "^6.1.7",
+    "astro": "^7.5.2",
+    "pagefind": "^1.6.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@napi-rs/canvas": "^1.2.1",
+    "@opendocsg/pdf2md": "^0.4.1",
+    "@playwright/test": "^1.66.1",
+    "linkedom": "^0.18.15",
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6",
+    "terser": "^5.51.4",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import handbooks from '../../../sources/handbooks.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('handbooks');
+  return entries.map((entry) => {
+    const [handbook, part] = entry.id.split('/');
+    return { params: { handbook, part }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const book = handbooks[entry.data.handbook as keyof typeof handbooks];
+const letters = entry.data.kind === 'glossary' ? headings.filter((h) => h.depth === 2) : [];
+const heading = entry.data.kind === 'glossary' ? `${book.shortTitle} Glossary` : `Chapter ${entry.data.chapter}: ${entry.data.title}`;
+---
+<Base title={heading} description={`${book.title}, ${entry.data.edition}`}>
+  <article data-pagefind-body data-pagefind-filter={`handbook:${book.shortTitle}`}>
+    <h1 data-pagefind-meta="title">{heading}</h1>
+    <p class="article-meta">
+      {book.title} ({entry.data.edition}){entry.data.pages && `, pages ${entry.data.pages}`}.
+      <a href={entry.data.source}>FAA PDF</a>
+    </p>
+    {letters.length > 0 && (
+      <nav aria-label="Letters" data-pagefind-ignore>
+        <ul class="glossary-letters">
+          {letters.map((l) => <li><a href={`#${l.slug}`}>{l.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <Content />
+  </article>
+</Base>

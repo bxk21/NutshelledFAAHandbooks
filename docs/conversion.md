@@ -1,0 +1,63 @@
+# Converting a handbook part
+
+Conversion runs once per PDF on a developer machine, and its output is committed. Deploys never run it.
+
+```sh
+npm run fetch:pdfs                                  # downloads every PDF in sources/handbooks.json, checks its sha256
+npm run convert -- phak 04-principles-of-flight     # writes src/content/handbooks/phak/… and public/figures/phak/…
+git diff                                            # the review of a reconversion
+npm run build                                       # fails on a repeated heading or a Nutshell link that resolves nowhere
+```
+
+Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not committed). It lists what a diff cannot show:
+
+- every figure, with its crop method, size and whether a credit line was found next to it (a credited figure may not be public domain, so check it before publishing);
+- text that landed neither in the reading flow nor in a figure;
+- line-end hyphens that were kept, so each can be checked as a real hyphen;
+- the hand fixes applied.
+
+## Adding a part
+
+1. Add it to `sources/handbooks.json`, with its PDF URL. Leave `sha256` empty for the first `fetch:pdfs`, then paste in the hash it prints.
+2. Convert it, read the review file, and look at every figure.
+3. Build. Fix anything `check-headings` reports (see below).
+
+The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout: font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A handbook with another layout needs its own profile.
+
+## Hand fixes
+
+A correction to the converted text goes in `sources/fixes/<handbook>/<slug>.json`, never into the Markdown, so it survives reconversion:
+
+```json
+[{ "why": "…", "find": "### V<sub>MC</sub>\n", "replace": "### V<sub>MC</sub> (minimum control airspeed)\n" }]
+```
+
+The converter stops if a `find` matches anything other than exactly once, so a fix that stops applying after an FAA revision is caught rather than silently skipped.
+
+## Repeated headings
+
+Nutshell finds a section by its heading text, ignoring case and anything that is not a letter or digit. Two headings that read the same that way make the second unreachable, and nothing at runtime says so. `scripts/check-headings.mjs` fails the build on any such pair in a page, and on any `:` link whose target cannot be found. The fix is to qualify one heading through a hand fix, as above. The glossary's V<sub>MC</sub> and VMC entries were the only pair in the prototype.
+
+## Glossary links
+
+`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/phak.json` lists the terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station, datum, variation, work). Read a converted chapter's links once and add to that list when a bubble would mislead.
+
+## Why this converter
+
+Two converters were compared on PHAK chapter 4 (10 pages, three heading levels, eight figures, one table drawn as a figure).
+
+| | `@opendocsg/pdf2md` | custom, on `pdfjs-dist` page layout |
+|---|---|---|
+| Paragraphs | merged across breaks | kept |
+| Third-level headings | rendered as bold text | kept as headings (22 in all) |
+| Figure labels | turned into headings, or dumped into the text | kept inside the figure |
+| Figures | none | eight WebP images, cropped and trimmed, with captions |
+| Hyphens | dropped one that was real | joins line-end breaks, keeps real hyphens, lists both for review |
+| Hidden text | included a stray "Figure 2-8." layer | reported as leftover, kept out of the page |
+
+Docling (IBM's PDF-to-Markdown model) was the other candidate. It is Python, and the agent that built this prototype is not allowed to run Python on its machine, so it would have had to run in a GitHub Actions job. It was not tried: the custom converter already gave correct structure on the test chapter, and keeping conversion in Node means one toolchain for the whole repo. If a later chapter defeats the layout approach, Docling in an Actions job is the fallback.
+
+The custom converter's known gaps:
+
+- A table drawn as a figure (Figure 4-3, the standard atmosphere) becomes an image, so its numbers are not searchable. Real text tables were not tested; chapter 10 (Weight and Balance) has them and is the next thing to convert.
+- The layout profile was tuned on one chapter and the glossary. Expect to adjust `faa-2col` on the first few chapters converted after them.

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import handbooks from '../../sources/handbooks.json';
+
+const entries = (await getCollection('handbooks')).sort((a, b) => (a.data.chapter ?? 99) - (b.data.chapter ?? 99));
+---
+<Base title="Home">
+  <article>
+    <h1>Nutshelled FAA Handbooks</h1>
+    <p>
+      The FAA's pilot handbooks, searchable, with links that open in place. Tap an underlined term to read its
+      glossary definition without leaving the page, or tap a figure reference to see the figure. Search from
+      the bar at the bottom of the screen.
+    </p>
+    {Object.entries(handbooks).map(([id, book]) => (
+      <section>
+        <p><strong>{book.title}</strong> ({book.edition})</p>
+        <ul>
+          {entries
+            .filter((e) => e.data.handbook === id)
+            .map((e) => (
+              <li>
+                <a href={`/${e.id}`}>{e.data.kind === 'glossary' ? 'Glossary' : `Chapter ${e.data.chapter}: ${e.data.title}`}</a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+    <p>This prototype holds one chapter and the glossary of the Pilot's Handbook of Aeronautical Knowledge.</p>
+  </article>
+</Base>

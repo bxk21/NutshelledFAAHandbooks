@@ -1,0 +1,12 @@
+{
+  "about": "Glossary terms the build must not link automatically, with the reason. Add a term when its glossary definition is a different sense from the one the handbook text uses, or when it is too plain to need one.",
+  "skip": {
+    "Aircraft": "too plain to need a definition",
+    "Airplane": "too plain to need a definition",
+    "Datum (Reference Datum)": "weight-and-balance sense; chapters also use pressure and altitude datums",
+    "Station": "weight-and-balance sense; chapters also mean a weather station",
+    "Stress": "physiological sense; chapters also mean structural stress",
+    "Variation": "magnetic-compass sense; chapters also mean any change (\"pressure variation\")",
+    "Work": "physics sense; chapters also use the everyday word (\"at work\")"
+  }
+}

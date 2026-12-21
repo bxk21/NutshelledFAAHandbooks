@@ -1,0 +1,194 @@
+/* Theme: light by default, dark from the system setting, either forced by the
+   toggle (html[data-theme], set before first paint by the script in Base.astro). */
+:root {
+  color-scheme: light;
+  --bg: #fdfcf8;
+  --bg-raised: #ffffff;
+  --text: #1d1f21;
+  --muted: #5b6168;
+  --border: #d4d6d9;
+  --accent: #1f5fa8;
+  --mark: #fff1a8;
+  --figure-filter: none;
+  --tap: 44px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #15171a;
+    --bg-raised: #1e2125;
+    --text: #e3e5e8;
+    --muted: #a0a6ad;
+    --border: #3a3f45;
+    --accent: #8ab8ff;
+    --mark: #5b4f12;
+    --figure-filter: brightness(0.88);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15171a;
+  --bg-raised: #1e2125;
+  --text: #e3e5e8;
+  --muted: #a0a6ad;
+  --border: #3a3f45;
+  --accent: #8ab8ff;
+  --mark: #5b4f12;
+  --figure-filter: brightness(0.88);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  /* room for the fixed search bar */
+  padding-bottom: calc(var(--tap) * 3);
+}
+a { color: var(--accent); }
+
+.site-header, .site-footer {
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.5rem max(1rem, calc((100vw - 44rem) / 2));
+  border-bottom: 1px solid var(--border);
+}
+.site-footer { border: 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; margin-top: 3rem; }
+.site-name { font-weight: 700; text-decoration: none; color: var(--text); }
+.site-header nav { display: flex; gap: 1rem; flex: 1; }
+.site-header a, .theme-toggle { min-height: var(--tap); display: inline-flex; align-items: center; }
+.theme-toggle {
+  font: inherit;
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+article h1 { font-size: 2rem; line-height: 1.2; margin: 1.5rem 0 0.25rem; }
+.article-meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; margin: 0 0 2rem; }
+article h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+article h3 { font-size: 1.2rem; margin-top: 2rem; }
+article h4 { font-size: 1.05rem; font-style: italic; margin-top: 1.5rem; }
+
+/* Figures sit on a light card in both themes: their colours carry meaning, so
+   they are dimmed in dark mode, never inverted. */
+figure { margin: 1.5rem 0; }
+figure p {
+  margin: 0;
+  background: #fff;
+  color: #1d1f21;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+figure img { display: block; max-width: 100%; height: auto; filter: var(--figure-filter); margin-bottom: 0.5rem; }
+
+.glossary-letters { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0; list-style: none; }
+.glossary-letters a { display: inline-flex; min-width: var(--tap); min-height: var(--tap); align-items: center; justify-content: center; }
+
+/* ---- Nutshell, overridden for touch and both themes ---- */
+
+/* The tap target is an invisible box around the word, 44px tall. Padding
+   would do the same but moves Nutshell's dots and underline off the word. */
+.nutshell-expandable { border-bottom-color: var(--accent); }
+.nutshell-expandable::after {
+  content: '';
+  position: absolute;
+  inset: calc((100% - var(--tap)) / 2) -0.15em;
+}
+/* "Embed this" appears only on hover, and this site does not offer embedding. */
+.nutshell-bubble-overflow-embed-button { display: none !important; }
+.nutshell-bubble {
+  background: var(--bg-raised) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+.nutshell-bubble-arrow { border-bottom-color: var(--border) !important; --arrow-background: var(--bg-raised) !important; }
+.nutshell-bubble-overflow-close {
+  opacity: 0.7;
+  min-height: var(--tap);
+  color: var(--text);
+}
+.nutshell-bubble-overflow-section { padding-bottom: var(--tap); }
+.nutshell-bubble-from { font-family: system-ui, sans-serif; }
+#nutshell-close-all {
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+@media (max-width: 40rem) {
+  .nutshell-bubble-overflow-section { padding-left: 0.6em; padding-right: 0.6em; }
+  .nutshell-bubble-overflow-section .nutshell-bubble { width: calc(100% + 1.2em - 4px); right: calc(0.6em - 2px); }
+  .nutshell-bubble { border-radius: 12px; }
+}
+
+/* ---- Search: a bar fixed to the bottom, results in a sheet above it ---- */
+.search {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 50;
+  background: var(--bg-raised);
+  border-top: 1px solid var(--border);
+  font-family: system-ui, sans-serif;
+  padding: 0.5rem max(0.75rem, calc((100vw - 44rem) / 2)) calc(0.5rem + env(safe-area-inset-bottom));
+}
+.search form { display: flex; flex-direction: column; gap: 0.4rem; }
+.search input[type='search'] {
+  font: inherit;
+  font-size: 1rem; /* 16px or more stops iOS zooming on focus */
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.chips { display: flex; gap: 0.4rem; overflow-x: auto; }
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: var(--tap);
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+#search-results {
+  position: fixed;
+  inset: 0 0 var(--search-height, 7rem) 0;
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding: 1rem max(1rem, calc((100vw - 44rem) / 2)) 2rem;
+  font-family: system-ui, sans-serif;
+}
+#search-results[hidden] { display: none; }
+.search-status { color: var(--muted); margin: 0 0 1rem; }
+.result { border-bottom: 1px solid var(--border); padding: 0.5rem 0 1rem; }
+.result-source { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+.result-hit p { margin: 0.25rem 0; }
+.result-hit > p > .nutshell-expandable { font-weight: 600; font-size: 1.05rem; }
+.result-hit .excerpt { font-family: Charter, Georgia, serif; color: var(--muted); }
+.result-hit mark { background: var(--mark); color: inherit; }
+.open-in-chapter { display: inline-flex; min-height: var(--tap); align-items: center; font-size: 0.9rem; }
