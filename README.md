@@ -6,7 +6,7 @@ Built for touchscreens first, with light and dark themes, and hosted free as a s
 
 ## What is in it
 
-A prototype: one chapter and the glossary of the Pilot's Handbook of Aeronautical Knowledge.
+All 17 chapters and the glossary of the Pilot's Handbook of Aeronautical Knowledge (its appendices are not converted yet), plus an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
 
 | Handbook | Edition | Source |
 |---|---|---|
@@ -18,9 +18,8 @@ A prototype: one chapter and the glossary of the Pilot's Handbook of Aeronautica
 
 Beginners first:
 
-1. The rest of the PHAK, in the order a student pilot meets the chapters in ground school.
-2. The Airplane Flying Handbook.
-3. The Instrument Flying Handbook and the Aviation Weather Handbook.
+1. The Airplane Flying Handbook.
+2. The Instrument Flying Handbook and the Aviation Weather Handbook.
 
 ## Working on it
 
@@ -31,19 +30,19 @@ npm install
 npm run dev            # http://localhost:4321; search is not available in dev
 npm run build          # site, heading check and search index, into dist/
 npm run preview        # serve dist/, search included
-npm test               # unit tests for the link and heading checks
+npm test               # unit tests: links, headings, acronyms, updates
 npm run test:e2e       # browser tests, desktop and phone (run `npm run build` first; `npx playwright install chromium` once)
 npm run screenshots    # phone and desktop screenshots, light and dark, into test-results/
 ```
 
-Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
+Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). How new FAA editions are taken in automatically: [docs/updates.md](docs/updates.md). How acronyms are found and explained: [docs/acronyms.md](docs/acronyms.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
 
 ### How it fits together
 
 - **Content**: Markdown per chapter in `src/content/handbooks/`, converted once from the FAA PDFs and committed. Figures are WebP in `public/figures/`.
-- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns figure references and the first use of each glossary term into Nutshell links.
+- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns figure and chapter references and the first use of each glossary term and acronym into Nutshell links.
 - **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place.
-- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with two small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
+- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with three small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
 
 ## Deploying
 

@@ -1,0 +1,81 @@
+# Checks faa.gov every Monday for new handbook editions. Parts that convert
+# cleanly are committed to main, which redeploys the site. Anything that does
+# not is left as it was and reported in an issue. See docs/updates.md.
+name: Update handbooks
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: update-handbooks
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch and convert what changed
+        id: update
+        run: |
+          code=0
+          npm run update || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 means "finished, but something needs a person"
+          [ "$code" -eq 0 ] || [ "$code" -eq 3 ]
+
+      - name: Test, build and commit
+        run: |
+          git add -A sources src/content public/figures
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          npm test
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update handbooks from faa.gov"
+          git push
+
+      - name: List acronyms nothing explains
+        id: acronyms
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm run -s check:acronyms | tee acronyms.txt
+
+      - name: Report what needs a person
+        if: always() && (failure() || steps.update.outputs.code == '3' || steps.acronyms.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Handbook update needs attention"
+          {
+            cat tools/update/report.md 2>/dev/null || echo "The update stopped before it wrote a report."
+            if [ "${{ steps.acronyms.outcome }}" = failure ]; then
+              printf '\nAcronyms with no explanation:\n\n```\n'
+              cat acronyms.txt
+              printf '```\n'
+            fi
+            printf '\nRun: %s\n' "$RUN_URL"
+          } > issue.md
+          # One open issue at a time: later runs add to it.
+          open=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file issue.md
+          else
+            gh issue create --title "$title" --body-file issue.md
+          fi
