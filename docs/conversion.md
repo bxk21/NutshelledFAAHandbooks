@@ -5,6 +5,7 @@ Conversion runs once per PDF on a developer machine, and its output is committed
 ```sh
 npm run fetch:pdfs                                  # downloads every PDF in sources/handbooks.json, checks its sha256
 npm run convert -- phak 04-principles-of-flight     # writes src/content/handbooks/phak/… and public/figures/phak/…
+npm run convert:all                                 # every part, after changing the converter
 git diff                                            # the review of a reconversion
 npm run build                                       # fails on a repeated heading or a Nutshell link that resolves nowhere
 ```
@@ -12,6 +13,9 @@ npm run build                                       # fails on a repeated headin
 Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not committed). It lists what a diff cannot show:
 
 - every figure, with its crop method, size and whether a credit line was found next to it (a credited figure may not be public domain, so check it before publishing);
+- captions with no artwork, and captions whose misprinted chapter number was corrected;
+- table rows that were set as plain text and need a hand fix;
+- repeated headings that were given their parent's name;
 - text that landed neither in the reading flow nor in a figure;
 - line-end hyphens that were kept, so each can be checked as a real hyphen;
 - the hand fixes applied.
@@ -20,7 +24,8 @@ Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not commit
 
 1. Add it to `sources/handbooks.json`, with its PDF URL. Leave `sha256` empty for the first `fetch:pdfs`, then paste in the hash it prints.
 2. Convert it, read the review file, and look at every figure.
-3. Build. Fix anything `check-headings` reports (see below).
+3. Build. Fix anything `check-headings` and `npm run check:acronyms` report.
+4. `npm run update -- --accept` records the conversion's measurements, which later editions are compared with ([updates.md](updates.md)).
 
 The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout: font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A handbook with another layout needs its own profile.
 
@@ -36,7 +41,7 @@ The converter stops if a `find` matches anything other than exactly once, so a f
 
 ## Repeated headings
 
-Nutshell finds a section by its heading text, ignoring case and anything that is not a letter or digit. Two headings that read the same that way make the second unreachable, and nothing at runtime says so. `scripts/check-headings.mjs` fails the build on any such pair in a page, and on any `:` link whose target cannot be found. The fix is to qualify one heading through a hand fix, as above. The glossary's V<sub>MC</sub> and VMC entries were the only pair in the prototype.
+Nutshell finds a section by its heading text, ignoring case and anything that is not a letter or digit. Two headings that read the same that way make the second unreachable, and nothing at runtime says so. `scripts/check-headings.mjs` fails the build on any such pair in a page, and on any `:` link whose target cannot be found. In chapters the converter gives the later heading its parent's name ("Instrument Check (Inclinometer)"). Anything left is qualified through a hand fix, as for the glossary's V<sub>MC</sub> and VMC.
 
 ## Glossary links
 
@@ -59,5 +64,6 @@ Docling (IBM's PDF-to-Markdown model) was the other candidate. It is Python, and
 
 The custom converter's known gaps:
 
-- A table drawn as a figure (Figure 4-3, the standard atmosphere) becomes an image, so its numbers are not searchable. Real text tables were not tested; chapter 10 (Weight and Balance) has them and is the next thing to convert.
-- The layout profile was tuned on one chapter and the glossary. Expect to adjust `faa-2col` on the first few chapters converted after them.
+- A table drawn as a figure (Figure 4-3, the standard atmosphere) stays an image. The words in it are indexed for search, its numbers are not.
+- The few tables and stacked fractions set as text come out scrambled. The converter reports them, and hand fixes turn them into Markdown tables and one-line formulas.
+- The PHAK's appendices are not converted.

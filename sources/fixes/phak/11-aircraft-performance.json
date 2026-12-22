@@ -1,0 +1,42 @@
+[
+  {
+    "why": "formula and its key set side by side",
+    "find": "<sub>2</sub> m = object mass KE = ½ × m × v v = object velocity",
+    "replace": "KE = ½ × m × v<sup>2</sup>, where m = object mass and v = object velocity"
+  },
+  {
+    "why": "formula and its key set side by side",
+    "find": "m = object mass PE = m × g × h g = gravity field strength h = object height",
+    "replace": "PE = m × g × h, where m = object mass, g = gravity field strength and h = object height"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "flight hours specific endurance = pounds of fuel\n",
+    "replace": "specific endurance = flight hours ÷ pounds of fuel\n"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "flight hours/hour specific endurance = pounds of fuel/hour",
+    "replace": "specific endurance = (flight hours/hour) ÷ (pounds of fuel/hour)"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "1 specific endurance = fuel flow",
+    "replace": "specific endurance = 1 ÷ fuel flow"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "NM specific range = pounds of fuel\n",
+    "replace": "specific range = NM ÷ pounds of fuel\n"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "NM/hour specific range = pounds of fuel/hour",
+    "replace": "specific range = (NM/hour) ÷ (pounds of fuel/hour)"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "knots specific range = fuel flow",
+    "replace": "specific range = knots ÷ fuel flow"
+  }
+]

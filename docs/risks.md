@@ -2,7 +2,7 @@
 
 ## 1. Can the FAA PDFs be converted cleanly?
 
-Yes, for prose, headings, lists and figures. See [conversion.md](conversion.md) for the converter comparison and its known gaps. A table drawn as a figure stays an image; text tables are untested.
+Yes, for prose, headings, lists and figures. See [conversion.md](conversion.md) for the converter comparison and its known gaps. A table drawn as a figure stays an image; the few text tables are hand fixes.
 
 ## 2. Repeated headings
 
@@ -28,10 +28,9 @@ What the site does instead (`src/lib/search-results.ts`):
 
 ### What a cleared cache costs
 
-Opening a glossary term from a chapter downloads and sanitizes the whole glossary page: 56 KB over the wire, 151 KB once sanitized, 109–363 ms on a desktop the first time, and nothing after that. Nutshell caches by full URL including the `#section`, so every glossary term would download the glossary again. The vendored copy caches by the page URL without the `#`, so any number of terms share one download.
+Opening a glossary term from a chapter downloads and sanitizes the whole glossary page: 84 KB over the wire, 374 KB once sanitized, about half a second on a desktop the first time, and nothing after that. Nutshell caches by full URL including the `#section`, so every glossary term would download the glossary again. The vendored copy caches by the page URL without the `#`, so any number of terms share one download.
 
 ## Not answered yet
 
 - Offline use (a service worker) was deferred.
-- Search quality across many chapters: the prototype indexes two pages.
 - Real phones: layout and tap targets were tested in Playwright's Pixel 7 emulation, not on a device.

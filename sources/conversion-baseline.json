@@ -1,0 +1,240 @@
+{
+  "phak": {
+    "01-introduction-to-flying": {
+      "words": 12308,
+      "headings": 60,
+      "figures": 25,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "02-aeronautical-decision-making": {
+      "words": 16371,
+      "headings": 69,
+      "figures": 25,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "03-aircraft-construction": {
+      "words": 5998,
+      "headings": 30,
+      "figures": 22,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 2,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "04-principles-of-flight": {
+      "words": 5061,
+      "headings": 22,
+      "figures": 8,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "05-aerodynamics-of-flight": {
+      "words": 29916,
+      "headings": 68,
+      "figures": 71,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [
+        "CATEGORY | LIMIT LOAD FACTOR",
+        "Normal | 3.8 to | – | 1.52",
+        "Utility (mild acrobatics, | 4.4 to | – | 1.76",
+        "Acrobatic | 6.0 to | – | 3.00"
+      ],
+      "leftoverRuns": 1,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "06-flight-controls": {
+      "words": 5642,
+      "headings": 28,
+      "figures": 24,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "07-aircraft-systems": {
+      "words": 22692,
+      "headings": 89,
+      "figures": 50,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 4,
+      "garbledFormulas": [],
+      "unknownFonts": [
+        "Times-Italic"
+      ]
+    },
+    "08-flight-instruments": {
+      "words": 13609,
+      "headings": 66,
+      "figures": 39,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [
+        "Mineral Wells altimeter setting | 29.94",
+        "Abilene altimeter setting | 29.69",
+        "Difference | 0.25",
+        "Mineral Wells altimeter setting | 29.94",
+        "Abilene altimeter setting | 29.69",
+        "29.94 – 29.69 = Difference | 0.25",
+        "Mineral Wells altimeter setting | 29.94",
+        "Altimeter setting | 30.56",
+        "29.94 – 30.56 = Difference | –0.62"
+      ],
+      "leftoverRuns": 5,
+      "garbledFormulas": [],
+      "unknownFonts": [
+        "LetterGothic-Bold"
+      ]
+    },
+    "09-flight-manuals-and-other-documents": {
+      "words": 6659,
+      "headings": 39,
+      "figures": 10,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "10-weight-and-balance": {
+      "words": 5198,
+      "headings": 23,
+      "figures": 15,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [
+        "CG | = | = 78.5 in"
+      ],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "11-aircraft-performance": {
+      "words": 13966,
+      "headings": 34,
+      "figures": 34,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [
+        "2 | m = object mass",
+        "PE = m × g × h | g = gravity field strength"
+      ],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "12-weather-theory": {
+      "words": 11513,
+      "headings": 51,
+      "figures": 29,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "13-aviation-weather-services": {
+      "words": 10846,
+      "headings": 48,
+      "figures": 21,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "14-airport-operations": {
+      "words": 15676,
+      "headings": 90,
+      "figures": 62,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 4,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "15-airspace": {
+      "words": 5199,
+      "headings": 41,
+      "figures": 9,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "16-navigation": {
+      "words": 17217,
+      "headings": 62,
+      "figures": 40,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [
+        "Class | Altitudes | ( M i l e s )",
+        "T | 12,000' and below | 25",
+        "L | Below 18,000' | 40",
+        "H | Below 14,500' | 40",
+        "H | Within the conterminous 48 states",
+        "H | 18,000'—FL 450 | 130",
+        "H | FL 450—60,000' | 100",
+        "Power | Distance",
+        "Class | (Watts) | (Miles)",
+        "Compass Locator | Under 25 | 15",
+        "MH | Under 50 | 2 5",
+        "H | 50–1999 | 5 0",
+        "HH | 2 0 0 0 | o r | m o r e | 7 5"
+      ],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "17-aeromedical-factors": {
+      "words": 15418,
+      "headings": 96,
+      "figures": 25,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    },
+    "glossary": {
+      "words": 22106,
+      "headings": 894,
+      "figures": 0,
+      "captionsWithoutArt": [],
+      "figureNumberGaps": [],
+      "tableRows": [],
+      "leftoverRuns": 0,
+      "garbledFormulas": [],
+      "unknownFonts": []
+    }
+  }
+}

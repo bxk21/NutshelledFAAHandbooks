@@ -63,35 +63,53 @@ export async function readPage(page) {
     runs.push({ x, y, w: it.width, size, font: baseFont(font), str: it.str });
   }
 
-  // Walk the operator list keeping the current transform matrix, recording
-  // the device-space box of every image and every filled/stroked path.
+  // Walk the operator list keeping the current transform matrix and clip,
+  // recording the visible box of every image and every filled/stroked path.
+  // Artwork is often larger than the window it shows through (PHAK Figure
+  // 10-9's photo runs off the page), so an unclipped box would swallow the
+  // caption and the figure with it.
   const boxes = [];
   const stack = [];
   let ctm = IDENTITY;
+  let clip = { x0: 0, y0: 0, x1: width, y1: height };
+  let clipPending = false;
+  const push = () => stack.push({ ctm, clip });
+  const pop = () => { ({ ctm, clip } = stack.pop() ?? { ctm: IDENTITY, clip: { x0: 0, y0: 0, x1: width, y1: height } }); };
+  const visible = (b) => ({ x0: Math.max(b.x0, clip.x0), y0: Math.max(b.y0, clip.y0), x1: Math.min(b.x1, clip.x1), y1: Math.min(b.y1, clip.y1) });
+  const record = (kind, box) => {
+    const v = visible(box);
+    if (v.x1 >= v.x0 && v.y1 >= v.y0) boxes.push({ kind, ...v });
+  };
   const { fnArray, argsArray } = opList;
   for (let i = 0; i < fnArray.length; i++) {
     const fn = fnArray[i];
     const args = argsArray[i];
     switch (fn) {
-      case OPS.save: stack.push(ctm); break;
-      case OPS.restore: ctm = stack.pop() ?? IDENTITY; break;
+      case OPS.save: push(); break;
+      case OPS.restore: pop(); break;
+      case OPS.clip:
+      case OPS.eoClip: clipPending = true; break;
       case OPS.transform: ctm = multiply(ctm, args); break;
       case OPS.paintFormXObjectBegin:
-        stack.push(ctm);
+        push();
         if (args?.[0]) ctm = multiply(ctm, args[0]);
         break;
-      case OPS.paintFormXObjectEnd: ctm = stack.pop() ?? IDENTITY; break;
+      case OPS.paintFormXObjectEnd: pop(); break;
       case OPS.paintImageXObject:
       case OPS.paintInlineImageXObject:
       case OPS.paintImageMaskXObject:
       case OPS.paintSolidColorImageMask:
-        boxes.push({ kind: 'image', ...transformBox(ctm, 0, 0, 1, 1) });
+        record('image', transformBox(ctm, 0, 0, 1, 1));
         break;
       case OPS.constructPath: {
         const minMax = args?.[2];
+        const setsClip = clipPending;
+        clipPending = false;
         if (!minMax || !Number.isFinite(minMax[0])) break;
         const [x0, y0, x1, y1] = minMax;
-        boxes.push({ kind: 'path', ...transformBox(ctm, x0, y0, x1, y1) });
+        const box = transformBox(ctm, x0, y0, x1, y1);
+        if (args[0] !== OPS.endPath) record('path', box);
+        if (setsClip) clip = visible(box);
         break;
       }
       default: break;

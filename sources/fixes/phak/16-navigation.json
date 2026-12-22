@@ -1,0 +1,12 @@
+[
+  {
+    "why": "table set as text",
+    "find": "*D i s t a n c e* *Class Altitudes ( M i l e s )* T 12,000' and below 25 L Below 18,000' 40 H Below 14,500' 40 H Within the conterminous 48 states only, between 14,500 and 17,999' 100 H 18,000'—FL 450 130 H FL 450—60,000' 100",
+    "replace": "| Class | Altitudes | Distance (miles) |\n|---|---|---|\n| T | 12,000' and below | 25 |\n| L | Below 18,000' | 40 |\n| H | Below 14,500' | 40 |\n| H | Within the conterminous 48 states only, between 14,500 and 17,999' | 100 |\n| H | 18,000'—FL 450 | 130 |\n| H | FL 450—60,000' | 100 |"
+  },
+  {
+    "why": "table set as text",
+    "find": "**Power Distance** **Class (Watts) (Miles)** Compass Locator Under 25 15 MH Under 50 2 5 \\* H 50–1999 5 0 HH 2 0 0 0 o r m o r e 7 5",
+    "replace": "| Class | Power (watts) | Distance (miles) |\n|---|---|---|\n| Compass Locator | Under 25 | 15 |\n| MH | Under 50 | 25 |\n| H | 50–1999 | 50\\* |\n| HH | 2000 or more | 75 |"
+  }
+]

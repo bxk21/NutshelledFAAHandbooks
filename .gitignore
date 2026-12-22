@@ -9,9 +9,14 @@ dist/
 sources/pdf/
 # the converter's review checklists (docs/conversion.md)
 tools/convert/out/
+# the last update's report (docs/updates.md)
+tools/update/report.md
 
 # minified from src/vendor/ by scripts/build-vendor.mjs
 public/vendor/
+
+# generated before each build by scripts/build-acronyms.mjs
+src/content/handbooks/*/acronyms.md
 
 test-results/
 playwright-report/

@@ -8,12 +8,156 @@
     "profile": "faa-2col",
     "parts": [
       {
+        "slug": "01-introduction-to-flying",
+        "kind": "chapter",
+        "chapter": 1,
+        "title": "Introduction to Flying",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/03_phak_ch1.pdf",
+        "sha256": "469b6e83b90e6b9e4aa0d6ba431c725e18643bb3ae7a32e96633f932a9eb70b3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "02-aeronautical-decision-making",
+        "kind": "chapter",
+        "chapter": 2,
+        "title": "Aeronautical Decision-Making",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/04_phak_ch2.pdf",
+        "sha256": "3ba88fcb9d0d7fae81df25e4c4b23500d154b6acc83bfbf8c1d570a913a761cd",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "03-aircraft-construction",
+        "kind": "chapter",
+        "chapter": 3,
+        "title": "Aircraft Construction",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/05_phak_ch3_0.pdf",
+        "sha256": "04f4e8078f54f10d57719cd8c836073c66d942ed2e00660aea35391cac49ce8c",
+        "retrieved": "2026-12-22"
+      },
+      {
         "slug": "04-principles-of-flight",
         "kind": "chapter",
         "chapter": 4,
         "title": "Principles of Flight",
         "pdf": "https://www.faa.gov/sites/faa.gov/files/06_phak_ch4_0.pdf",
         "sha256": "ec455bdbf28ef33f70dc8e0a339aa482c35b09137b13b43b8a96d62f41bfcbce",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "05-aerodynamics-of-flight",
+        "kind": "chapter",
+        "chapter": 5,
+        "title": "Aerodynamics of Flight",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf",
+        "sha256": "672c1a05653b628c20eef81cc42afaafbde98bf54c7e09f9c7ad1349292c1a37",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "06-flight-controls",
+        "kind": "chapter",
+        "chapter": 6,
+        "title": "Flight Controls",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf",
+        "sha256": "0a96b7ea01fe975dceef40f0bab184030a886eb3373db810ce8f8da3506c0d5b",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "07-aircraft-systems",
+        "kind": "chapter",
+        "chapter": 7,
+        "title": "Aircraft Systems",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf",
+        "sha256": "a12f61c6ba3c6ccf1b1881d530925a957c0709668d00d9371c6b5aaa5f9c8759",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "08-flight-instruments",
+        "kind": "chapter",
+        "chapter": 8,
+        "title": "Flight Instruments",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf",
+        "sha256": "9117a43d144ea04eec44fc456a6a8d00934fba5e7b4a34431150f82e62deef9b",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "09-flight-manuals-and-other-documents",
+        "kind": "chapter",
+        "chapter": 9,
+        "title": "Flight Manuals and Other Documents",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/11_phak_ch9.pdf",
+        "sha256": "59a3cbb09488539590f71c05a3a5e1ef5decc0d64714c98d3fc0d37ffc36eb0c",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "10-weight-and-balance",
+        "kind": "chapter",
+        "chapter": 10,
+        "title": "Weight and Balance",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf",
+        "sha256": "98937bdab88302aa779a9e53d07c829e6ef0dbc358d4e2dd4455fd9a7b407c1b",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "11-aircraft-performance",
+        "kind": "chapter",
+        "chapter": 11,
+        "title": "Aircraft Performance",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf",
+        "sha256": "4b3c3ba37db7c27a95aaaeeabf5b44c65edf39472ab2c317d495df93c0c2f452",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "12-weather-theory",
+        "kind": "chapter",
+        "chapter": 12,
+        "title": "Weather Theory",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf",
+        "sha256": "1df7412106699c46f9ea9aab52f9d06ee50787202971c3d907a77d74638d32dc",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "13-aviation-weather-services",
+        "kind": "chapter",
+        "chapter": 13,
+        "title": "Aviation Weather Services",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/15_phak_ch13.pdf",
+        "sha256": "e71f7d50f83f88243b995b4b68dd56bcde681dafec2d64d27a2f67662c43e756",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "14-airport-operations",
+        "kind": "chapter",
+        "chapter": 14,
+        "title": "Airport Operations",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/16_phak_ch14_0.pdf",
+        "sha256": "487e98510e4526a4bcad683c43e6a7e55901c301c6906b9e8fb5af73df2464a3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "15-airspace",
+        "kind": "chapter",
+        "chapter": 15,
+        "title": "Airspace",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/17_phak_ch15.pdf",
+        "sha256": "153a7a515aac9f34bb657bc6bc81941311ff9ba06c4199ab58b13ff482996a86",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "16-navigation",
+        "kind": "chapter",
+        "chapter": 16,
+        "title": "Navigation",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/18_phak_ch16.pdf",
+        "sha256": "b05f3e52e64ce91d3a1e8bf6152d530b808f0f2ccb664a4ac4494ecbf7c530c1",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "17-aeromedical-factors",
+        "kind": "chapter",
+        "chapter": 17,
+        "title": "Aeromedical Factors",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/19_phak_ch17.pdf",
+        "sha256": "f58e38a614095ac39d025d648c3749768b3517de1e7ffc77ddffad5389dbc5f5",
         "retrieved": "2026-12-22"
       },
       {

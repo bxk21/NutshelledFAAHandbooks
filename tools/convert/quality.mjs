@@ -1,0 +1,30 @@
+// Decides whether a conversion can be trusted without a person reading it.
+// Each conversion yields a few measurements; the accepted ones are committed in
+// sources/conversion-baseline.json. A new edition may change the text freely,
+// but may not newly lose something: a figure, a caption, a block of text, or
+// a symbol the converter has never seen.
+
+/** Problems in `now` that `accepted` (the committed measurements, or undefined for a new part) does not already hold. */
+export function regressions(now, accepted) {
+  const was = accepted ?? { words: 0, headings: 0, figures: 0, captionsWithoutArt: [], figureNumberGaps: [], leftoverRuns: 0, unknownFonts: [], garbledFormulas: [], tableRows: [] };
+  const problems = [];
+  const fresh = (key, label) => {
+    const added = now[key].filter((v) => !was[key].includes(v));
+    if (added.length) problems.push(`${label}: ${added.join(', ')}`);
+  };
+  fresh('captionsWithoutArt', 'captions with no artwork found');
+  fresh('figureNumberGaps', 'figure numbers with no caption');
+  fresh('unknownFonts', 'text in fonts the converter does not know');
+  fresh('garbledFormulas', 'formulas that need a hand fix');
+  fresh('tableRows', 'table rows run into the text');
+  // A few stray runs (page furniture, hidden layers) are normal; a jump is lost content.
+  if (now.leftoverRuns > was.leftoverRuns + 5) problems.push(`${now.leftoverRuns} pieces of text left out (accepted: ${was.leftoverRuns})`);
+  if (!now.words) problems.push('no text converted');
+  if (!now.headings) problems.push('no headings found');
+  if (accepted) {
+    for (const key of ['words', 'headings', 'figures']) {
+      if (now[key] < was[key] * 0.8) problems.push(`${key} fell from ${was[key]} to ${now[key]}`);
+    }
+  }
+  return problems;
+}

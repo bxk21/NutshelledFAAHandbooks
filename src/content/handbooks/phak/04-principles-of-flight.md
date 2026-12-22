@@ -40,7 +40,7 @@ The effects of friction can be demonstrated using a similar example as before. I
 
 The surface of a wing, like any other surface, has a certain roughness at the microscopic level. The surface roughness causes resistance and slows the velocity of the air flowing over the wing. *\[Figure 4-1\]*
 
-<figure id="figure-4-1">
+<figure id="figure-4-1" data-figure-words="Leading edge wing under magnification" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-1.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-1.webp" alt="Figure 4-1. Microscopic surface of a wing." width="732" height="285" loading="lazy" decoding="async"></a><br><strong>Figure 4-1.</strong> <em>Microscopic surface of a wing.</em></p>
 </figure>
 
@@ -60,13 +60,13 @@ Air is very light, but it has mass and is affected by the attraction of gravity.
 
 The pressure of the atmosphere varies with time and location. Due to the changing atmospheric pressure, a standard reference was developed. The standard atmosphere at sea level is a surface temperature of 59 °F or 15 °C and a surface pressure of 29.92 inches of mercury ("Hg) or 1,013.2 mb. *\[Figure 4-2\]*
 
-<figure id="figure-4-2">
+<figure id="figure-4-2" data-figure-words="Inches Millibars Standard Mercury Sea Level Pressure" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-2.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-2.webp" alt="Figure 4-2. Standard sea level pressure." width="356" height="378" loading="lazy" decoding="async"></a><br><strong>Figure 4-2.</strong> <em>Standard sea level pressure.</em></p>
 </figure>
 
 A standard temperature lapse rate is when the temperature decreases at the rate of approximately 3.5 °F or 2 °C per thousand feet up to 36,000 feet, which is approximately –65 °F or –55 °C. Above this point, the temperature is considered constant up to 80,000 feet. A standard pressure lapse rate is when pressure decreases at a rate of approximately 1 "Hg per 1,000 feet of altitude gain to 10,000 feet. *\[Figure 4-3\]* The International Civil Aviation Organization (ICAO) has established this as a worldwide standard, and it is often referred to as International Standard Atmosphere (ISA) or ICAO Standard Atmosphere. Any temperature or pressure that differs from the standard lapse rates is considered nonstandard temperature and pressure.
 
-<figure id="figure-4-3">
+<figure id="figure-4-3" data-figure-words="Standard Atmosphere Temperature Altitude Pressure" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-3.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-3.webp" alt="Figure 4-3. Properties of standard atmosphere." width="351" height="418" loading="lazy" decoding="async"></a><br><strong>Figure 4-3.</strong> <em>Properties of standard atmosphere.</em></p>
 </figure>
 
@@ -145,7 +145,7 @@ A half-century after Newton formulated his laws, Daniel Bernoulli, a Swiss mathe
 
 A practical application of Bernoulli’s Principle is the venturi tube. The venturi tube has an air inlet that narrows to a throat (constricted point) and an outlet section that increases in diameter toward the rear. The diameter of the outlet is the same as that of the inlet. The mass of air entering the tube must exactly equal the mass exiting the tube. At the constriction, the speed must increase to allow the same amount of air to pass in the same amount of time as in all other parts of the tube. When the air speeds up, the pressure also decreases. Past the constriction, the airflow slows and the pressure increases. *\[Figure 4-4\]*
 
-<figure id="figure-4-4">
+<figure id="figure-4-4" data-figure-words="VELOCITY PRESSURE" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-4.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-4.webp" alt="Figure 4-4. Air pressure decreases in a venturi tube." width="726" height="233" loading="lazy" decoding="async"></a><br><strong>Figure 4-4.</strong> <em>Air pressure decreases in a venturi tube.</em></p>
 </figure>
 
@@ -157,7 +157,7 @@ Although Newton, Bernoulli, and hundreds of other early scientists who studied t
 
 An airfoil is a structure designed to obtain reaction upon its surface from the air through which it moves or that moves past such a structure. Air acts in various ways when submitted to different pressures and velocities; but this discussion is confined to the parts of an aircraft that a pilot is most concerned with in flight—namely, the airfoils designed to produce lift. By looking at a typical airfoil profile, such as the cross section of a wing, one can see several obvious characteristics of design. *\[Figure 4-5\]* Notice that there is a difference in the curvatures (called cambers) of the upper and lower surfaces of the airfoil. The camber of the upper surface is more pronounced than that of the lower surface, which is usually somewhat flat.
 
-<figure id="figure-4-5">
+<figure id="figure-4-5" data-figure-words="Mean camber line Trailing edge urf Leading Chord" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-5.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-5.webp" alt="Figure 4-5. Typical airfoil section." width="357" height="181" loading="lazy" decoding="async"></a><br><strong>Figure 4-5.</strong> <em>Typical airfoil section.</em></p>
 </figure>
 
@@ -177,7 +177,7 @@ Different airfoils have different flight characteristics. Many thousands of airf
 
 On the other hand, an airfoil that is perfectly streamlined and offers little wind resistance sometimes does not have enough lifting power to take the airplane off the ground. Thus, modern airplanes have airfoils that strike a medium between extremes in design. The shape varies according to the needs of the airplane for which it is designed. *Figure 4-6* shows some of the more common airfoil designs.
 
-<figure id="figure-4-6">
+<figure id="figure-4-6" data-figure-words="Early airfoil Later Clark Subsonic Laminar flow Circular arc Supersonic Double wedge" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-6.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-6.webp" alt="Figure 4-6. Airfoil designs." width="353" height="350" loading="lazy" decoding="async"></a><br><strong>Figure 4-6.</strong> <em>Airfoil designs.</em></p>
 </figure>
 
@@ -197,7 +197,7 @@ A certain amount of lift is generated by pressure conditions underneath the airf
 
 From experiments conducted on wind tunnel models and on full size airplanes, it has been determined that as air flows along the surface of a wing at different angles of attack (AOA), there are regions along the surface where the pressure is negative, or less than atmospheric, and regions where the pressure is positive, or greater than atmospheric. This negative pressure on the upper surface creates a relatively larger force on the wing than is caused by the positive pressure resulting from the air striking the lower wing surface. *Figure 4-7* shows the pressure distribution along an airfoil at three different angles of attack. The average of the pressure variation for any given AOA is referred to as the center of pressure (CP). Aerodynamic force acts through this CP. At high angles of attack, the CP moves forward, while at low angles of attack the CP moves aft. In the design of wing structures, this CP travel is very important, since it affects the position of the air loads imposed on the wing structure in both low and high AOA conditions. An airplane’s aerodynamic balance and controllability are governed by changes in the CP.
 
-<figure id="figure-4-7">
+<figure id="figure-4-7" data-figure-words="Low angle attack Normal High" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-7.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-7.webp" alt="Figure 4-7. Pressure distribution on an airfoil and CP changes with AOA." width="352" height="778" loading="lazy" decoding="async"></a><br><strong>Figure 4-7.</strong> <em>Pressure distribution on an airfoil and CP changes with AOA.</em></p>
 </figure>
 
@@ -211,7 +211,7 @@ As an airfoil moves through air, the airfoil is inclined against the airflow, pr
 
 To this point, the discussion has centered on the flow across the upper and lower surfaces of an airfoil. While most of the lift is produced by these two dimensions, a third dimension, the tip of the airfoil also has an aerodynamic effect. The high-pressure area on the bottom of an airfoil pushes around the tip to the low-pressure area on the top. *\[Figure 4-8\]* This action creates a rotating flow called a tip vortex. The vortex flows behind the airfoil creating a downwash that extends back to the trailing edge of the airfoil. This downwash results in an overall reduction in lift for the affected portion of the airfoil. Manufacturers have developed different methods to counteract this action. Winglets can be added to the tip of an airfoil to reduce this flow. The winglets act as a dam preventing the vortex from forming. Winglets can be on the top or bottom of the airfoil. Another method of countering the flow is to taper the airfoil tip, reducing the pressure differential and smoothing the airflow around the tip.
 
-<figure id="figure-4-8">
+<figure id="figure-4-8" data-figure-words="Tip" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/04-principles-of-flight/figure-4-8.webp" class="figure-zoom"><img src="/figures/phak/04-principles-of-flight/figure-4-8.webp" alt="Figure 4-8. Tip vortex." width="353" height="267" loading="lazy" decoding="async"></a><br><strong>Figure 4-8.</strong> <em>Tip vortex.</em></p>
 </figure>
 
