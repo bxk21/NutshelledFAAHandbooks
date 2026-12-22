@@ -12,7 +12,7 @@ The FAA replaces handbook PDFs in place and now and then publishes a new edition
 4. compares the result with the accepted measurements in `sources/conversion-baseline.json`;
 5. keeps a part that lost nothing, and puts a part that did back to the version already on the site.
 
-If anything changed, the workflow then runs the unit tests and the build (which fails on a repeated heading or a link that resolves nowhere), commits to `main`, and Vercel deploys it. The acronym page and all links are generated at build time, so they follow the new text.
+If anything changed, the workflow then runs the unit tests and the build (which fails on a repeated heading or a link that resolves nowhere), commits to `main`, and deploys it with `.github/workflows/deploy.yml`. The acronym page and all links are generated at build time, so they follow the new text.
 
 ## When it needs a person
 

@@ -46,15 +46,16 @@ Converting a handbook part, and how to fix what the converter gets wrong: [docs/
 
 ## Deploying
 
-Both hosts below are free for a site like this. Neither needs an account until you set one up.
+The site is on Vercel's free Hobby plan. `.github/workflows/deploy.yml` builds every push to `main` on GitHub and uploads the result. Vercel's own GitHub connection is turned off in `vercel.json`: it created no deployments for this repository.
 
-**Vercel (Hobby)**
+To set it up again:
 
 1. Sign in at vercel.com with GitHub and choose Add New, then Project.
 2. Import this repository. `vercel.json` sets the build command (`npm run build`), the output directory (`dist`) and clean URLs, so leave the defaults.
-3. Deploy. Every push to `main` then deploys, and every pull request gets a preview link.
+3. Create a token at <https://vercel.com/account/tokens>, limited to this project if offered.
+4. In this repository on GitHub, open Settings, then Secrets and variables, then Actions, and add three repository secrets: `VERCEL_TOKEN`; `VERCEL_PROJECT_ID`, from the project's Settings > General; and `VERCEL_ORG_ID`, the Team ID from the account's or team's Settings > General. Deploys fail once the token expires, until it is replaced.
 
-**Cloudflare Pages**
+**Cloudflare Pages** is an alternative, not in use or tested here:
 
 1. In the Cloudflare dashboard choose Workers & Pages, then Create, then Pages, then Connect to Git, and pick this repository.
 2. Set the build command to `npm run build` and the output directory to `dist`. Pages reads the Node version from `.nvmrc`.
