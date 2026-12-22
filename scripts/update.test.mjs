@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { regressions } from '../tools/convert/quality.mjs';
-import { download, editionOnPage, partsOnPage, pdfOnPage } from '../tools/update/faa-page.mjs';
+import { currentHandbook, download, editionOnPage, partsOnPage, pdfOnPage } from '../tools/update/faa-page.mjs';
 import { planChanges } from '../tools/update/plan.mjs';
 
 const PAGE = 'https://www.faa.gov/handbooks/phak';
@@ -14,6 +14,15 @@ test('reads the parts, the edition and the PDF off the FAA’s pages', () => {
   assert.throws(() => pdfOnPage('<a href="/a.pdf"></a><a href="/b.pdf"></a>', PAGE), /links 2 PDFs/);
 });
 
+test('a part linked as a PDF is used as it is; any other part is opened to find its PDF', async () => {
+  const pages = {
+    [PAGE]: '<a href="/handbooks/phak/03_ch2.pdf">Chapter 2: Direct</a><a href="/handbooks/phak/ch-3">Chapter 3: Paged</a>',
+    [`${PAGE}/ch-3`]: '<a href="/f/ch3.pdf">PDF</a>',
+  };
+  const { parts } = await currentHandbook(PAGE, async (url) => pages[url]);
+  assert.deepEqual(parts.map((p) => p.pdf), ['https://www.faa.gov/handbooks/phak/03_ch2.pdf', 'https://www.faa.gov/f/ch3.pdf']);
+});
+
 test('a retitled chapter keeps its address, a new one gets its own, a missing one is reported and kept', () => {
   const book = { parts: [{ slug: '01-intro', kind: 'chapter', chapter: 1, title: 'Intro' }, { slug: '02-old', kind: 'chapter', chapter: 2, title: 'Old' }] };
   const live = { edition: 'X', parts: [{ kind: 'chapter', chapter: 1, title: 'Introduction', pdf: 'a' }, { kind: 'chapter', chapter: 3, title: 'Pilot’s New Things', pdf: 'b' }] };
@@ -22,7 +31,7 @@ test('a retitled chapter keeps its address, a new one gets its own, a missing on
   assert.deepEqual(problems, ['Old is no longer listed on the FAA\'s page; it is still on the site.']);
 });
 
-const good = { words: 1000, headings: 10, figures: 5, captionsWithoutArt: [], figureNumberGaps: [], leftoverRuns: 1, unknownFonts: [], garbledFormulas: [], tableRows: [] };
+const good = { words: 1000, headings: 10, figures: 5, captionsWithoutArt: [], emptyCaptions: [], figureNumberGaps: [], leftoverRuns: 1, unknownFonts: [], garbledFormulas: [], tableRows: [] };
 
 test('a conversion passes when it loses nothing new', () => {
   assert.deepEqual(regressions({ ...good, words: 900 }, good), []);
@@ -31,6 +40,7 @@ test('a conversion passes when it loses nothing new', () => {
 
 test('a conversion is refused when a figure, text or symbol goes missing', () => {
   assert.equal(regressions({ ...good, captionsWithoutArt: ['5-1'] }, good).length, 1);
+  assert.equal(regressions({ ...good, emptyCaptions: ['8-3'] }, good).length, 1);
   assert.equal(regressions({ ...good, words: 500 }, good).length, 1);
   assert.equal(regressions({ ...good, leftoverRuns: 30 }, good).length, 1);
   assert.equal(regressions({ ...good, garbledFormulas: ['x = = 2'] }, good).length, 1);

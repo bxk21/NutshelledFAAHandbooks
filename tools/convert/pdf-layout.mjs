@@ -48,19 +48,85 @@ function transformBox(m, x0, y0, x1, y1) {
 // Subset fonts are named like "XGOTCU+Times-Roman"; the prefix is noise.
 const baseFont = (name) => (name ?? '').replace(/^[A-Z]{6}\+/, '');
 
-export async function readPage(page) {
+// pdfjs joins text whose size changes through the text matrix alone, so Word's
+// subscripts vanish into the line ("VFE"). This finds each such small piece in
+// the drawing steps, with the width of every glyph to locate it by.
+function smallPieces(opList) {
+  const pieces = [];
+  const widths = new Map();
+  let big = null;
+  let piece = null;
+  opList.fnArray.forEach((fn, i) => {
+    const args = opList.argsArray[i];
+    if (fn === OPS.setTextMatrix) {
+      const m = args[0]?.length === undefined && typeof args[0] !== 'object' ? args : args[0];
+      const size = Math.hypot(m[0], m[1]);
+      piece = big && size >= 5 && size < big.size * 0.75 ? { x: m[4], y: m[5], size, str: '', line: { size: big.size } } : null;
+      if (piece) pieces.push(piece);
+      else {
+        big = { size: Math.round(size * 10) / 10 };
+        const last = pieces.at(-1);
+        if (last && last.line.y === undefined) last.line.y = m[5]; // the line goes on from here
+      }
+    } else if (fn === OPS.showText) {
+      for (const g of args[0]) {
+        if (typeof g === 'number') continue;
+        widths.set(g.unicode, g.width / 1000);
+        if (piece) piece.str += g.unicode;
+      }
+    } else if ([OPS.moveText, OPS.nextLine, OPS.setLeadingMoveText, OPS.endText].includes(fn)) piece = null;
+  });
+  // A subscript is short; the comma or full stop set with it belongs to the line.
+  return { pieces: pieces.filter((p) => p.str.trim().length < 8).map((p) => ({ ...p, str: p.str.match(/^\w+/)?.[0] })).filter((p) => p.str), widths };
+}
+
+/** Splits a run at the small pieces it swallowed. */
+function splitSmall(run, small) {
+  const { pieces, widths } = small;
+  // The run may begin with the small piece, and then all of it claims that size.
+  const first = pieces.find((p) => Math.abs(run.size - p.size) < 0.2 && Math.abs(p.x - run.x) < 1 && Math.abs(p.y - run.y) < 1 && run.str.startsWith(p.str) && run.str.trim().length > p.str.length);
+  if (first) {
+    const w = [...first.str].reduce((sum, c) => sum + (widths.get(c) ?? 0.5) * first.size, 0);
+    return [{ ...run, w, str: first.str }, ...splitSmall({ ...run, x: run.x + w, w: run.w - w, y: Math.abs(first.line.y - run.y) < 5 ? first.line.y : run.y + 1.5, size: first.line.size, str: run.str.slice(first.str.length) }, small)];
+  }
+  const inside = pieces.filter((p) => run.size > p.size * 1.3 && p.x > run.x - 1 && p.x < run.x + run.w - 1 && p.y > run.y - 4 && p.y < run.y + 6 && run.str.includes(p.str)).sort((a, b) => a.x - b.x);
+  if (!inside.length) return [run];
+  // Where each character starts: glyph widths, with what justification added shared among the spaces.
+  const natural = [...run.str].map((c) => (widths.get(c) ?? 0.5) * run.size);
+  const spaces = run.str.split(' ').length - 1;
+  const slack = (run.w - natural.reduce((a, b) => a + b, 0)) / (spaces || 1);
+  const starts = [run.x];
+  [...run.str].forEach((c, i) => starts.push(starts[i] + natural[i] + (c === ' ' ? slack : 0)));
+  const out = [];
+  let from = 0;
+  const cut = (to) => { if (to > from) out.push({ ...run, x: starts[from], w: starts[to] - starts[from], str: run.str.slice(from, to) }); };
+  for (const p of inside) {
+    let at = -1;
+    for (let i = run.str.indexOf(p.str, from); i >= 0; i = run.str.indexOf(p.str, i + 1)) if (at < 0 || Math.abs(starts[i] - p.x) < Math.abs(starts[at] - p.x)) at = i;
+    if (at < 0 || Math.abs(starts[at] - p.x) > 6) continue;
+    cut(at);
+    out.push({ ...run, x: starts[at], w: starts[at + p.str.length] - starts[at], y: p.y, size: Math.round(p.size * 10) / 10, str: p.str });
+    from = at + p.str.length;
+  }
+  cut(run.str.length);
+  return out;
+}
+
+/** `resizedText`: look for subscripts pdfjs merged into their line (see smallPieces). */
+export async function readPage(page, { resizedText = false } = {}) {
   const opList = await page.getOperatorList();
   const text = await page.getTextContent();
   const [, , width, height] = page.view;
 
   const runs = [];
+  const small = resizedText ? smallPieces(opList) : { pieces: [] };
   for (const it of text.items) {
     if (!('str' in it) || !it.str.trim()) continue;
     const [a, b, , d, x, y] = it.transform;
     let font = it.fontName;
     try { font = page.commonObjs.get(it.fontName)?.name ?? font; } catch { /* font not resolved */ }
     const size = Math.round(Math.hypot(a, b) * 10) / 10 || Math.abs(d);
-    runs.push({ x, y, w: it.width, size, font: baseFont(font), str: it.str });
+    runs.push(...splitSmall({ x, y, w: it.width, size, font: baseFont(font), str: it.str }, small));
   }
 
   // Walk the operator list keeping the current transform matrix and clip,

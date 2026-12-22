@@ -27,7 +27,7 @@ Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not commit
 3. Build. Fix anything `check-headings` and `npm run check:acronyms` report.
 4. `npm run update -- --accept` records the conversion's measurements, which later editions are compared with ([updates.md](updates.md)).
 
-The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout: font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A handbook with another layout needs its own profile.
+The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout: font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it also recovers subscripts that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
 
 ## Hand fixes
 
@@ -45,7 +45,7 @@ Nutshell finds a section by its heading text, ignoring case and anything that is
 
 ## Glossary links
 
-`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/phak.json` lists the terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station, datum, variation, work). Read a converted chapter's links once and add to that list when a bubble would mislead.
+`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/<handbook>.json` lists the terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station, datum, variation, work). Read a converted chapter's links once and add to that list when a bubble would mislead.
 
 ## Why this converter
 

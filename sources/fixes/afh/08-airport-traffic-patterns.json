@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the caption’s first word is not italic, so the caption was read as a paragraph",
+    "find": "alt=\"Figure 8-3. \" width=\"808\" height=\"516\" loading=\"lazy\" decoding=\"async\"></a><br><strong>Figure 8-3.</strong> <em></em></p>\n</figure>\n\nPreferred *entry from upwind leg side of airport (A). Alternate midfield entry from upwind leg side of airport (B).*",
+    "replace": "alt=\"Figure 8-3. Preferred entry from upwind leg side of airport (A). Alternate midfield entry from upwind leg side of airport (B).\" width=\"808\" height=\"516\" loading=\"lazy\" decoding=\"async\"></a><br><strong>Figure 8-3.</strong> <em>Preferred entry from upwind leg side of airport (A). Alternate midfield entry from upwind leg side of airport (B).</em></p>\n</figure>"
+  }
+]

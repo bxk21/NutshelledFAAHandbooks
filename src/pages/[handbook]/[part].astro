@@ -17,7 +17,7 @@ const book = handbooks[entry.data.handbook as keyof typeof handbooks];
 const letters = entry.data.kind === 'chapter' ? [] : headings.filter((h) => h.depth === 2);
 const heading = entry.data.kind !== 'chapter' ? `${book.shortTitle} ${entry.data.title}` : `Chapter ${entry.data.chapter}: ${entry.data.title}`;
 ---
-<Base title={heading} description={`${book.title}, ${entry.data.edition}`}>
+<Base title={heading} description={`${book.title}, ${entry.data.edition}`} handbook={entry.data.handbook}>
   <article data-pagefind-body data-pagefind-filter={`handbook:${book.shortTitle}`}>
     <h1 data-pagefind-meta="title">{heading}</h1>
     <p class="article-meta">

@@ -148,3 +148,32 @@ test('a glossary entry links other entries but not itself, and ends with where t
   const tree = { type: 'root', children: [el('h3', [text('Lift')]), el('p', [text('Lift opposes drag.')])] };
   assert.deepEqual(transform(tree, 'glossary'), [['#Drag', ':drag'], ['/phak/14-airport-operations#LiftonApproach', ':Lift on Approach']]);
 });
+
+test('"Figure 5-1" opens the first of 5-1A and 5-1B, and "Figure 4-2A" opens the undivided 4-2', () => {
+  const refs = buildReferences({
+    handbook: 'afh',
+    parts: [{ slug: '05-stalls', chapter: 5, title: 'Stalls', markdown: `## Introduction\n\n${figure('5-1A', 'One.')}\n\n${figure('5-1B', 'Two.')}\n\n${figure('4-2', 'Whole.')}\n` }],
+  });
+  const tree = page('See Figure 5-1, Figure 5-1B and Figure 4-2A.');
+  rehypeFaaLinks({ references: refs })(tree, { path: 'src/content/handbooks/afh/05-stalls.md' });
+  assert.deepEqual(links(tree), [
+    [figureHash('5-1A', 'One.'), ':Figure 5-1'],
+    [figureHash('5-1B', 'Two.'), ':Figure 5-1B'],
+    [figureHash('4-2', 'Whole.'), ':Figure 4-2A'],
+  ]);
+});
+
+test('a second handbook links an acronym its ignore list would hide, when the first explains it', () => {
+  const refs = buildReferences({ handbook: 'afh', parts: [{ slug: '01-intro', chapter: 1, title: 'Intro', markdown: '## Introduction\n\nThe ILS at KILS.\n' }], base: references, acronyms: { ignore: { patterns: ['[KI][A-Z]{2,3}'] } } });
+  assert.equal(refs.acronym('ILS', '01-intro')?.href, '/phak/acronyms#ILSinstrumentlandingsystem');
+  assert.equal(refs.acronym('KILS', '01-intro'), null);
+});
+
+test('a second handbook opens the first one’s explanation, unless it means something else by the letters', () => {
+  const chapter = (markdown) => [{ slug: '01-intro', chapter: 1, title: 'Intro', markdown: `## Introduction\n\n${markdown}\n` }];
+  const refs = buildReferences({ handbook: 'afh', parts: chapter('Tune the ILS with the global sensor (GS). Hold VSO.'), base: references, acronyms: { entries: [['V_S0', 'stall speed', 'Slowest.']], misprints: { VSO: 'V_S0' } } });
+  assert.equal(refs.acronym('ILS', '01-intro').href, '/phak/acronyms#ILSinstrumentlandingsystem');
+  assert.match(refs.acronym('GS', '01-intro').href, /^\/afh\/acronyms#GSglobalsensor/);
+  assert.match(refs.acronym('VSO', '01-intro').href, /^\/afh\/acronyms#VS0/);
+  assert.deepEqual(refs.acronymPage().borrowed.map((b) => b.abbr), ['ILS']);
+});

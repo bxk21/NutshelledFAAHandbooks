@@ -6,13 +6,14 @@
 
 /** Problems in `now` that `accepted` (the committed measurements, or undefined for a new part) does not already hold. */
 export function regressions(now, accepted) {
-  const was = accepted ?? { words: 0, headings: 0, figures: 0, captionsWithoutArt: [], figureNumberGaps: [], leftoverRuns: 0, unknownFonts: [], garbledFormulas: [], tableRows: [] };
+  const was = accepted ?? { words: 0, headings: 0, figures: 0, captionsWithoutArt: [], emptyCaptions: [], figureNumberGaps: [], leftoverRuns: 0, unknownFonts: [], garbledFormulas: [], tableRows: [] };
   const problems = [];
   const fresh = (key, label) => {
-    const added = now[key].filter((v) => !was[key].includes(v));
+    const added = now[key].filter((v) => !was[key]?.includes(v));
     if (added.length) problems.push(`${label}: ${added.join(', ')}`);
   };
   fresh('captionsWithoutArt', 'captions with no artwork found');
+  fresh('emptyCaptions', 'figures whose caption came out empty');
   fresh('figureNumberGaps', 'figure numbers with no caption');
   fresh('unknownFonts', 'text in fonts the converter does not know');
   fresh('garbledFormulas', 'formulas that need a hand fix');

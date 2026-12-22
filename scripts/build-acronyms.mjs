@@ -11,6 +11,11 @@ const root = new URL('..', import.meta.url);
 const handbooks = JSON.parse(readFileSync(new URL('sources/handbooks.json', root), 'utf8'));
 const escapeMd = (t) => t.replace(/([\\`*_[\]<>])/g, '\\$1');
 const sentence = (t) => `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : '.'}`;
+// "[:ADC](…): Air data computer", without repeating the letters after the term.
+const listItem = ({ abbr, href, term }) => {
+  const name = term.replace(/\s*\(([^)]*)\)$/, (all, inner) => (inner === abbr.replace('_', '') ? '' : all));
+  return `- [:${escapeMd(abbr.replace('_', ''))}](${href})${name === abbr ? '' : `: ${escapeMd(name)}`}`;
+};
 
 let missing = 0;
 for (const [id, book] of Object.entries(handbooks)) {
@@ -28,7 +33,12 @@ for (const [id, book] of Object.entries(handbooks)) {
   }
   if (page.glossary.length) {
     lines.push('## In the FAA glossary', '');
-    for (const g of page.glossary) lines.push(`- [:${escapeMd(g.abbr.replace('_', ''))}](${g.href}): ${escapeMd(g.term)}`);
+    for (const g of page.glossary) lines.push(listItem(g));
+    lines.push('');
+  }
+  if (page.borrowed.length) {
+    lines.push('## Explained in another handbook', '');
+    for (const g of page.borrowed) lines.push(listItem(g));
     lines.push('');
   }
   writeFileSync(new URL(`src/content/handbooks/${id}/acronyms.md`, root), lines.join('\n'));

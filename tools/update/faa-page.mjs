@@ -1,6 +1,6 @@
 // Reads what the FAA currently publishes for a handbook: its edition and, for
 // each chapter and the glossary, the title and the address of today's PDF.
-// The handbook page links one small page per part, and that page links the PDF.
+// The handbook page links each part's PDF, or a small page that links it.
 import { parseHTML } from 'linkedom';
 
 const SITE = 'https://www.faa.gov';
@@ -57,8 +57,8 @@ export async function download(url, { tries = 4, wait = 5000, get = fetch } = {}
 
 const getText = async (url) => (await download(url)).toString('utf8');
 
-export async function currentHandbook(pageUrl) {
-  const html = await getText(pageUrl);
-  const parts = await Promise.all(partsOnPage(html, pageUrl).map(async (p) => ({ ...p, pdf: pdfOnPage(await getText(p.page), p.page) })));
+export async function currentHandbook(pageUrl, get = getText) {
+  const html = await get(pageUrl);
+  const parts = await Promise.all(partsOnPage(html, pageUrl).map(async (p) => ({ ...p, pdf: /\.pdf$/i.test(p.page) ? p.page : pdfOnPage(await get(p.page), p.page) })));
   return { edition: editionOnPage(html), parts };
 }

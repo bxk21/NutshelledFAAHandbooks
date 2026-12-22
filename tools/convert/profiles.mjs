@@ -42,4 +42,29 @@ export const PROFILES = {
       return { type: 'figure' };
     },
   },
+
+  // Airplane Flying Handbook (FAA-H-8083-3C): made in Word, one column. The
+  // same face goes by several names, sometimes within one line.
+  'faa-1col': {
+    margin: 36, // where the column starts
+    resizedText: true,
+    paragraphGap: 13.5, // lines are 11.3 apart, paragraphs at least 15
+    classify(r) {
+      const bold = /Bold/.test(r.font);
+      const italic = /Italic/.test(r.font);
+      if (r.font === 'Arial-ItalicMT' && r.size < 2) return { type: 'figure', hidden: true };
+      if (r.font.startsWith('Calibri') && r.y < 55) return { type: 'pageLabel' };
+      if (/^(Arial|Helvetica)/.test(r.font) && bold) {
+        if (r.size >= 14) return { type: 'skip' }; // handbook and chapter title
+        if (r.size <= 9 && /^Figure\s+\d+-\d+/.test(r.str.trim())) return { type: 'captionLabel' };
+        const level = { 12: 2, 11: 3, 10: 3 }[r.size];
+        if (level) return { type: 'heading', level };
+      }
+      if (/^(Segoe ?UI|Symbol|AgencyFB|Arial$)/.test(r.font) && r.size >= 8 && r.size <= 10 && r.str.trim().length < 3) return { type: 'body', style: '', ...(r.str.trim() === '⦁' && { text: '•' }) };
+      if (/^Times/.test(r.font) && r.size >= 6 && r.size <= 10) {
+        return { type: 'body', style: bold && italic ? 'strongem' : bold ? 'strong' : italic ? 'em' : '' };
+      }
+      return { type: 'figure' };
+    },
+  },
 };

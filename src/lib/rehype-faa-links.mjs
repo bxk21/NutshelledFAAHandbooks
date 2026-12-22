@@ -11,7 +11,7 @@ import { isCoded } from './acronyms.mjs';
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import { loadReferences } from './references.mjs';
 
-const FIGURES_RE = /\bFigures? \d+-\d+(?:(?:,? and |,? or |, | through | to )\d+-\d+)*/g;
+const FIGURES_RE = /\bFigures? \d+-\d+[A-Z]?\b(?:(?:,? and |,? or |, | through | to )\d+-\d+[A-Z]?\b)*/g;
 const CHAPTER_RE = /\bChapter (\d+)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 
 const link = (href, text) => ({
@@ -71,8 +71,8 @@ function splitWithLinks(value, hits) {
 function crossReferences(value, slug, refs) {
   const hits = [];
   for (const m of value.matchAll(FIGURES_RE)) {
-    for (const [i, n] of [...m[0].matchAll(/\d+-\d+/g)].entries()) {
-      const figure = refs.figures.get(n[0]);
+    for (const [i, n] of [...m[0].matchAll(/\d+-\d+[A-Z]?/g)].entries()) {
+      const figure = refs.figures.get(n[0]) ?? refs.figures.get(n[0].replace(/[A-Z]$/, ''));
       if (!figure) continue;
       const start = i === 0 ? 0 : n.index; // the first link takes the word "Figure" with it
       const text = m[0].slice(start, n.index + n[0].length);

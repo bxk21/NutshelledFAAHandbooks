@@ -1,0 +1,13 @@
+{
+  "about": "Glossary terms the build must not link automatically, with the reason. See phak.json.",
+  "skip": {
+    "Accessories": "engine sense; chapters also use the everyday word",
+    "Altitude (AGL)": "one kind of altitude; the chapters mean any",
+    "Force (F)": "too plain to need a definition",
+    "Moment": "weight-and-balance sense; chapters also mean an instant (\"at the moment\")",
+    "Speed": "too plain to need a definition",
+    "Station": "weight-and-balance sense; chapters also mean a radio or weather station",
+    "Timing": "multiengine-training sense; chapters also use the everyday word",
+    "Track": "ground-path sense; chapters also use the verb"
+  }
+}

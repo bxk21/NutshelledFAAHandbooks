@@ -1,0 +1,22 @@
+[
+  {
+    "why": "definitions set on separate lines",
+    "find": "Where, *m = mass* *g = gravitational constant* *h = height (altitude)* *V = velocity (airspeed)*",
+    "replace": "Where,\n\n- *m* = mass\n- *g* = gravitational constant\n- *h* = height (altitude)\n- *V* = velocity (airspeed)"
+  },
+  {
+    "why": "definitions set on separate lines",
+    "find": "Where, *T = Thrust* *D = Drag* *V = velocity (airspeed)* *W = aircraft weight*",
+    "replace": "Where,\n\n- *T* = Thrust\n- *D* = Drag\n- *V* = velocity (airspeed)\n- *W* = aircraft weight"
+  },
+  {
+    "why": "definitions set on separate lines",
+    "find": "Where,\n\n*g = gravitational constant* *h = height (altitude)* *V = velocity (airspeed)*",
+    "replace": "Where,\n\n- *g* = gravitational constant\n- *h* = height (altitude)\n- *V* = velocity (airspeed)"
+  },
+  {
+    "why": "stacked fraction",
+    "find": "*E*<sub>S</sub> *= h + V²* *2g*",
+    "replace": "*E*<sub>S</sub> = *h* + *V*² ÷ 2*g*"
+  }
+]

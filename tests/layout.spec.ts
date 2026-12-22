@@ -60,6 +60,7 @@ test('chapters named in the text link to them', async ({ page }) => {
 test('every chapter is listed on the home page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(19);
+  await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(20);
 });
 
 test.describe('on a phone', () => {
@@ -114,4 +115,15 @@ test.describe('on a phone', () => {
     const response = await page.request.get(href ?? '');
     expect(response.headers()['content-type']).toBe('image/webp');
   });
+});
+
+test('the Airplane Flying Handbook uses its own glossary, and the PHAK for what it lacks', async ({ page }) => {
+  await page.goto('/afh/09-approaches-and-landings');
+  await expect(page.locator('header a[href="/afh/glossary"]')).toBeVisible();
+  const speed = page.locator('#content a.nutshell-expandable:has(sub)', { hasText: 'VSO' }).first();
+  await speed.scrollIntoViewIfNeeded();
+  await speed.click();
+  await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/stall/i);
+  await page.goto('/afh/acronyms');
+  await expect(page.locator('main a[href^="/phak/glossary#"]').first()).toBeVisible();
 });

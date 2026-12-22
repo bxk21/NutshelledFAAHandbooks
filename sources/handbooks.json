@@ -169,5 +169,184 @@
         "retrieved": "2026-12-22"
       }
     ]
+  },
+  "afh": {
+    "title": "Airplane Flying Handbook",
+    "shortTitle": "AFH",
+    "edition": "FAA-H-8083-3C",
+    "page": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+    "profile": "faa-1col",
+    "parts": [
+      {
+        "slug": "01-introduction-to-flight-training",
+        "kind": "chapter",
+        "chapter": 1,
+        "title": "Introduction to Flight Training",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/02_afh_ch1.pdf",
+        "sha256": "ff3e6c79397509c55c83a08d4cf1a36a7399eb4bab83d4bfdbe9415ab89c351d",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "02-ground-operations",
+        "kind": "chapter",
+        "chapter": 2,
+        "title": "Ground Operations",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/03_afh_ch2.pdf",
+        "sha256": "83d499db7a4b2ff1f5f90241d53ec80a83514241291de94051a2b0c3c4fe7142",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "03-basic-flight-maneuvers",
+        "kind": "chapter",
+        "chapter": 3,
+        "title": "Basic Flight Maneuvers",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf",
+        "sha256": "8dd948a4f8c99a304b9cfbc7746726bfda2109660d53bcb904b0b9383bd57e71",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "04-energy-management-mastering-altitude-and-airspeed-control",
+        "kind": "chapter",
+        "chapter": 4,
+        "title": "Energy Management: Mastering Altitude and Airspeed Control",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/05_afh_ch4.pdf",
+        "sha256": "bcf790ff0cc591e2c84de93f03befe7a393501f3c2188ad81377574107a57fa9",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "05-maintaining-aircraft-control-upset-prevention-and-recovery-training",
+        "kind": "chapter",
+        "chapter": 5,
+        "title": "Maintaining Aircraft Control: Upset Prevention and Recovery Training",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf",
+        "sha256": "4e8b1c1f7e439568fb90bf2ec8b2c43b81b10832ee51abe04c22d1d06d08f950",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "06-takeoffs-and-departure-climbs",
+        "kind": "chapter",
+        "chapter": 6,
+        "title": "Takeoffs and Departure Climbs",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf",
+        "sha256": "99a261f92cdb1427ce36daf09e3092f1a132b2d7fa76a78782135b385fe754f5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "07-ground-reference-maneuvers",
+        "kind": "chapter",
+        "chapter": 7,
+        "title": "Ground Reference Maneuvers",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/08_afh_ch7.pdf",
+        "sha256": "d8602f81ef5949ca7baea72a3c31f3ca8b9ef55e33b78cf036871cc962708aed",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "08-airport-traffic-patterns",
+        "kind": "chapter",
+        "chapter": 8,
+        "title": "Airport Traffic Patterns",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf",
+        "sha256": "68cdf73e3fb330b50ef875d40ac17bcf731ce5ed1c86efd715609b7d2fbc96af",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "09-approaches-and-landings",
+        "kind": "chapter",
+        "chapter": 9,
+        "title": "Approaches and Landings",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf",
+        "sha256": "6ffdf93b601c3de993dcc664be0dd91455b634e7def2991a859039ce621a6853",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "10-performance-maneuvers",
+        "kind": "chapter",
+        "chapter": 10,
+        "title": "Performance Maneuvers",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/11_afh_ch10.pdf",
+        "sha256": "0cb4a18e8b34d889d912ed8dc181a5946c3634e70f261ede7653f26276a47f6b",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "11-night-operations",
+        "kind": "chapter",
+        "chapter": 11,
+        "title": "Night Operations",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf",
+        "sha256": "1edfca294fae67632dc445340a9d46fdde7fb62b00d38b6dd547d4411443b2c5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "12-transition-to-complex-airplanes",
+        "kind": "chapter",
+        "chapter": 12,
+        "title": "Transition to Complex Airplanes",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/13_afh_ch12.pdf",
+        "sha256": "1ee24950a3a73556f938ada615c4656c31568c1124ed7358e4a6b992d7a20912",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "13-transition-to-multiengine-airplanes",
+        "kind": "chapter",
+        "chapter": 13,
+        "title": "Transition to Multiengine Airplanes",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf",
+        "sha256": "a4b9136006206584f3daad3ae8779b5d9b51302125698d19840b3395ef532ecd",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "14-transition-to-tailwheel-airplanes",
+        "kind": "chapter",
+        "chapter": 14,
+        "title": "Transition to Tailwheel Airplanes",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/15_afh_ch14.pdf",
+        "sha256": "db233471ce0ecaadf2319fd1501cdb0d40153de3eea691d21aecd51e28af9b01",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "15-transition-to-turbopropeller-powered-airplanes",
+        "kind": "chapter",
+        "chapter": 15,
+        "title": "Transition to Turbopropeller-Powered Airplanes",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/16_afh_ch15.pdf",
+        "sha256": "bcd0cfd92a4ef4bc4b4c0be3b76d1666bd9f27522ccbcb5e38fe72b6ac5e352c",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "16-transition-to-jet-powered-airplanes",
+        "kind": "chapter",
+        "chapter": 16,
+        "title": "Transition to Jet-Powered Airplanes",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf",
+        "sha256": "e0f587c073a59a1082a614d741d6a7be83965d30367c95f9c9fb6d0673e1f0c9",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "17-transition-to-light-sport-airplanes-lsa",
+        "kind": "chapter",
+        "chapter": 17,
+        "title": "Transition to Light Sport Airplanes (LSA)",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/18_afh_ch17.pdf",
+        "sha256": "5b7619ebcbf8123d79b56411813cd3a1b001ef4d6f96b0f036dcd15c5263dff6",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "18-emergency-procedures",
+        "kind": "chapter",
+        "chapter": 18,
+        "title": "Emergency Procedures",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf",
+        "sha256": "0fac959a0b0ebd1109cdee797eb83eaaf77a76f2f92660056cbef30e3cde03a5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "glossary",
+        "kind": "glossary",
+        "title": "Glossary",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/20_afh_glossary.pdf",
+        "sha256": "a7f7946efd5859318c7630c303149aba1cae4e200f4b10cc8219e21da9214b6e",
+        "retrieved": "2026-12-22"
+      }
+    ]
   }
 }

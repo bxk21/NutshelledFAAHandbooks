@@ -5,7 +5,8 @@ Every acronym in the chapters opens its explanation the first time each second-l
 1. the meaning this chapter spells out ("glideslope (GS)" in chapter 14, "groundspeed (GS)" in chapter 16);
 2. otherwise the first entry for it in `sources/acronyms/<handbook>.json`;
 3. otherwise the FAA glossary's own "Term (ABC)" entry;
-4. otherwise the words the handbook spells it out with anywhere.
+4. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens the PHAK's glossary or acronym page, unless it spells the letters out as something else;
+5. otherwise the words the handbook spells it out with anywhere.
 
 If the glossary defines that meaning, the link opens the glossary. If not, it opens the handbook's acronym page, which `scripts/build-acronyms.mjs` generates before every build. The explanations on that page are this site's words, not the FAA's, and the page says so.
 
@@ -22,4 +23,6 @@ Glossary and acronym entries link the terms they use, and end with "Read more": 
 - `entries`: `[acronym, what it stands for, one or two sentences]`. For two meanings, add two entries, the usual one first. Write a subscript with an underscore: `V_NE`.
 - `ignore`: place names, form numbers, chart codes and other capitals that are not acronyms.
 - `glossary.notAbbreviations`: glossary headings whose parenthesis is not an abbreviation of the term.
-- `misprints`: subscripts the FAA misprinted (V<sub>N0</sub> for V<sub>NO</sub>).
+- `misprints`: subscripts the FAA misprinted (V<sub>N0</sub> for V<sub>NO</sub>), or set as plain capitals (VSO for V<sub>S0</sub>).
+- `extends`: another handbook whose entries and `ignore` list apply too. Only the entries this handbook's chapters use are repeated on its acronym page.
+- `sameInBase`: acronyms this handbook spells a little differently but means the same by.

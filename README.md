@@ -6,20 +6,18 @@ Built for touchscreens first, with light and dark themes, and hosted free as a s
 
 ## What is in it
 
-All 17 chapters and the glossary of the Pilot's Handbook of Aeronautical Knowledge (its appendices are not converted yet), plus an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
+All 17 chapters and the glossary of the Pilot's Handbook of Aeronautical Knowledge (its appendices are not converted yet), and all 18 chapters and the glossary of the Airplane Flying Handbook. Each also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
 
 | Handbook | Edition | Source |
 |---|---|---|
 | Pilot's Handbook of Aeronautical Knowledge (PHAK) | FAA-H-8083-25C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak) |
+| Airplane Flying Handbook (AFH) | FAA-H-8083-3C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook) |
 
 `sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. Some figures carry a credit line to a third party; the converter lists those for review, and they need checking before publishing.
 
 ### Order of conversion
 
-Beginners first:
-
-1. The Airplane Flying Handbook.
-2. The Instrument Flying Handbook and the Aviation Weather Handbook.
+Beginners first, so the two above came first. Next are the Instrument Flying Handbook and the Aviation Weather Handbook.
 
 ## Working on it
 

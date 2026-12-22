@@ -187,7 +187,11 @@ Provides ATC service to aircraft operating on IFR flight plans within controlled
 
 ### Airspeed
 
-Rate of the aircraft’s progress through the air. **Airspeed indicator.** A differential pressure gauge that measures the dynamic pressure of the air through which the aircraft is flying. Displays the craft’s airspeed, typically in knots, to the pilot.
+Rate of the aircraft’s progress through the air.
+
+### Airspeed indicator
+
+A differential pressure gauge that measures the dynamic pressure of the air through which the aircraft is flying. Displays the craft’s airspeed, typically in knots, to the pilot.
 
 ### Air traffic control radar beacon system (ATCRBS)
 
@@ -603,7 +607,11 @@ A configuration in which all flight control surfaces have been placed to create 
 
 ### Clearance
 
-ATC permission for an aircraft to proceed under specified traffic conditions within controlled airspace, for the purpose of providing separation between known aircraft. **Clearance delivery.** Control tower position responsible for transmitting departure clearances to IFR flights.
+ATC permission for an aircraft to proceed under specified traffic conditions within controlled airspace, for the purpose of providing separation between known aircraft.
+
+### Clearance delivery
+
+Control tower position responsible for transmitting departure clearances to IFR flights.
 
 ### Clearance limit
 
@@ -703,7 +711,11 @@ A type of propeller with blades that can be rotated around their long axis to ch
 
 ### Controlled airspace
 
-An airspace of defined dimensions within which ATC service is provided to IFR and VFR flights in accordance with the airspace classification. It includes Class A, Class B, Class C, Class D, and Class E airspace. **Control pressures.** The amount of physical exertion on the control column necessary to achieve the desired attitude.
+An airspace of defined dimensions within which ATC service is provided to IFR and VFR flights in accordance with the airspace classification. It includes Class A, Class B, Class C, Class D, and Class E airspace.
+
+### Control pressures
+
+The amount of physical exertion on the control column necessary to achieve the desired attitude.
 
 ### Convective weather
 
@@ -1431,7 +1443,11 @@ See indicated airspeed.
 
 ### ICAO
 
-See International Civil Aviation Organization. **Ident.** Air Traffic Control request for a pilot to push the button on the transponder to identify return on the controller’s scope.
+See International Civil Aviation Organization.
+
+### Ident
+
+Air Traffic Control request for a pilot to push the button on the transponder to identify return on the controller’s scope.
 
 ### IFR
 
@@ -1737,7 +1753,11 @@ An imaginary line through an aircraft from nose to tail, passing through its cen
 
 ### Longitudinal stability (pitching)
 
-Stability about the lateral axis. A desirable characteristic of an airplane whereby it tends to return to its trimmed angle of attack after displacement. **Low or medium frequency.** A frequency range between 190 and 535 kHz with the medium frequency above 300 kHz. Generally associated with nondirectional beacons transmitting a continuous carrier with either a 400 or 1,020 Hz modulation.
+Stability about the lateral axis. A desirable characteristic of an airplane whereby it tends to return to its trimmed angle of attack after displacement.
+
+### Low or medium frequency
+
+A frequency range between 190 and 535 kHz with the medium frequency above 300 kHz. Generally associated with nondirectional beacons transmitting a continuous carrier with either a 400 or 1,020 Hz modulation.
 
 ### Lubber line
 
@@ -2257,7 +2277,11 @@ See pilot in command.
 
 ### Pilotage
 
-Navigation by visual reference to landmarks. **Pilot in command (PIC).** The pilot responsible for the operation and safety of an aircraft.
+Navigation by visual reference to landmarks.
+
+### Pilot in command (PIC)
+
+The pilot responsible for the operation and safety of an aircraft.
 
 ### Pilot report (PIREP)
 
@@ -2443,7 +2467,11 @@ An electronic altimeter that determines the height of an aircraft above the terr
 
 ### Radio frequency (RF)
 
-A term that refers to alternating current (AC) having characteristics such that, if the current is input to antenna, an electromagnetic (EM) field is generated suitable for wireless broadcasting and/or communications. **Radio magnetic indicator (RMI).** An electronic navigation instrument that combines a magnetic compass with an ADF or VOR. The card of the RMI acts as a gyro-stabilized magnetic compass, and shows the magnetic heading the aircraft is flying.
+A term that refers to alternating current (AC) having characteristics such that, if the current is input to antenna, an electromagnetic (EM) field is generated suitable for wireless broadcasting and/or communications.
+
+### Radio magnetic indicator (RMI)
+
+An electronic navigation instrument that combines a magnetic compass with an ADF or VOR. The card of the RMI acts as a gyro-stabilized magnetic compass, and shows the magnetic heading the aircraft is flying.
 
 ### Radiosonde
 
@@ -2709,7 +2737,11 @@ Presents four panels showing forecast significant weather.
 
 ### Simplex
 
-Transmission and reception on the same frequency. **Simplified directional facility (SDF).** A NAVAID used for nonprecision instrument approaches. The final approach course is similar to that of an ILS localizer; however, the SDF course may be offset from the runway, generally not more than 3°, and the course may be wider than the localizer, resulting in a lower degree of accuracy.
+Transmission and reception on the same frequency.
+
+### Simplified directional facility (SDF)
+
+A NAVAID used for nonprecision instrument approaches. The final approach course is similar to that of an ILS localizer; however, the SDF course may be offset from the runway, generally not more than 3°, and the course may be wider than the localizer, resulting in a lower degree of accuracy.
 
 ### Single-pilot resource management (SRM)
 
@@ -3075,7 +3107,11 @@ Includes the federal aviation regulations governing the operation of aircraft, a
 
 ### Torque
 
-(1) A resistance to turning or twisting. (2) Forces that produce a twisting or rotating motion. (3) In an airplane, the tendency of the aircraft to turn (roll) in the opposite direction of rotation of the engine and propeller. (4) In helicopters with a single, main rotor system, the tendency of the helicopter to turn in the opposite direction of the main rotor rotation. **Torquemeter.** An instrument used with some of the larger reciprocating engines and turboprop or turboshaft engines to measure the reaction between the propeller reduction gears and the engine case.
+(1) A resistance to turning or twisting. (2) Forces that produce a twisting or rotating motion. (3) In an airplane, the tendency of the aircraft to turn (roll) in the opposite direction of rotation of the engine and propeller. (4) In helicopters with a single, main rotor system, the tendency of the helicopter to turn in the opposite direction of the main rotor rotation.
+
+### Torquemeter
+
+An instrument used with some of the larger reciprocating engines and turboprop or turboshaft engines to measure the reaction between the propeller reduction gears and the engine case.
 
 ### Total drag
 
