@@ -1,73 +1,18 @@
 // Build-time links that turn the handbook text into Nutshell expandables:
-// 1. "Figure 4-3" in the text opens that figure in place.
-// 2. The first use of each glossary term in a top-level (h2) section opens its
-//    definition, unless sources/glossary-links/ lists the term as skipped.
+// 1. "Figure 4-3" opens that figure in place, in this chapter or another.
+// 2. "Chapter 5, Aerodynamics of Flight" opens that chapter's introduction.
+// 3. The first use of each glossary term or acronym in a top-level (h2)
+//    section opens its explanation.
+// 4. Glossary and acronym entries link each other the same way, and end with
+//    the chapter sections that say most about them.
 // The Markdown under src/content stays the FAA's text; links are generated
 // here so they follow when the glossary or a chapter changes.
-import { readFileSync } from 'node:fs';
-import { figureHash, normalize, sectionHash } from './nutshell-match.mjs';
+import { isCoded } from './acronyms.mjs';
+import { normalize, sectionHash } from './nutshell-match.mjs';
+import { loadReferences } from './references.mjs';
 
-const GLOSSARY = new URL('../content/handbooks/phak/glossary.md', import.meta.url);
-const SKIP = new URL('../../sources/glossary-links/phak.json', import.meta.url);
-const GLOSSARY_PATH = '/phak/glossary';
-const FIGURE_RE = /\bFigure (\d+-\d+)\b/g;
-
-function plainText(markdown) {
-  return markdown.replace(/<[^>]+>/g, '').replace(/\\(.)/g, '$1').trim();
-}
-
-/** Glossary terms and the text forms that should link to each. */
-export function loadGlossary(
-  markdown = readFileSync(GLOSSARY, 'utf8'),
-  skip = new Set(Object.keys(JSON.parse(readFileSync(SKIP, 'utf8')).skip)),
-) {
-  const entries = [];
-  const blocks = markdown.split(/^### /m).slice(1);
-  for (const block of blocks) {
-    const [headingLine, ...rest] = block.split('\n');
-    const term = plainText(headingLine);
-    const definition = rest.join('\n').split(/\n#{1,3} /)[0].trim();
-    entries.push({ term, definition });
-  }
-  const byNormal = new Map(entries.map((e) => [normalize(e.term), e]));
-  const forms = [];
-  for (const e of entries) {
-    // "See air data computer." entries link straight to the entry they name.
-    const see = e.definition.match(/^See ([^.]+)\.$/);
-    const target = (see && byNormal.get(normalize(see[1]))) || e;
-    if (skip.has(e.term) || skip.has(target.term)) continue;
-    const base = e.term.replace(/\s*\([^)]*\)\s*$/, '');
-    const abbrev = e.term.match(/\(([A-Z][A-Z0-9/–-]{2,})\)$/)?.[1];
-    for (const text of new Set([e.term, base])) {
-      if (text.length >= 4 && /[a-z]/.test(text)) forms.push({ text, caseSensitive: false, target: target.term });
-    }
-    if (abbrev) forms.push({ text: abbrev, caseSensitive: true, target: target.term });
-    if (/^[A-Z][A-Z0-9]{2,}$/.test(e.term)) forms.push({ text: e.term, caseSensitive: true, target: target.term });
-  }
-  forms.sort((a, b) => b.text.length - a.text.length);
-  return forms;
-}
-
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-function buildMatcher(forms) {
-  const byLower = new Map();
-  for (const f of forms) {
-    const key = f.caseSensitive ? f.text : f.text.toLowerCase();
-    if (!byLower.has(key)) byLower.set(key, f);
-  }
-  const pattern = forms.map((f) => escapeRe(f.text)).join('|');
-  const re = new RegExp(`(?<![\\w-])(${pattern})(?![\\w-])`, 'gi');
-  return (text) => {
-    const hits = [];
-    for (const m of text.matchAll(re)) {
-      const f = byLower.get(m[1]) ?? byLower.get(m[1].toLowerCase());
-      if (!f || (f.caseSensitive && f.text !== m[1])) continue;
-      hits.push({ index: m.index, length: m[1].length, text: m[1], form: f });
-    }
-    return hits;
-  };
-}
+const FIGURES_RE = /\bFigures? \d+-\d+(?:(?:,? and |,? or |, | through | to )\d+-\d+)*/g;
+const CHAPTER_RE = /\bChapter (\d+)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 
 const link = (href, text) => ({
   type: 'element',
@@ -93,63 +38,132 @@ function rewriteText(node, makeLinks) {
   node.children = out;
 }
 
+/** Links "V<sub>NE</sub>": Markdown leaves the tags as raw nodes between text nodes. */
+function linkSubscripts(node, find) {
+  const kids = node.children ?? [];
+  for (let i = 0; i < kids.length; i++) {
+    if (kids[i].type === 'element' && kids[i].tagName !== 'a') linkSubscripts(kids[i], find);
+    const [text, open, sub, close] = kids.slice(i, i + 4);
+    if (text.type !== 'text' || open?.value !== '<sub>' || sub?.type !== 'text' || close?.value !== '</sub>') continue;
+    const base = text.value.match(/(?<![A-Za-z])[A-Z]{1,2}(?:\/[A-Z])?$/)?.[0];
+    const href = base && find(base, sub.value);
+    if (!href) continue;
+    text.value = text.value.slice(0, -base.length);
+    const a = link(href, base);
+    a.children.push({ type: 'element', tagName: 'sub', properties: {}, children: [sub] });
+    kids.splice(i + 1, 3, a);
+  }
+}
+
 function splitWithLinks(value, hits) {
   const parts = [];
   let at = 0;
   for (const h of hits) {
     if (h.index > at) parts.push({ type: 'text', value: value.slice(at, h.index) });
-    parts.push(h.node);
+    parts.push(link(h.href, h.text));
     at = h.index + h.length;
   }
   if (at < value.length) parts.push({ type: 'text', value: value.slice(at) });
   return parts;
 }
 
-export default function rehypeFaaLinks(options = {}) {
-  const forms = options.glossaryForms ?? loadGlossary();
-  const matchTerms = buildMatcher(forms);
-
-  return (tree, file) => {
-    const isGlossary = /glossary\.md$/.test(file.path ?? file.history?.[0] ?? '');
-
-    // Figures are raw HTML blocks written by the converter.
-    const captions = new Map();
-    for (const node of tree.children) {
-      if (node.type !== 'raw') continue;
-      const m = node.value.match(/<figure id="figure-(\d+-\d+)"[\s\S]*?<em>([\s\S]*?)<\/em>/);
-      if (m) captions.set(m[1], m[2].replace(/&amp;/g, '&'));
+/** Links to figures and chapters, wherever they are in the handbook. */
+function crossReferences(value, slug, refs) {
+  const hits = [];
+  for (const m of value.matchAll(FIGURES_RE)) {
+    for (const [i, n] of [...m[0].matchAll(/\d+-\d+/g)].entries()) {
+      const figure = refs.figures.get(n[0]);
+      if (!figure) continue;
+      const start = i === 0 ? 0 : n.index; // the first link takes the word "Figure" with it
+      const text = m[0].slice(start, n.index + n[0].length);
+      hits.push({ index: m.index + start, length: text.length, text, href: `${figure.slug === slug ? '' : `/${refs.handbook}/${figure.slug}`}${figure.hash}` });
     }
+  }
+  for (const m of value.matchAll(CHAPTER_RE)) {
+    const chapter = refs.chapters.get(Number(m[1]));
+    if (!chapter || chapter.slug === slug) continue;
+    const named = m[2] && normalize(m[2]).startsWith(normalize(chapter.title));
+    // "Chapter 4, “Air Traffic Control,” of the AIM" is another book's chapter.
+    if (!named && (m[2] || /^[,”"]? of (the|FAA|AC)\b/.test(value.slice(m.index + m[0].length)))) continue;
+    const text = named ? value.slice(m.index, m.index + m[0].length - (m[2].length - chapter.title.length)) : `Chapter ${m[1]}`;
+    const intro = refs.sections.find((s) => s.slug === chapter.slug);
+    if (intro) hits.push({ index: m.index, length: text.length, text, href: intro.href });
+  }
+  return hits;
+}
 
+/** "Read more: Lift (Ch. 5), …" for one glossary or acronym entry. */
+function readMore(sections) {
+  const children = [{ type: 'text', value: 'Read more: ' }];
+  sections.forEach((s, i) => {
+    if (i) children.push({ type: 'text', value: '; ' });
+    children.push(link(s.href, s.text), { type: 'text', value: ` (Ch. ${s.chapter})` });
+  });
+  return { type: 'element', tagName: 'p', properties: { className: ['read-more'], 'data-pagefind-ignore': '' }, children };
+}
+
+export default function rehypeFaaLinks(options = {}) {
+  return (tree, file) => {
+    const path = file.path ?? file.history?.[0] ?? '';
+    const [, handbook, slug] = path.match(/([^/]+)\/([^/]+)\.md$/) ?? [];
+    if (!handbook) return;
+    const refs = options.references ?? loadReferences(handbook);
+    // In these two parts every h3 is an entry, and each entry is read on its own.
+    const isEntries = slug === 'glossary' || slug === 'acronyms';
+
+    let self = null; // the entry being read, which must not link to itself
     let sectionHeading = '';
     let used = new Set();
+    const out = [];
+    const closeEntry = () => {
+      if (!self) return;
+      const about = refs.related(self.href, self.names);
+      if (about.length) out.push(readMore(about));
+      self = null;
+    };
+
     for (const node of tree.children) {
-      if (node.type !== 'element') continue;
-      if (/^h[1-6]$/.test(node.tagName)) {
-        sectionHeading = normalize(textOf(node));
-        if (/^h[12]$/.test(node.tagName)) used = new Set();
+      if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
+        if (isEntries) closeEntry();
+        const text = textOf(node).trim();
+        sectionHeading = normalize(text);
+        if (isEntries || /^h[12]$/.test(node.tagName)) used = new Set();
+        if (isEntries && node.tagName === 'h3') {
+          const [, base, inner] = text.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [null, text, ''];
+          self = { href: `/${handbook}/${slug}${sectionHash(text)}`, names: slug === 'acronyms' ? [inner] : [base] };
+        }
+        out.push(node);
         continue;
       }
-      if (!['p', 'ul', 'ol', 'blockquote'].includes(node.tagName)) continue;
+      out.push(node);
+      if (node.type !== 'element' || !['p', 'ul', 'ol', 'blockquote'].includes(node.tagName)) continue;
 
+      const here = (href) => (href.startsWith(`/${handbook}/${slug}#`) ? href.slice(href.indexOf('#')) : href);
+      const take = (href, name) => {
+        if (used.has(href) || href === self?.href || name === sectionHeading) return false;
+        used.add(href);
+        return true;
+      };
+      const skipWords = isCoded(textOf(node)); // sample weather reports and the like
+      linkSubscripts(node, (base, sub) => {
+        const to = refs.subscript(base, sub);
+        return to && take(to.href, normalize(to.term ?? base + sub)) ? here(to.href) : null;
+      });
       rewriteText(node, (value) => {
-        const hits = [];
-        for (const m of value.matchAll(FIGURE_RE)) {
-          if (!captions.has(m[1])) continue;
-          hits.push({ index: m.index, length: m[0].length, node: link(figureHash(m[1], captions.get(m[1])), m[0]) });
+        const hits = crossReferences(value, slug, refs);
+        const words = skipWords ? [] : [
+          ...refs.matchTerms(value).map((t) => ({ ...t, href: refs.glossaryHref(t.term), name: normalize(t.term) })),
+          ...refs.acronymsIn(value, slug).filter((a) => a.to).map((a) => ({ ...a, href: a.to.href, name: normalize(a.to.term ?? a.to.sense.expansion) })),
+        ].sort((a, b) => a.index - b.index || b.length - a.length);
+        for (const w of words) {
+          if (hits.some((f) => w.index < f.index + f.length && f.index < w.index + w.length)) continue;
+          if (take(w.href, w.name)) hits.push({ ...w, href: here(w.href) });
         }
-        if (!isGlossary) {
-          for (const h of matchTerms(value)) {
-            const target = h.form.target;
-            if (used.has(target) || normalize(target) === sectionHeading) continue;
-            if (hits.some((f) => h.index < f.index + f.length && f.index < h.index + h.length)) continue;
-            used.add(target);
-            hits.push({ index: h.index, length: h.length, node: link(`${GLOSSARY_PATH}${sectionHash(target)}`, h.text) });
-          }
-        }
-        hits.sort((a, b) => a.index - b.index);
-        return splitWithLinks(value, hits);
+        return splitWithLinks(value, hits.sort((a, b) => a.index - b.index));
       });
     }
+    if (isEntries) closeEntry();
+    tree.children = out;
   };
 }
 

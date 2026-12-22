@@ -1,7 +1,7 @@
 /* Nutshell v1.0.8 by Nicky Case (CC0, see NUTSHELL-LICENSE), from
    https://raw.githubusercontent.com/ncase/nutshell/v1.0.8/nutshell.js
    (sha256 6aa10306fb1a20891f4096c419db0e723fc2c0b040de1ebe494248f2684c7813).
-   Two local changes, each marked "PATCH (NutshelledFAAHandbooks)":
+   Three local changes, each marked "PATCH (NutshelledFAAHandbooks)":
    1. A #Heading link picks a heading whose whole text matches before falling
       back to the first heading that merely contains it, so "#Pressure" no
       longer opens "Atmospheric Pressure".
@@ -651,6 +651,12 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             let linkText = document.createElement('span');
             //linkText.innerHTML = ex.innerText.slice(ex.innerText.indexOf(':')+1); // CURSED LINE
             linkText.innerText = ex.innerText.slice(ex.innerText.indexOf(':')+1);
+            // PATCH (NutshelledFAAHandbooks) 3: keep a trailing subscript (V-speeds).
+            let sub = ex.lastElementChild;
+            if(sub && sub.tagName=='SUB'){
+                linkText.innerText = linkText.innerText.slice(0, -sub.innerText.length);
+                linkText.appendChild(sub.cloneNode(true));
+            }
             linkText.className = 'nutshell-expandable-text';
             let ballUp = document.createElement('span');
             ballUp.className = 'nutshell-ball-up';

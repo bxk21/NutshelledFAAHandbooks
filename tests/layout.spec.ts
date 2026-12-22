@@ -34,6 +34,34 @@ test('figures stay on a light card in dark mode and are dimmed, not inverted', a
   expect(await figure.locator('img').evaluate((img) => getComputedStyle(img).filter)).toBe('brightness(0.88)');
 });
 
+test('an acronym opens its explanation, which links on to a chapter', async ({ page }) => {
+  await page.goto('/phak/12-weather-theory');
+  const acronym = page.locator('#content a.nutshell-expandable[href*="/phak/acronyms#"]').first();
+  await acronym.click();
+  const bubble = page.locator('#content .nutshell-bubble').first();
+  await expect(bubble).toContainText('Read more:');
+  await bubble.locator('p', { hasText: 'Read more:' }).locator('a.nutshell-expandable').first().click();
+  await expect(bubble.locator('.nutshell-bubble').first()).toContainText(/\w{4}/);
+});
+
+test('a V-speed keeps its subscript and opens its definition', async ({ page }) => {
+  await page.goto('/phak/08-flight-instruments');
+  const speed = page.locator('#content a.nutshell-expandable:has(sub)').first();
+  await expect(speed.locator('sub')).toHaveText(/^[A-Z0-9]+$/);
+  await speed.click();
+  await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/speed/i);
+});
+
+test('chapters named in the text link to them', async ({ page }) => {
+  await page.goto('/phak/05-aerodynamics-of-flight');
+  await expect(page.locator('#content a[href^="/phak/"][href*="#Introduction"]').first()).toBeAttached();
+});
+
+test('every chapter is listed on the home page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(19);
+});
+
 test.describe('on a phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'phone layout');
 

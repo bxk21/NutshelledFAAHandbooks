@@ -10,8 +10,8 @@ const entries = (await getCollection('handbooks')).sort((a, b) => (a.data.chapte
     <h1>Nutshelled FAA Handbooks</h1>
     <p>
       The FAA's pilot handbooks, searchable, with links that open in place. Tap an underlined term to read its
-      glossary definition without leaving the page, or tap a figure reference to see the figure. Search from
-      the bar at the bottom of the screen.
+      definition without leaving the page, tap an acronym to see what it stands for, or tap a figure
+      reference to see the figure. Search from the bar at the bottom of the screen.
     </p>
     {Object.entries(handbooks).map(([id, book]) => (
       <section>
@@ -21,12 +21,11 @@ const entries = (await getCollection('handbooks')).sort((a, b) => (a.data.chapte
             .filter((e) => e.data.handbook === id)
             .map((e) => (
               <li>
-                <a href={`/${e.id}`}>{e.data.kind === 'glossary' ? 'Glossary' : `Chapter ${e.data.chapter}: ${e.data.title}`}</a>
+                <a href={`/${e.id}`}>{e.data.kind === 'chapter' ? `Chapter ${e.data.chapter}: ${e.data.title}` : e.data.title}</a>
               </li>
             ))}
         </ul>
       </section>
     ))}
-    <p>This prototype holds one chapter and the glossary of the Pilot's Handbook of Aeronautical Knowledge.</p>
   </article>
 </Base>

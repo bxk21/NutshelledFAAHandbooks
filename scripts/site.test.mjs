@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { parseHTML } from 'linkedom';
 import { figureHash, normalize, resolveHash, sectionHash } from '../src/lib/nutshell-match.mjs';
 import { checkLink, duplicateHeadings } from './check-headings.mjs';
-import rehypeFaaLinks, { loadGlossary } from '../src/lib/rehype-faa-links.mjs';
+import { buildReferences } from '../src/lib/references.mjs';
+import rehypeFaaLinks from '../src/lib/rehype-faa-links.mjs';
 
 const body = (html) => parseHTML(`<!doctype html><html><body>${html}</body></html>`).document.body;
 
@@ -55,11 +56,25 @@ const el = (tagName, children) => ({ type: 'element', tagName, properties: {}, c
 const links = (node) =>
   node.type === 'element' && node.tagName === 'a' ? [[node.properties.href, node.children[0].value]] : (node.children ?? []).flatMap(links);
 
-function transform(tree) {
-  const forms = loadGlossary(GLOSSARY, new Set(['Station']));
-  rehypeFaaLinks({ glossaryForms: forms })(tree, { path: 'src/content/handbooks/phak/04-principles-of-flight.md' });
+const figure = (n, caption) => `<figure id="figure-${n}"><p><img src="f.webp"><br><strong>Figure ${n}.</strong> <em>${caption}</em></p></figure>`;
+const PARTS = [
+  { slug: '04-principles-of-flight', chapter: 4, title: 'Principles of Flight', markdown: `## Introduction\n\nIt starts.\n\n${figure('4-2', 'Standard sea level pressure.')}\n` },
+  {
+    slug: '14-airport-operations', chapter: 14, title: 'Airport Operations',
+    markdown: `## Introduction\n\nThe glideslope (GS) leads down.\n\n## Lift on Approach\n\nLift and the ILS.\n\n${figure('14-1', 'A runway.')}\n`,
+  },
+];
+const ACRONYMS = {
+  entries: [['GS', 'groundspeed', 'Speed over the ground.'], ['GS', 'glideslope', 'Vertical guidance.'], ['ILS', 'instrument landing system', 'Radio guidance to a runway.']],
+  ignore: { words: { places: ['OK'] }, patterns: ['[A-Z]\\d'] },
+};
+const references = buildReferences({ handbook: 'phak', parts: PARTS, glossary: GLOSSARY, skipTerms: ['Station'], acronyms: ACRONYMS });
+
+function transform(tree, slug = '04-principles-of-flight') {
+  rehypeFaaLinks({ references })(tree, { path: `src/content/handbooks/phak/${slug}.md` });
   return links(tree);
 }
+const page = (...ps) => ({ type: 'root', children: [el('h2', [text('Units')]), ...ps.map((p) => el('p', [text(p)]))] });
 
 test('a term links at its first use in each h2 section, longest form first', () => {
   const tree = {
@@ -106,4 +121,30 @@ test('a "See X." entry links straight to X, and figure references open the figur
     ['/phak/glossary#Lift', ':LFT'],
     [figureHash('4-2', 'Standard sea level pressure.'), ':Figure 4-2'],
   ]);
+});
+
+test('a figure in another chapter, and each figure in a list, opens', () => {
+  assert.deepEqual(transform(page('See Figures 4-2 and 14-1.')), [
+    [figureHash('4-2', 'Standard sea level pressure.'), ':Figures 4-2'],
+    [`/phak/14-airport-operations${figureHash('14-1', 'A runway.')}`, ':14-1'],
+  ]);
+});
+
+test('"Chapter 14" links to that chapter, but not when it is another book’s', () => {
+  assert.deepEqual(transform(page('Read Chapter 14, Airport Operations, first.')), [['/phak/14-airport-operations#Introduction', ':Chapter 14, Airport Operations']]);
+  assert.deepEqual(transform(page('Read Chapter 14, “Air Traffic Control,” of the AIM, or Chapter 14 of the AIM.')), []);
+});
+
+test('an acronym opens the meaning its own chapter spells out, and the usual one elsewhere', () => {
+  assert.deepEqual(transform(page('Check the GS.')), [['/phak/acronyms#GSgroundspeed', ':GS']]);
+  assert.deepEqual(transform(page('Check the GS.'), '14-airport-operations'), [['/phak/acronyms#GSglideslope', ':GS']]);
+});
+
+test('coded weather reports, places and codes are not linked', () => {
+  assert.deepEqual(transform(page('METAR KGGG 161753Z AUTO ILS', 'Go to OK by A1.')), []);
+});
+
+test('a glossary entry links other entries but not itself, and ends with where to read more', () => {
+  const tree = { type: 'root', children: [el('h3', [text('Lift')]), el('p', [text('Lift opposes drag.')])] };
+  assert.deepEqual(transform(tree, 'glossary'), [['#Drag', ':drag'], ['/phak/14-airport-operations#LiftonApproach', ':Lift on Approach']]);
 });

@@ -1,0 +1,46 @@
+// Writes each handbook's acronym page, src/content/handbooks/<handbook>/acronyms.md,
+// before every build. It is generated, not committed: the meanings come from
+// the chapters, the glossary and sources/acronyms/, so a new edition's acronyms
+// appear on it without anyone editing a list.
+//   node scripts/build-acronyms.mjs           write the pages
+//   node scripts/build-acronyms.mjs --check   also exit 1 when a chapter uses an acronym nothing explains
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { loadReferences } from '../src/lib/references.mjs';
+
+const root = new URL('..', import.meta.url);
+const handbooks = JSON.parse(readFileSync(new URL('sources/handbooks.json', root), 'utf8'));
+const escapeMd = (t) => t.replace(/([\\`*_[\]<>])/g, '\\$1');
+const sentence = (t) => `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : '.'}`;
+
+let missing = 0;
+for (const [id, book] of Object.entries(handbooks)) {
+  if (!existsSync(new URL(`src/content/handbooks/${id}/`, root))) continue;
+  const refs = loadReferences(id);
+  const page = refs.acronymPage();
+  const lines = [
+    '---', 'title: "Acronyms"', `handbook: ${id}`, 'kind: acronyms', `edition: ${book.edition}`, `source: ${book.page}`, '---', '',
+    `Acronyms used in the ${book.shortTitle}. The explanations here are this site’s own words, not the FAA’s; the ones the FAA glossary defines are listed at the end and open its definition.`, '',
+  ];
+  let letter = '';
+  for (const a of page.own) {
+    if (a.heading[0].toUpperCase() !== letter) lines.push(`## ${(letter = a.heading[0].toUpperCase())}`, '');
+    lines.push(`### ${a.abbr.includes('_') ? a.abbr.replace(/_(.+)/, '<sub>$1</sub>') : escapeMd(a.abbr)} (${escapeMd(a.expansion)})`, '', escapeMd(a.text || sentence(a.expansion)), '');
+  }
+  if (page.glossary.length) {
+    lines.push('## In the FAA glossary', '');
+    for (const g of page.glossary) lines.push(`- [:${escapeMd(g.abbr.replace('_', ''))}](${g.href}): ${escapeMd(g.term)}`);
+    lines.push('');
+  }
+  writeFileSync(new URL(`src/content/handbooks/${id}/acronyms.md`, root), lines.join('\n'));
+
+  const unknown = refs.unexplained();
+  missing += unknown.length;
+  console.log(`acronyms: ${id}: ${page.own.length} explained here, ${page.glossary.length} by the glossary, ${unknown.length} unexplained`);
+  const spelledOnly = refs.autoAcronyms().map((a) => `${a.abbr} = ${a.expansion}`);
+  if (spelledOnly.length) console.log(`  spelled out by the text but not explained: ${spelledOnly.join('; ')}`);
+  for (const u of unknown) console.log(`  unexplained: ${u.abbr} ×${u.count} (${u.slug}) …${u.context}…`);
+}
+if (process.argv.includes('--check') && missing) {
+  console.error('Add each to "entries" or "ignore" in sources/acronyms/.');
+  process.exit(1);
+}

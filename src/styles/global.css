@@ -94,6 +94,12 @@ figure p {
 }
 figure img { display: block; max-width: 100%; height: auto; filter: var(--figure-filter); margin-bottom: 0.5rem; }
 
+article table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.95rem; }
+article th, article td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
+
+/* Where a glossary or acronym entry points on to the chapters. */
+.read-more { font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
+
 .glossary-letters { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0; list-style: none; }
 .glossary-letters a { display: inline-flex; min-width: var(--tap); min-height: var(--tap); align-items: center; justify-content: center; }
 

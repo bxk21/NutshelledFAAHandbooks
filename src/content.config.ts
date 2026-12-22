@@ -8,7 +8,7 @@ const handbooks = defineCollection({
     title: z.string(),
     handbook: z.string(),
     chapter: z.number().optional(),
-    kind: z.enum(['chapter', 'glossary']),
+    kind: z.enum(['chapter', 'glossary', 'acronyms']),
     edition: z.string(),
     source: z.url(),
     pages: z.string().optional(),

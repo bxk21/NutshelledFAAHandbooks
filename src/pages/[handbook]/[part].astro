@@ -14,15 +14,15 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const book = handbooks[entry.data.handbook as keyof typeof handbooks];
-const letters = entry.data.kind === 'glossary' ? headings.filter((h) => h.depth === 2) : [];
-const heading = entry.data.kind === 'glossary' ? `${book.shortTitle} Glossary` : `Chapter ${entry.data.chapter}: ${entry.data.title}`;
+const letters = entry.data.kind === 'chapter' ? [] : headings.filter((h) => h.depth === 2);
+const heading = entry.data.kind !== 'chapter' ? `${book.shortTitle} ${entry.data.title}` : `Chapter ${entry.data.chapter}: ${entry.data.title}`;
 ---
 <Base title={heading} description={`${book.title}, ${entry.data.edition}`}>
   <article data-pagefind-body data-pagefind-filter={`handbook:${book.shortTitle}`}>
     <h1 data-pagefind-meta="title">{heading}</h1>
     <p class="article-meta">
-      {book.title} ({entry.data.edition}){entry.data.pages && `, pages ${entry.data.pages}`}.
-      <a href={entry.data.source}>FAA PDF</a>
+      {book.title} ({entry.data.edition}){entry.data.pages && `, pages ${entry.data.pages}`}.{' '}
+      <a href={entry.data.source}>{entry.data.kind === 'acronyms' ? 'FAA handbook page' : 'FAA PDF'}</a>
     </p>
     {letters.length > 0 && (
       <nav aria-label="Letters" data-pagefind-ignore>
