@@ -429,7 +429,7 @@ A condition where aileron deflection is in the opposite direction of rudder defl
 
 ### Crossfeed
 
-A system that allows either engine on a twin- engine airplane to draw fuel from any fuel tank.
+A system that allows either engine on a twin-engine airplane to draw fuel from any fuel tank.
 
 ### Crosswind component
 

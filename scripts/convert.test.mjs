@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rightColumn } from '../tools/convert/columns.mjs';
+import { joinHyphens, joinWords } from '../tools/convert/hyphens.mjs';
 import { gapsInLine, joinFractions } from '../tools/convert/pdf-layout.mjs';
 
 const line = (x, y, w, str = 'words', type = 'body') => ({ x, y, w, size: 10, str, role: { type } });
@@ -39,4 +40,12 @@ test('a picture can stand at the start or the end of a line', () => {
   assert.deepEqual(gaps, [[321, 333], [431, 434], [484, 558]]);
   // Nothing beside the first line reaches further than it does.
   assert.deepEqual(gapsInLine(lines[0], lines).map(({ r, next }) => next.x - r.x - r.w), [0, 0]);
+});
+
+test('words broken over two lines are whole again', () => {
+  assert.equal(joinHyphens('and cross- check it; go- arounds'), 'and cross-check it; go-arounds');
+  assert.equal(joinHyphens('high- and low-wing, two- to three-day'), 'high- and low-wing, two- to three-day');
+  assert.equal(joinHyphens('<figure>cross- check</figure>'), '<figure>cross- check</figure>');
+  const words = new Set(['compressor', 'low', 'wing', 'ex']);
+  assert.equal(joinWords('com- pressor, atmo- spheric, low- wing', words), 'compressor, atmospheric, low- wing');
 });

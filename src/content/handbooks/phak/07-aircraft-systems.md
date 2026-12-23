@@ -911,7 +911,7 @@ In a typical pressurization system, the cabin, flight compartment, and baggage c
 
 A cabin pressurization system typically maintains a cabin pressure altitude of approximately 8,000 feet at the maximum designed cruising altitude of an aircraft. This prevents rapid changes of cabin altitude that may be uncomfortable or cause injury to passengers and crew. In addition, the pressurization system permits a reasonably fast exchange of air from the inside to the outside of the cabin. This is necessary to eliminate odors and to remove stale air. *\[Figure 7-41\]*
 
-<figure id="figure-7-41" data-figure-words="Atmosphere pressure Altitude psi Sea level The which standard air equal can found feet atmo- spheric adding this cabin differential difference psid total obtained" data-pagefind-index-attrs="data-figure-words">
+<figure id="figure-7-41" data-figure-words="Atmosphere pressure Altitude psi Sea level The which standard air equal can found feet atmospheric adding this cabin differential difference psid total obtained" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/07-aircraft-systems/figure-7-41.webp" class="figure-zoom"><img src="/figures/phak/07-aircraft-systems/figure-7-41.webp" alt="Figure 7-41. Standard atmospheric pressure chart." width="352" height="309" loading="lazy" decoding="async"></a><br><strong>Figure 7-41.</strong> <em>Standard atmospheric pressure chart.</em></p>
 </figure>
 

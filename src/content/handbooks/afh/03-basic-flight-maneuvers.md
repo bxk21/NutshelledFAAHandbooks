@@ -244,7 +244,7 @@ Therefore, the outside wing travels at a faster airspeed than the inside wing an
 
 ### Establishing a Turn
 
-On most light single-engine airplanes, the top surface of the engine cowling is fairly flat, and its horizontal surface to the natural horizon provides a reasonable indication for initially setting the degree of bank angle. *\[Figure 3-16\]* The pilot should then cross- check the flight instruments to verify that the correct bank angle has been achieved. Information obtained from the attitude indicator shows the angle of the wing in relation to the horizon.
+On most light single-engine airplanes, the top surface of the engine cowling is fairly flat, and its horizontal surface to the natural horizon provides a reasonable indication for initially setting the degree of bank angle. *\[Figure 3-16\]* The pilot should then cross-check the flight instruments to verify that the correct bank angle has been achieved. Information obtained from the attitude indicator shows the angle of the wing in relation to the horizon.
 
 <figure id="figure-3-16">
 <p><a href="/figures/afh/03-basic-flight-maneuvers/figure-3-16.webp" class="figure-zoom"><img src="/figures/afh/03-basic-flight-maneuvers/figure-3-16.webp" alt="Figure 3-16. Visual reference for angle of bank." width="827" height="257" loading="lazy" decoding="async"></a><br><strong>Figure 3-16.</strong> <em>Visual reference for angle of bank.</em></p>

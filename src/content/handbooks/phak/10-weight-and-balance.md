@@ -283,7 +283,7 @@ The shift has caused the CG to shift to station 78.5.
 </figure>
 
 <figure id="box-11-3">
-<p><a href="/figures/phak/10-weight-and-balance/box-11-3.webp" class="figure-zoom"><img src="/figures/phak/10-weight-and-balance/box-11-3.webp" alt="Example Given: Aircraft total weight 7,800 lb CG station 81.5 in Aft CG limit 80.5 in Determine how much cargo must be shifted from the aft cargo compart- ment at station 150 to the forward cargo compartment at station 30 to move the CG to exactly the aft limit. Solution: Weight to be shifted CG = Total weight Distance weight is shifted Weight to be shifted 1.0 in = 7,800 lb 120 in Weight to be shifted = 65 lb" data-pagefind-index-attrs="alt" width="351" height="252" loading="lazy" decoding="async"></a></p>
+<p><a href="/figures/phak/10-weight-and-balance/box-11-3.webp" class="figure-zoom"><img src="/figures/phak/10-weight-and-balance/box-11-3.webp" alt="Example Given: Aircraft total weight 7,800 lb CG station 81.5 in Aft CG limit 80.5 in Determine how much cargo must be shifted from the aft cargo compartment at station 150 to the forward cargo compartment at station 30 to move the CG to exactly the aft limit. Solution: Weight to be shifted CG = Total weight Distance weight is shifted Weight to be shifted 1.0 in = 7,800 lb 120 in Weight to be shifted = 65 lb" data-pagefind-index-attrs="alt" width="351" height="252" loading="lazy" decoding="async"></a></p>
 </figure>
 
 A simpler solution may be obtained by using a computer or calculator and a proportional formula. This can be done because the CG will shift a distance that is proportional to the distance the weight is shifted.

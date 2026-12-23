@@ -11,6 +11,7 @@ import { basename, join } from 'node:path';
 import { createCanvas } from '@napi-rs/canvas';
 import sharp from 'sharp';
 import { rightColumn } from './columns.mjs';
+import { joinHyphens, joinWords } from './hyphens.mjs';
 import { gapsInLine, openPdf, readPage } from './pdf-layout.mjs';
 import { normalize } from '../../src/lib/nutshell-match.mjs';
 import { PROFILES } from './profiles.mjs';
@@ -119,7 +120,7 @@ columnWidth = [...counts].sort((a, b) => b[1] - a[1])[0][0];
 const blocks = buildBlocks(items);
 vocabulary = new Set(blocks.filter((b) => b.segments).flatMap((b) => blockText(b).toLowerCase().match(/[a-z]+/g) ?? []));
 const placed = placeFigures(blocks);
-const converted = part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed);
+const converted = joinHyphens(part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed));
 // Every letter of the running text must reach the page, whatever became of its
 // layout, except the "a." of a lettered list, which the page numbers itself.
 const markers = blocks.filter((b) => b.type === 'item' && /^[a-z]/.test(b.marker)).length;
@@ -476,10 +477,7 @@ function readingOrder(runs) {
     .replace(/(\s*\.){4,}\s*/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** "com- pressor" in a drawing's narrow column is a word the text uses whole. */
-function rejoined(text) {
-  return text.replace(/([A-Za-z]+)- ([a-z]+)/g, (all, a, b) => (vocabulary.has(`${a}${b}`.toLowerCase()) ? `${a}${b}` : all));
-}
+const rejoined = (text) => joinWords(text, vocabulary);
 
 /** The distinct words in a drawing, for the search index; numbers are not worth indexing. */
 function searchWords(text) {
@@ -584,7 +582,7 @@ function buildBlocks(flowItems) {
         && prev?.role.type === 'body'
         && !(part.kind === 'glossary' && !sameColumn && l.segments[0].bold)
         // In one column, the only thing a sentence runs past is a figure.
-        && (sameColumn ? gap < (profile.paragraphGap ?? 16) || (midSentence && (blocks.at(-1).type === 'figure' || (profile.margin && gap < 26 && prev.x1 - prev.colX > columnWidth * 0.85))) : fullPrevLine)
+        && (sameColumn ? gap < (profile.paragraphGap ?? 16) || (midSentence && last.type === 'item' && gap < 16 && Math.abs(l.x0 - last.textX) < 3) || (midSentence && (blocks.at(-1).type === 'figure' || (profile.margin && gap < 26 && prev.x1 - prev.colX > columnWidth * 0.85))) : fullPrevLine)
         // A line back at the margin ends a list item, unless it finishes its sentence.
         && !(last.type === 'item' && l.x0 - l.colX < 15 && !(sameColumn && Math.abs(l.x0 - last.textX) < 3) && (sameColumn ? gap < 16 : /[.!?]$/.test(blockText(last).trim())));
       // A whole line in italics with extra space under it is a fifth-level heading.
@@ -608,6 +606,8 @@ function buildBlocks(flowItems) {
 // Joins a wrapped line onto a block. FAA text breaks lines only between words,
 // so a trailing hyphen is a real hyphen ("high-" + "pressure").
 function appendLine(block, segments) {
+  // A space set on its own after the last word would hide the hyphen before it.
+  while (block.segments.length > 1 && !block.segments.at(-1).text.trim()) block.segments.pop();
   const tail = block.segments.at(-1);
   const end = tail.text;
   if (/[A-Za-z]-\s*$/.test(end) && !/^(and|or|to)(\s|$)/.test(segments[0].text.trim())) {
@@ -674,16 +674,18 @@ function figureHtml(f) {
   if (!f.number) {
     return [
       `<figure id="${f.id}"${credit}>`,
-      `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${attr(f.text || 'Illustration')}" data-pagefind-index-attrs="alt" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a></p>`,
+      `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${attr(rejoined(f.text) || 'Illustration')}" data-pagefind-index-attrs="alt" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a></p>`,
       '</figure>',
     ].join('\n');
   }
-  const alt = attr(`Figure ${f.number}. ${f.captionText}`);
-  const words = searchWords(rejoined(f.text));
+  const caption = joinHyphens(f.captionText);
+  const alt = attr(`Figure ${f.number}. ${caption}`);
+  // Numbers dropped from between the halves of a word can leave them side by side.
+  const words = rejoined(searchWords(rejoined(f.text)));
   const attrs = `${credit}${words ? ` data-figure-words="${attr(words)}" data-pagefind-index-attrs="data-figure-words"` : ''}`;
   return [
     `<figure id="figure-${f.number}"${attrs}>`,
-    `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${alt}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a><br><strong>Figure ${f.number}.</strong> <em>${escapeHtml(f.captionText)}</em></p>`,
+    `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${alt}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a><br><strong>Figure ${f.number}.</strong> <em>${escapeHtml(caption)}</em></p>`,
     '</figure>',
   ].join('\n');
 }

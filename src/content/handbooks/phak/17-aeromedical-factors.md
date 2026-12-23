@@ -648,7 +648,7 @@ Often time, pilots have no say in how airfield operations are handled, but liste
 
 #### Self-Imposed Stress
 
-Night flight can be more fatiguing and stressful than day flight, and many self- imposed stressors can limit night vision. Pilots can control this type of stress by knowing the factors that can cause self-imposed stressors. Some of these factors are listed in the following paragraphs. *\[Figure 17-20\]*
+Night flight can be more fatiguing and stressful than day flight, and many self-imposed stressors can limit night vision. Pilots can control this type of stress by knowing the factors that can cause self-imposed stressors. Some of these factors are listed in the following paragraphs. *\[Figure 17-20\]*
 
 <figure id="figure-17-20" data-figure-words="DRUGS HYPOGLYCEMIA EXHAUSTION NUTRITIONAL DEFICIENCY POOR PHYSICAL POOL CONDITION ALCOHOL TOBACCO" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/17-aeromedical-factors/figure-17-20.webp" class="figure-zoom"><img src="/figures/phak/17-aeromedical-factors/figure-17-20.webp" alt="Figure 17-20. Self-imposed stress." width="357" height="236" loading="lazy" decoding="async"></a><br><strong>Figure 17-20.</strong> <em>Self-imposed stress.</em></p>

@@ -10,7 +10,7 @@ pages: "15-1 to 15-15"
 
 ## Introduction
 
-The turbopropeller-powered airplane flies and handles just like any other airplane of comparable size and weight, since the aerodynamics are the same. The major differences between flying a turboprop and other non-turbine-powered airplanes are found in the handling of the airplane’s powerplant and its associated systems, which are unique to gas turbine engines. The turbopropeller- powered airplane also has the advantage of being equipped with a constant speed, full feathering and reversing propeller—something normally not found on piston-powered airplanes.
+The turbopropeller-powered airplane flies and handles just like any other airplane of comparable size and weight, since the aerodynamics are the same. The major differences between flying a turboprop and other non-turbine-powered airplanes are found in the handling of the airplane’s powerplant and its associated systems, which are unique to gas turbine engines. The turbopropeller-powered airplane also has the advantage of being equipped with a constant speed, full feathering and reversing propeller—something normally not found on piston-powered airplanes.
 
 ## Gas Turbine Engine
 
@@ -43,7 +43,7 @@ The power output of a piston engine is measured in horsepower and is determined 
 
 Although the turboprop engine is more complicated and heavier than a turbojet engine of equivalent size and power, it delivers more thrust at low subsonic airspeeds. However, the advantages decrease as flight speed increases. In normal cruising speed ranges, the propulsive efficiency (output divided by input) of a turboprop decreases as speed increases.
 
-The propeller of a typical turboprop engine is responsible for roughly 90 percent of the total thrust under sea level conditions on a standard day. The excellent performance of a turboprop during takeoff and climb is the result of the ability of the propeller to accelerate a large mass of air while the airplane is moving at a relatively low ground and flight speed. “Turboprop,” however, should not be confused with “turbo supercharged” or similar terminology. All turbine engines have a similarity to normally aspirated (non- supercharged) reciprocating engines in that maximum available power decreases almost as a direct function of increased altitude.
+The propeller of a typical turboprop engine is responsible for roughly 90 percent of the total thrust under sea level conditions on a standard day. The excellent performance of a turboprop during takeoff and climb is the result of the ability of the propeller to accelerate a large mass of air while the airplane is moving at a relatively low ground and flight speed. “Turboprop,” however, should not be confused with “turbo supercharged” or similar terminology. All turbine engines have a similarity to normally aspirated (non-supercharged) reciprocating engines in that maximum available power decreases almost as a direct function of increased altitude.
 
 Although power decreases as the airplane climbs to higher altitudes, engine efficiency in terms of specific fuel consumption (expressed as pounds of fuel consumed per horsepower per hour) is increased. Decreased specific fuel consumption plus the increased true airspeed at higher altitudes is a definite advantage of a turboprop engine.
 
