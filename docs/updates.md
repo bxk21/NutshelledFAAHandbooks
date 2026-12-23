@@ -27,6 +27,7 @@ The workflow opens an issue titled "Handbook update needs attention", or adds to
 | captions with no artwork, or figure numbers with no caption | the converter (`tools/convert/convert.mjs`) |
 | text in an unknown font | map the font in `tools/convert/profiles.mjs` |
 | a formula or table run into the text | a new hand fix |
+| a footnote nothing refers to | `tools/convert/word-page.mjs`, or a hand fix |
 | letters or words that did not reach the page | the converter, or the font in `tools/convert/profiles.mjs` |
 | the site fails with a part that converted | the message names the test or the link; often a repeated heading, which a hand fix qualifies |
 | words, headings or figures fell by more than a fifth | compare with the PDF; a real cut can be accepted |

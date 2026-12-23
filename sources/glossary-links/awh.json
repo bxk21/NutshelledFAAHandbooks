@@ -1,0 +1,37 @@
+{
+  "about": "This handbook has no glossary: its words open the PHAK’s, with the PHAK’s own rules (phak.json) and these. See docs/conversion.md.",
+  "skip": {
+    "Acceleration": "used in passing",
+    "Calibrated": "the PHAK means airspeed and instruments",
+    "Clearance": "height above terrain here, not an ATC clearance",
+    "Course": "mostly “of course” and the path of a storm",
+    "Emergency": "emergency managers",
+    "Equilibrium": "thermal here, a balance of moments in the PHAK",
+    "Judgment": "an everyday word here",
+    "Moment": "a moment in time",
+    "Overpower": "one wind overpowering another",
+    "Radar approach": "part of a facility’s name",
+    "Risk": "a forecaster’s level of risk",
+    "Scan": "a radar’s or a satellite’s",
+    "Slant range": "the line of sight to the runway here, a DME distance in the PHAK",
+    "Stability": "of the air here, of the airplane in the PHAK",
+    "Static stability": "of the air here, of the airplane in the PHAK",
+    "Track": "the path of a storm or satellite",
+    "Tracking": "the path of a storm or balloon",
+    "Trend": "an everyday word here",
+    "Vertical axis": "of a chart",
+    "Wings": "an everyday word here"
+  },
+  "rules": {
+    "Area forecast (FA)": {
+      "unless": "world ‹"
+    },
+    "Lift": {
+      "when": "airspeed|airfoil|thrust|wings?\\b|aircraft",
+      "unless": "(frontal|orographic|isentropic|mechanical) ‹|‹lift› (the|dust|fog|along)|to ‹"
+    },
+    "Power": {
+      "when": "engine|settings|failure|climb|lose"
+    }
+  }
+}

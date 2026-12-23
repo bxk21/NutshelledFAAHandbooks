@@ -37,6 +37,11 @@ const TERMS = [
   ['ifh', 1, 'It gives obstruction ‹clearance› within 22 NM of a VOR.', null],
   ['ifh', 10, 'When leaving any assigned ‹holding› fix or point.', '/ifh/glossary#Holding'],
   ['ifh', 5, 'The ‹variation› is 10° west of true north.', '/ifh/glossary#Variation'],
+  ['awh', 7, 'This is the ‹dewpoint› of the air.', '/phak/glossary#Dewpoint'],
+  ['awh', 13, 'A characteristic of an inversion is its ‹stability›.', null],
+  ['awh', 12, 'Clouds form given sufficient ‹lift› and moisture.', null],
+  ['awh', 22, 'A gust increases airspeed, which increases ‹lift›.', '/phak/glossary#Lift'],
+  ['awh', 2, 'It is one of two ICAO World ‹Area Forecast› Centers.', null],
 ];
 
 test('a word opens its glossary entry only where it means what the entry says', () => {

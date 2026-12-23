@@ -4,7 +4,7 @@
 // agree on what each word means.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACRONYM_RE, definitionsIn, expansionKey, glossaryAcronyms, hyphenated, isCoded, paragraphs } from './acronyms.mjs';
-import { figureHash, normalize, sectionHash } from './nutshell-match.mjs';
+import { figureHash, normalize, sectionHash, tableHash } from './nutshell-match.mjs';
 
 const CONTENT = new URL('../content/handbooks/', import.meta.url);
 const SOURCES = new URL('../../sources/', import.meta.url);
@@ -20,6 +20,9 @@ export function glossaryEntries(markdown) {
     return { term: plainText(headingLine), definition: rest.join('\n').split(/\n#{1,3} /)[0].trim() };
   });
 }
+
+/** The number some handbooks put before a heading: "24.3.1 ASOS". */
+const NUMBER_RE = /^(\d+(?:\.\d+)+) /;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -75,12 +78,18 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
   const byNormal = new Map(entries.map((e) => [normalize(e.term), e]));
   const glossaryHref = (term) => `/${handbook}/glossary${sectionHash(term)}`;
   // A misspelled name, or a term a new edition of the glossary dropped: npm run check:acronyms says so.
-  const unknownTerms = [...skipTerms, ...Object.keys(termRules)].filter((name) => !entries.some((e) => e.term === name));
-  const matchTerms = termMatcher(entries, new Set(skipTerms), termRules, glossaryHref, (slug) => parts.find((p) => p.slug === slug)?.chapter);
+  const words = entries.length || !base ? entries : base.entries;
+  const unknownTerms = [...skipTerms, ...Object.keys(termRules)].filter((name) => !words.some((e) => e.term === name));
+  // A handbook without a glossary uses the words of the one it extends, as far as its own rules allow.
+  const borrowTerms = (text, slug) => base.matchTerms(text, slug).filter((t) => !skipTerms.includes(t.term)
+    && (!termRules[t.term] || allows(termRules[t.term], around(text, t.index, t.length))));
+  const matchTerms = !entries.length && base ? borrowTerms : termMatcher(entries, new Set(skipTerms), termRules, glossaryHref, (slug) => parts.find((p) => p.slug === slug)?.chapter);
 
   // ---- chapters, sections and figures
   const chapters = new Map();
   const figures = new Map();
+  const tables = new Map();
+  const numbered = new Map(); // "24.3.1" → its section
   const sections = [];
   const prose = new Map();
   for (const p of parts) {
@@ -88,7 +97,13 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     prose.set(p.slug, paragraphs(p.markdown));
     for (const h of p.markdown.matchAll(/^(#{2,6}) (.+)$/gm)) {
       const text = plainText(h[2]);
-      sections.push({ slug: p.slug, chapter: p.chapter, depth: h[1].length, text, key: expansionKey(text.replace(/\s*\([^)]*\)/g, '')), href: `/${handbook}/${p.slug}${sectionHash(text)}` });
+      sections.push({ slug: p.slug, chapter: p.chapter, depth: h[1].length, text, key: expansionKey(text.replace(NUMBER_RE, '').replace(/\s*\([^)]*\)/g, '')), href: `/${handbook}/${p.slug}${sectionHash(text)}` });
+    }
+    const blocks = p.markdown.split(/\n\n+/);
+    for (const [i, b] of blocks.entries()) {
+      const number = b.match(/^\*\*Table (\d+-\d+)\.\*\*/)?.[1];
+      const length = number ? blocks.slice(i, i + 4).findIndex((o) => o.startsWith('|')) + 1 : 0;
+      if (length) tables.set(number, { slug: p.slug, hash: tableHash(plainText(b), length) });
     }
     for (const f of p.markdown.matchAll(/<figure id="figure-(\d+-\d+[A-Z]?)"[\s\S]*?<em>([\s\S]*?)<\/em>/g)) {
       const figure = { slug: p.slug, hash: figureHash(f[1], decode(f[2])) };
@@ -96,6 +111,10 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
       const whole = f[1].replace(/[A-Z]$/, ''); // "Figure 13-5" for 13-5A and 13-5B
       if (!figures.has(whole)) figures.set(whole, figure);
     }
+  }
+  for (const s of sections) {
+    const number = s.text.match(NUMBER_RE)?.[1];
+    if (number) numbered.set(number, s);
   }
   const sectionAt = new Map(sections.map((s) => [`${s.slug}\n${normalize(s.text)}`, s]));
 
@@ -295,7 +314,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     return [...out.values()].sort((a, b) => b.count - a.count);
   }
 
-  return { handbook, entries, unknownTerms, chapters, figures, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
+  return { handbook, entries, unknownTerms, chapters, figures, tables, numbered, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
 }
 
 /** One handbook's acronym list, plus the entries of the one it extends that its own chapters use. */

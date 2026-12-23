@@ -2,7 +2,7 @@
 
 ## 1. Can the FAA PDFs be converted cleanly?
 
-Yes, for prose, headings, lists and figures. See [conversion.md](conversion.md) for the converter comparison and its known gaps. A table drawn as a figure stays an image; the few text tables are hand fixes.
+Yes, for prose, headings, lists and figures. See [conversion.md](conversion.md) for the converter comparison and its known gaps. A table drawn as a figure stays an image; the few text tables of the first three handbooks are hand fixes, and the ruled tables of the Aviation Weather Handbook (AWH) are converted to real ones.
 
 ## 2. Repeated headings
 

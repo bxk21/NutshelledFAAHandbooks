@@ -15,6 +15,7 @@ export function regressions(now, accepted) {
   fresh('captionsWithoutArt', 'captions with no artwork found');
   fresh('emptyCaptions', 'figures whose caption came out empty');
   fresh('figureNumberGaps', 'figure numbers with no caption');
+  fresh('lostNotes', 'footnotes nothing refers to');
   fresh('slivers', 'figures cropped to a sliver');
   fresh('unknownFonts', 'text in fonts the converter does not know');
   fresh('garbledFormulas', 'formulas that need a hand fix');

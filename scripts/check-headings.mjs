@@ -4,7 +4,7 @@
 //    section unreachable from a search result or a link.
 // 2. Every Nutshell link on every page must open what it promises: a heading
 //    link must match a heading exactly, and a figure link must land on the
-//    paragraph holding that figure's image.
+//    paragraph holding that figure's image, and a table link must reach its table.
 // Exits 1 and lists each problem otherwise.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -34,6 +34,11 @@ export function checkLink(targetRoot, hash, resolve = resolver(targetRoot)) {
   if (!found) return 'resolves to nothing';
   if (/^#start=figure/i.test(hash)) {
     return found.querySelector('img') ? null : `lands on a paragraph without the figure ("${found.textContent.trim().slice(0, 60)}")`;
+  }
+  if (/^#start=table/i.test(hash)) {
+    let at = found;
+    for (let n = Number(hash.match(/&length=(\d+)/)?.[1] ?? 1); n > 1 && at; n--) at = at.nextElementSibling;
+    return at?.querySelector('table') ? null : `does not reach the table ("${found.textContent.trim().slice(0, 60)}")`;
   }
   if (!hash.includes('=')) {
     const wanted = normalize(hash.slice(1).split('&')[0]);

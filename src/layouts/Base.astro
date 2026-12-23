@@ -10,6 +10,9 @@ interface Props {
   handbook?: string;
 }
 const { title, description, handbook } = Astro.props;
+// A handbook without a glossary uses the Pilot's Handbook's, as its links do.
+const parts = handbook ? handbooks[handbook as keyof typeof handbooks].parts : [];
+const glossary = parts.some((p) => p.kind === 'glossary') ? handbook : 'phak';
 const filters = Object.values(handbooks).map((h) => h.shortTitle);
 ---
 <!doctype html>
@@ -39,7 +42,7 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
       <a class="site-name" href="/">Nutshelled FAA Handbooks</a>
       <nav aria-label="Handbooks">
         <a href="/">Chapters</a>
-        {handbook && <a href={`/${handbook}/glossary`}>Glossary</a>}
+        {handbook && <a href={`/${glossary}/glossary`}>Glossary</a>}
         {handbook && <a href={`/${handbook}/acronyms`}>Acronyms</a>}
       </nav>
       <button class="theme-toggle" type="button" id="theme-toggle">Theme</button>

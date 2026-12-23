@@ -99,8 +99,15 @@ figure img { display: block; max-width: 100%; height: auto; filter: var(--figure
 
 img.symbol { display: inline; max-width: 100%; vertical-align: middle; background: #fff; border-radius: 2px; filter: var(--figure-filter); }
 
+.table-scroll { overflow-x: auto; margin: 1.5rem 0; }
+.table-scroll table { margin: 0; }
 article table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.95rem; }
 article th, article td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
+
+/* Markdown gives every table a heading row, this one with nothing in it. */
+article thead:not(:has(th:not(:empty))) { display: none; }
+/* Weather reports as they are sent: their columns line up, so they scroll. */
+pre.coded { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; line-height: 1.5; }
 
 /* Where a glossary or acronym entry points on to the chapters. */
 .read-more { font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }

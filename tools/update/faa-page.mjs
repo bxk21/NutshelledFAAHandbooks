@@ -63,11 +63,12 @@ export async function currentHandbook(pageUrl, get = getText) {
   return { edition: editionOnPage(html), parts };
 }
 
-/** The address of the one PDF a page links under exactly this text, and the edition in its name. */
+/** The address of the one PDF a page links under exactly this text, where * stands for the letter of an edition, and the edition in its name. */
 export function bookOnPage(html, linkText) {
   const { document } = parseHTML(html);
+  const wanted = new RegExp(`^${linkText.split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[A-Z]?')}$`);
   const hrefs = new Set([...document.querySelectorAll('a[href]')]
-    .filter((a) => a.textContent.replace(/\s+/g, ' ').trim() === linkText && /\.pdf$/i.test(a.getAttribute('href')))
+    .filter((a) => wanted.test(a.textContent.replace(/\s+/g, ' ').trim()) && /\.pdf$/i.test(a.getAttribute('href')))
     .map((a) => new URL(a.getAttribute('href'), SITE).href));
   if (hrefs.size !== 1) throw new Error(`the page links ${hrefs.size} PDFs as "${linkText}"`);
   const [pdf] = hrefs;

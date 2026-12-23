@@ -1,0 +1,7 @@
+[
+  {
+    "why": "stray full stops",
+    "find": "*. .*\n\n",
+    "replace": ""
+  }
+]

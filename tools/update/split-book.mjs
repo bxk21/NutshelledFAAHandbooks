@@ -1,7 +1,8 @@
 // Finds the chapters of a handbook the FAA publishes as one PDF. Each chapter
 // opens with a title page set in Agency FB: "Chapter 6, Section I", then the
 // title in large type and sometimes a subtitle. The page labels ("6-12", "G-4")
-// say where the glossary is and where the last chapter ends.
+// say where the glossary is and where the last chapter ends. A book without
+// labels is split by what is printed at the foot of its pages.
 import { openPdf, readPage } from '../convert/pdf-layout.mjs';
 
 const ROMAN = { I: 1, II: 2, III: 3 };
@@ -23,10 +24,38 @@ export function partsFrom(openings, labels) {
   });
 }
 
+/** The parts of a book whose every page says at its foot "Chapter 16, Mountain Weather 16-4". Exported for the tests. */
+export function partsFromFooters(footers) {
+  const parts = [];
+  for (const [i, footer] of footers.entries()) {
+    const [, chapter, title] = footer.match(/^Chapter (\d+), (.+?) \d+-\d+$/) ?? [];
+    if (!chapter) continue; // the cover of a part, or an appendix
+    const last = parts.at(-1);
+    if (last?.chapter === Number(chapter)) last.pages[1] = i + 1;
+    else parts.push({ kind: 'chapter', chapter: Number(chapter), title, pages: [i + 1, i + 1] });
+  }
+  return parts;
+}
+
+async function footersOf(doc) {
+  const footers = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const { items } = await (await doc.getPage(n)).getTextContent();
+    footers.push(items.filter((t) => t.str?.trim() && t.transform[5] < 50).sort((a, b) => a.transform[4] - b.transform[4])
+      // A piece of a word stands right against the one before it: "Earth" + "’" + "s".
+      .reduce((out, t, i, all) => out + (i && t.transform[4] - all[i - 1].transform[4] - all[i - 1].width > 1 ? ' ' : '') + t.str, '').replace(/\s+/g, ' ').trim());
+  }
+  return footers;
+}
+
 export async function splitBook(file) {
   const doc = await openPdf(file);
   const labels = await doc.getPageLabels();
-  if (!labels) throw new Error('the PDF has no page labels to split it by');
+  if (!labels) {
+    const parts = partsFromFooters(await footersOf(doc));
+    if (!parts.length) throw new Error('the PDF has no page labels or footers to split it by');
+    return parts;
+  }
   const openings = [];
   for (let n = 1; n <= doc.numPages; n++) {
     if (!/^(\d+|G)-\d+$/.test(labels[n - 1])) continue;

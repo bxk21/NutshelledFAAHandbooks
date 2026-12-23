@@ -26,6 +26,11 @@ export function figureHash(number, caption) {
   return `#start=${normalize(`Figure ${number}. ${caption}`).slice(0, 40)}`;
 }
 
+/** Hash that opens a table: the paragraph with its caption and what follows, `length` blocks in all. */
+export function tableHash(caption, length) {
+  return `#start=${normalize(caption).slice(0, 40)}&length=${length}`;
+}
+
 /**
  * Resolves Nutshell hashes against a parsed page the way the patched Nutshell
  * does. Returns a function from a hash to the element the bubble would show,

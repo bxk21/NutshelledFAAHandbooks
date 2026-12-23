@@ -7,12 +7,12 @@ Every acronym in the chapters opens its explanation the first time each second-l
 3. otherwise, inside the glossary, the glossary's own "Term (ABC)" entry;
 4. otherwise the first entry for it in `sources/acronyms/<handbook>.json`;
 5. otherwise the FAA glossary's "Term (ABC)" entry, which also comes before an entry inherited from another handbook's list: LOC is a localizer in the Instrument Flying Handbook (IFH), whatever the PHAK means by it;
-6. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens the PHAK's glossary or acronym page, unless it spells the letters out as something else;
+6. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens the PHAK's glossary or acronym page, unless it spells the letters out as something else. The Aviation Weather Handbook (AWH), which has no glossary, does the same;
 7. otherwise the words the handbook spells it out with anywhere.
 
 If the glossary defines that meaning, the link opens the glossary. If not, it opens the handbook's acronym page, which `scripts/build-acronyms.mjs` generates before every build. The explanations on that page are this site's words, not the FAA's, and the page says so.
 
-Sample weather reports and other coded lines are left alone.
+Sample weather reports and other coded lines are left alone, as is anything set as code.
 
 ## Where an entry leads
 

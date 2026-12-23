@@ -44,6 +44,16 @@ export const PROFILES = {
     },
   },
 
+  // Aviation Weather Handbook (FAA-H-8083-28B): made in Word, one column,
+  // numbered headings. word-page.mjs says what each piece of text is.
+  'faa-word': {
+    margin: 72,
+    resizedText: true,
+    paragraphGap: 15, // lines are 12.6 apart, paragraphs 18.7
+    word: true,
+    classify: () => ({ type: 'figure' }),
+  },
+
   // Airplane Flying Handbook (FAA-H-8083-3C): made in Word, one column. The
   // same face goes by several names, sometimes within one line.
   'faa-1col': {

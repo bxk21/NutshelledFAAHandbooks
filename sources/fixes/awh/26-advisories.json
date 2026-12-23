@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the FAA’s own reference to a second figure is broken",
+    "find": "see Figure 27-3 and ).",
+    "replace": "see Figure 27-3)."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "why": "a table without inner lines",
+    "find": "+ KPNS (Pensacola Intl, FL, US)\n\n**Text: KPNS 030053Z 36005KT 10SM CLR 30/23 A2992 RMK AO2 SLP132 T03000233**\n\n**Temperature:** 30.0 °C (86 °F)\n\n**Dewpoint:** 23.3 °C (74 °F) \\[RH = 67%\\]\n\n**Pressure** 29.92 inHg (1013.3 mb) \\[Sea level pressure: 1013.2 mb\\] **(altimeter):**\n\n**Winds:** from the N (360 degrees) at 6 mph (5 knots; 2.6 m/s)\n\n**Visibility:** 10 SM or more (16+ km)\n\n**Ceiling:** at least 12,000 ft AGL\n\n**Clouds:** sky clear below 12,000 ft AGL",
+    "replace": "|  | KPNS (Pensacola Intl, FL, US) |\n| --- | --- |\n| **Text** | **KPNS 030053Z 36005KT 10SM CLR 30/23 A2992 RMK AO2 SLP132 T03000233** |\n| **Temperature** | 30.0 °C (86 °F) |\n| **Dewpoint** | 23.3 °C (74 °F) \\[RH = 67%\\] |\n| **Pressure (altimeter)** | 29.92 inHg (1013.3 mb) \\[Sea level pressure: 1013.2 mb\\] |\n| **Winds** | from the N (360 degrees) at 6 mph (5 knots; 2.6 m/s) |\n| **Visibility** | 10 SM or more (16+ km) |\n| **Ceiling** | at least 12,000 ft AGL |\n| **Clouds** | sky clear below 12,000 ft AGL |"
+  }
+]

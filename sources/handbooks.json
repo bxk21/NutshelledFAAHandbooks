@@ -543,5 +543,379 @@
         "retrieved": "2026-12-22"
       }
     ]
+  },
+  "awh": {
+    "title": "Aviation Weather Handbook",
+    "shortTitle": "AWH",
+    "edition": "FAA-H-8083-28B",
+    "page": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28-aviation-weather-handbook",
+    "onePdf": "FAA-H-8083-28*.pdf",
+    "profile": "faa-word",
+    "parts": [
+      {
+        "slug": "01-introduction",
+        "kind": "chapter",
+        "chapter": 1,
+        "title": "Introduction",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          16,
+          16
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "02-aviation-weather-service-program",
+        "kind": "chapter",
+        "chapter": 2,
+        "title": "Aviation Weather Service Program",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          18,
+          23
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "03-overview-of-aviation-weather-information",
+        "kind": "chapter",
+        "chapter": 3,
+        "title": "Overview of Aviation Weather Information",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          24,
+          59
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "04-the-earths-atmosphere",
+        "kind": "chapter",
+        "chapter": 4,
+        "title": "The Earth’s Atmosphere",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          61,
+          66
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "05-heat-and-temperature",
+        "kind": "chapter",
+        "chapter": 5,
+        "title": "Heat and Temperature",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          67,
+          79
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "06-water-vapor",
+        "kind": "chapter",
+        "chapter": 6,
+        "title": "Water Vapor",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          80,
+          86
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "07-earth-atmosphere-heat-imbalances",
+        "kind": "chapter",
+        "chapter": 7,
+        "title": "Earth-Atmosphere Heat Imbalances",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          87,
+          94
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "08-atmospheric-pressure-and-altimetry",
+        "kind": "chapter",
+        "chapter": 8,
+        "title": "Atmospheric Pressure and Altimetry",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          95,
+          109
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "09-global-circulations-and-jet-streams",
+        "kind": "chapter",
+        "chapter": 9,
+        "title": "Global Circulations and Jet Streams",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          110,
+          115
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "10-wind",
+        "kind": "chapter",
+        "chapter": 10,
+        "title": "Wind",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          116,
+          133
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "11-air-masses-fronts-and-the-wave-cyclone-model",
+        "kind": "chapter",
+        "chapter": 11,
+        "title": "Air Masses, Fronts, and the Wave Cyclone Model",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          134,
+          144
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "12-vertical-motion-and-clouds",
+        "kind": "chapter",
+        "chapter": 12,
+        "title": "Vertical Motion and Clouds",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          145,
+          153
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "13-atmospheric-stability",
+        "kind": "chapter",
+        "chapter": 13,
+        "title": "Atmospheric Stability",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          154,
+          164
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "14-precipitation",
+        "kind": "chapter",
+        "chapter": 14,
+        "title": "Precipitation",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          165,
+          170
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "15-weather-radar",
+        "kind": "chapter",
+        "chapter": 15,
+        "title": "Weather Radar",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          171,
+          189
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "16-mountain-weather",
+        "kind": "chapter",
+        "chapter": 16,
+        "title": "Mountain Weather",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          190,
+          206
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "17-tropical-weather",
+        "kind": "chapter",
+        "chapter": 17,
+        "title": "Tropical Weather",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          207,
+          220
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "18-weather-and-obstructions-to-visibility",
+        "kind": "chapter",
+        "chapter": 18,
+        "title": "Weather and Obstructions to Visibility",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          221,
+          232
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "19-turbulence",
+        "kind": "chapter",
+        "chapter": 19,
+        "title": "Turbulence",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          233,
+          242
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "20-icing",
+        "kind": "chapter",
+        "chapter": 20,
+        "title": "Icing",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          243,
+          250
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "21-arctic-weather",
+        "kind": "chapter",
+        "chapter": 21,
+        "title": "Arctic Weather",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          251,
+          255
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "22-thunderstorms",
+        "kind": "chapter",
+        "chapter": 22,
+        "title": "Thunderstorms",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          256,
+          277
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "23-space-weather",
+        "kind": "chapter",
+        "chapter": 23,
+        "title": "Space Weather",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          278,
+          283
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "24-observations",
+        "kind": "chapter",
+        "chapter": 24,
+        "title": "Observations",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          285,
+          342
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "25-analysis",
+        "kind": "chapter",
+        "chapter": 25,
+        "title": "Analysis",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          343,
+          367
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "26-advisories",
+        "kind": "chapter",
+        "chapter": 26,
+        "title": "Advisories",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          368,
+          401
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "27-forecasts",
+        "kind": "chapter",
+        "chapter": 27,
+        "title": "Forecasts",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          402,
+          469
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "28-aviation-weather-tools",
+        "kind": "chapter",
+        "chapter": 28,
+        "title": "Aviation Weather Tools",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          470,
+          472
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      }
+    ]
   }
 }

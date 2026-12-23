@@ -15,6 +15,8 @@ import { joinHyphens, joinWords } from './hyphens.mjs';
 import { gapsInLine, openPdf, readPage } from './pdf-layout.mjs';
 import { normalize } from '../../src/lib/nutshell-match.mjs';
 import { PROFILES } from './profiles.mjs';
+import { fullGrid, joinGrids, tableMarkdown } from './tables.mjs';
+import { readWordPage } from './word-page.mjs';
 
 const CREDIT_RE = /©|copyright|courtesy|photo(graph)? by|image by|source:/i;
 const RENDER_SCALE = 3; // 216 dpi: enough to pinch-zoom figure labels on a phone
@@ -41,7 +43,7 @@ await mkdir(figDir, { recursive: true });
 
 const doc = await openPdf(pdfPath);
 
-const review = { captions: [], figures: [], leftovers: [], hyphenJoins: [], urlJoins: [], pageLabels: [], fixes: [], unreferenced: [], renamed: [], misnumbered: [], tableRows: [], symbols: [], letters: 0, addedLetters: 0 };
+const review = { captions: [], figures: [], leftovers: [], hyphenJoins: [], urlJoins: [], pageLabels: [], fixes: [], unreferenced: [], renamed: [], misnumbered: [], tableRows: [], lostNotes: [], symbols: [], letters: 0, addedLetters: 0 };
 review.fixes = await loadFixes();
 let vocabulary = new Set(); // every word of the running text
 let columnWidth = 0;
@@ -52,9 +54,10 @@ const items = []; // flow items in reading order: lines and figures
 const [firstPage, lastPage] = part.pages ?? [1, doc.numPages]; // a chapter of a one-PDF handbook
 for (let n = firstPage; n <= lastPage; n++) {
   const page = await doc.getPage(n);
-  const { width, height, runs, boxes } = await readPage(page, profile);
+  const { width, height, ...drawn } = await readPage(page, profile);
+  const { runs, boxes, tables = [], notes = [] } = profile.word ? readWordPage(drawn) : drawn;
   for (const r of runs) {
-    r.role = profile.classify(r);
+    r.role ??= profile.classify(r);
     if (r.role.text) r.str = r.role.text;
     // Numbers in heading type are the figures on an instrument's dial.
     if (r.role.type === 'heading' && /^[\d\s]+$/.test(r.str)) r.role = { type: 'figure' };
@@ -99,7 +102,7 @@ for (let n = firstPage; n <= lastPage; n++) {
     });
     const colX = profile.margin ?? Math.min(...lines.map((l) => l.x0));
     for (const l of lines) {
-      if (l.tabular) review.tableRows.push(l.segments.map((s) => s.text.trim()).join(' | ').slice(0, 80));
+      if (l.tabular) review.tableRows.push(rowText(l));
       l.page = n;
       l.col = col;
       l.colX = colX;
@@ -110,12 +113,22 @@ for (let n = firstPage; n <= lastPage; n++) {
     merged.sort((a, b) => b.y - a.y);
     items.push(...merged);
   }
+  for (const t of tables) {
+    const table = await readTable(page, t, drawn.boxes, height, n);
+    // In reading order: before the first thing on this page that is lower.
+    const at = items.findIndex((i) => (i.line?.page ?? i.figure?.page ?? i.page) === n && i.y < t.y1);
+    items.splice(at < 0 ? items.length : at, 0, { kind: 'table', page: n, y: t.y1, table });
+  }
+  for (const note of notes) {
+    review.letters += letters(note.runs.map((r) => r.str).join(''));
+    items.push({ kind: 'note', page: n, y: 0, number: note.number, lines: groupLines(note.runs) });
+  }
 }
 
 // Justified body lines all share one width; the most common width is the column's.
 const counts = new Map();
 for (const w of lineWidths) counts.set(w, (counts.get(w) ?? 0) + 1);
-columnWidth = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+columnWidth = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
 
 const blocks = buildBlocks(items);
 vocabulary = new Set(blocks.filter((b) => b.segments).flatMap((b) => blockText(b).toLowerCase().match(/[a-z]+/g) ?? []));
@@ -261,7 +274,9 @@ function findFigures({ runs, boxes, width, height, page }) {
         return (touching && ![r, before].some((o) => o.role.type === 'figure') ? '' : ' ') + r.str;
       }).join('').trim().replace(/\s+/g, ' ').replace(/ ([°.,])/g, '$1').replace(/^\. /, '');
     review.captions.push(number);
-    captions.push({ number, label, text, top: label.y + label.size, box: parts.map(runBox).reduce(union) });
+    const legend = label.legend ? `${/[.!?)]$/.test(text) ? '' : '.'} ${label.legend}` : '';
+    const marks = runs.filter((r) => r.role.type === 'noteMark' && r.role.of === label.str).map((r) => r.str.trim());
+    captions.push({ number, label, marks, text: text + legend, top: label.legendTop ?? label.y + label.size, box: parts.map(runBox).reduce(union) });
   }
 
   const figures = [];
@@ -360,6 +375,7 @@ function findFigures({ runs, boxes, width, height, page }) {
     }
     fig.box = { x0: Math.max(0, fig.box.x0 - 3), y0: Math.max(fig.caption.top + 1, fig.box.y0 - 3), x1: Math.min(width, fig.box.x1 + 3), y1: Math.min(height, fig.box.y1 + 3) };
     fig.captionText = fig.caption.text;
+    fig.notes = fig.caption.marks;
     fig.creditFlag = [fig.captionText, ...fig.labels].some((t) => CREDIT_RE.test(t));
     // Everything printed inside, whatever font it is set in, so search finds it.
     fig.text = readingOrder(runs.filter((r) => !r.caption && insideBox(r, fig.box)));
@@ -514,10 +530,12 @@ async function renderFigure(page, fig, pageHeight, file) {
 }
 
 function groupLines(runs) {
-  const sorted = [...runs].sort((a, b) => b.y - a.y || a.x - b.x);
+  // In a book made in Word, raised and lowered figures go last, onto the lines the words have made.
+  const isSmall = (r) => (r.role.type === 'body' ? r.size < 9 : r.role.style === 'sub');
+  const sorted = [...runs].sort((a, b) => (profile.word ? isSmall(a) - isSmall(b) : 0) || b.y - a.y || a.x - b.x);
   const lines = [];
   for (const r of sorted) {
-    const small = r.role.type === 'body' ? r.size < 9 : r.role.style === 'sub';
+    const small = isSmall(r);
     const line = lines.find((l) => Math.abs(l.y - r.y) < (small ? 3 : 1.5));
     if (line) line.runs.push(r);
     else lines.push({ y: r.y, runs: [r] });
@@ -552,8 +570,23 @@ const isItalicLine = (l) => l.runs.every((r) => r.role.style === 'em' && r.size 
 
 function buildBlocks(flowItems) {
   const blocks = [];
+  const notes = [];
   let prev = null; // previous line
   for (const [i, item] of flowItems.entries()) {
+    if (item.kind === 'table') {
+      const above = blocks.at(-1);
+      // A table that goes on at the top of the next page.
+      if (above?.type === 'table' && above.page === item.page - 1 && above.table.cols === item.table.cols) Object.assign(above, { page: item.page, table: { ...above.table, grid: joinGrids(above.table.grid, item.table.grid) } });
+      else blocks.push({ type: 'table', page: item.page, table: item.table });
+      prev = null;
+      continue;
+    }
+    if (item.kind === 'note') {
+      const note = { type: 'note', number: item.number, segments: [{ text: item.number, style: 'sup' }, { text: ' ', style: '' }] };
+      for (const l of item.lines) appendLine(note, l.segments);
+      notes.push({ ...note, page: item.page });
+      continue;
+    }
     if (item.kind === 'figure') {
       // A figure sits beside the text flow, never inside it: a paragraph that
       // runs past a figure into the next column is still one paragraph.
@@ -563,7 +596,8 @@ function buildBlocks(flowItems) {
     const l = item.line;
     const sameColumn = prev && prev.page === l.page && prev.col === l.col;
     const gap = sameColumn ? prev.y - l.y : null;
-    const last = blocks.findLast((b) => b.type !== 'figure');
+    const last = blocks.findLast((b) => !['figure', 'table'].includes(b.type));
+    const afterTable = blocks.at(-1)?.type === 'table';
     const firstText = l.segments[0].text.trim();
 
     if (l.role.type === 'heading') {
@@ -572,13 +606,22 @@ function buildBlocks(flowItems) {
       } else {
         blocks.push({ type: 'heading', level: l.role.level, segments: [...l.segments] });
       }
+    } else if (profile.word && isCodeLine(l)) {
+      if (l.tabular) review.tableRows.splice(review.tableRows.indexOf(rowText(l)), 1);
+      const row = { x: l.x0, segments: l.segments, runs: l.runs };
+      if (last?.type === 'code' && blocks.at(-1) === last && sameColumn && gap < 30) last.lines.push(...(gap > 17 ? [null] : []), row);
+      else blocks.push({ type: 'code', lines: [row], segments: [] });
+    } else if (profile.word && l.tabular && /^code/.test(l.segments[0].style)) {
+      // "05008KT    Wind 50° at 8 kt": a code and what it means.
+      blocks.push({ type: 'item', ordered: false, marker: '•', x: l.x0, textX: l.runs.at(-1).x, segments: l.segments });
+      review.tableRows.splice(review.tableRows.indexOf(rowText(l)), 1);
     } else if (LIST_MARKER.test(firstText) && l.runs.length > 1 && l.runs[1].x - l.runs[0].x > (firstText === '•' ? 5 : 8)) {
-      blocks.push({ type: 'item', ordered: firstText !== '•', marker: firstText, textX: l.runs[1].x, segments: l.segments.slice(1).map((s, i) => (i === 0 ? { ...s, text: s.text.trimStart() } : s)) });
+      blocks.push({ type: 'item', ordered: firstText !== '•', marker: firstText, x: l.x0, textX: l.runs[1].x, segments: l.segments.slice(1).map((s, i) => (i === 0 ? { ...s, text: s.text.trimStart() } : s)) });
     } else {
       // Into the next column: the line above was full, or the sentence plainly goes on.
       const midSentence = last && !/[.!?:”"\])]\s*$/.test(blockText(last)) && /^[a-z]/.test(firstText);
       const fullPrevLine = prev && (prev.x1 - prev.colX > columnWidth * 0.9 || midSentence);
-      const continues = (last?.type === 'para' || last?.type === 'item')
+      const continues = !afterTable && !l.runs[0].role.opens && (last?.type === 'para' || last?.type === 'item')
         && prev?.role.type === 'body'
         && !(part.kind === 'glossary' && !sameColumn && l.segments[0].bold)
         // In one column, the only thing a sentence runs past is a figure.
@@ -587,10 +630,10 @@ function buildBlocks(flowItems) {
         && !(last.type === 'item' && l.x0 - l.colX < 15 && !(sameColumn && Math.abs(l.x0 - last.textX) < 3) && (sameColumn ? gap < 16 : /[.!?]$/.test(blockText(last).trim())));
       // A whole line in italics with extra space under it is a fifth-level heading.
       const next = flowItems.slice(i + 1).find((f) => f.kind === 'line')?.line;
-      const runIn = isItalicLine(l) && next && next.page === l.page && next.col === l.col && !isItalicLine(next)
+      const runIn = !profile.word && isItalicLine(l) && next && next.page === l.page && next.col === l.col && !isItalicLine(next)
         && l.y - next.y > 13.5 && l.y - next.y < 20 && (gap === null || gap > 13.5) && !/[.,;:\]]$/.test(l.segments.at(-1).text.trim());
       const lineText = l.segments.map((s) => s.text).join('');
-      if (profile.margin && l.x0 - l.colX < 3 && l.runs.every((r) => r.role.style === 'strongem') && (gap === null || gap > 13.5 || prev.role.type === 'heading')) blocks.push({ type: 'heading', level: 4, segments: l.segments.map((s) => ({ ...s, style: '' })) });
+      if (profile.margin && !profile.word && l.x0 - l.colX < 3 && l.runs.every((r) => r.role.style === 'strongem') && (gap === null || gap > 13.5 || prev.role.type === 'heading')) blocks.push({ type: 'heading', level: 4, segments: l.segments.map((s) => ({ ...s, style: '' })) });
       else if (runIn) blocks.push({ type: 'heading', level: 5, segments: l.segments.map((s) => ({ ...s, style: '' })) });
       else if (LEADER.test(lineText)) {
         // "Oil ........ 7.5 lb/US gal": a two-column table drawn with dots.
@@ -600,7 +643,91 @@ function buildBlocks(flowItems) {
     }
     prev = l;
   }
+  return placeNotes(blocks, notes);
+}
+
+/** Puts each footnote under the block that refers to it, or under the figure whose caption does. */
+function placeNotes(blocks, notes) {
+  for (const note of notes) {
+    const refers = (b) => b.segments?.some((s) => s.style === 'sup' && s.text.trim() === note.number) || b.figure?.notes?.includes(note.number);
+    let at = blocks.findLastIndex(refers);
+    if (at < 0) review.lostNotes.push(note.number);
+    if (at < 0) at = blocks.length - 1;
+    if (blocks[at].figure) blocks[at].figure.note = inline(note.segments);
+    else blocks.splice(at + 1, 0, note);
+  }
   return blocks;
+}
+
+const rowText = (l) => l.segments.map((s) => s.text.trim()).join(' | ').slice(0, 80);
+const isCodeLine = (l) => l.runs.every((r) => /^code/.test(r.role.style ?? ''));
+
+/** Coded weather reports keep their lines, their spacing and what is in bold. */
+function codeHtml({ lines }) {
+  const left = Math.min(...lines.filter(Boolean).map((l) => l.x));
+  const rows = lines.map((l) => {
+    if (!l) return '';
+    let out = '';
+    let col = 0;
+    for (const r of l.runs) {
+      const at = Math.round((r.x - left) / (r.size * 0.6)); // every character is this wide
+      if (at > col) { out += ' '.repeat(at - col); col = at; }
+      out += r.role.style === 'codestrong' ? `<strong>${escapeHtml(r.str)}</strong>` : escapeHtml(r.str);
+      col += r.str.length;
+    }
+    return out;
+  });
+  // A blank line would end the block for Markdown.
+  return `<pre class="coded">${rows.join('\n').replace(/\n(?=\n)/g, '\n&#8203;')}</pre>`;
+}
+
+/** What is drawn in a table's cell beside its text: a photograph, or a chart symbol where there are no words. */
+async function cellPicture(page, t, row, c, boxes, height, n) {
+  const at = t.rows.indexOf(row);
+  let to = at + 1;
+  while (t.rows[to]?.some((o) => o.col === c.col && o.up)) to++;
+  const cell = { x0: t.xs[c.col] + 2, x1: t.xs[c.col + c.span] - 2, y0: t.ys[to] + 2, y1: t.ys[at] - 2 };
+  const [w, h] = [cell.x1 - cell.x0, cell.y1 - cell.y0];
+  if (c.up || w < 8 || h < 8) return null;
+  const shade = (b) => b.kind === 'path' && (b.x1 - b.x0 > w * 0.8 || b.y1 - b.y0 > h * 0.8);
+  // A picture may touch the border, or run a little way over it.
+  const within = (b) => insideOf({ x0: (b.x0 + b.x1) / 2, x1: (b.x0 + b.x1) / 2, y0: (b.y0 + b.y1) / 2, y1: (b.y0 + b.y1) / 2 }, cell) && b.x1 - b.x0 < w + 8 && b.y1 - b.y0 < h + 8;
+  const drawn = boxes.filter((b) => (b.kind === 'image' ? within(b) : !c.runs.length && insideOf(b, cell) && !shade(b)));
+  if (!drawn.length) return null;
+  const all = drawn.reduce(union);
+  const box = { x0: Math.max(all.x0, cell.x0), y0: Math.max(all.y0, cell.y0), x1: Math.min(all.x1, cell.x1), y1: Math.min(all.y1, cell.y1) };
+  if (box.x1 - box.x0 < 5 || box.y1 - box.y0 < 3) return null;
+  const file = `table-${n}-${++pictures}.webp`;
+  const size = await renderFigure(page, { box: { x0: box.x0 - 1, y0: box.y0 - 1, x1: box.x1 + 1, y1: box.y1 + 1 } }, height, join(figDir, file));
+  // Shading drawn in strips is one flat colour, and no picture.
+  const { channels } = await sharp(join(figDir, file)).stats();
+  if (channels.every((c) => c.stdev < 12)) { await rm(join(figDir, file)); return null; }
+  const name = (c.runs.length ? c : row.find((o) => o.runs.length))?.runs.map((r) => r.str).join(' ').trim();
+  return `<img class="symbol" src="/figures/${handbookId}/${slug}/${file}" alt="${escapeHtml(name || 'Symbol')}" width="${size.width}" height="${size.height}">`;
+}
+let pictures = 0;
+
+/** The text of a table's cells as Markdown. Pictures in cells are cut out as images. */
+async function readTable(page, t, boxes, height, n) {
+  const cols = t.xs.length - 1;
+  const rows = [];
+  for (const row of t.rows) {
+    const cells = [];
+    for (const c of row) {
+      const lines = groupLines(c.runs);
+      const paras = [];
+      for (const [i, l] of lines.entries()) {
+        const item = LIST_MARKER.test(l.segments[0].text.trim()) && l.segments.length > 1;
+        const gap = i ? lines[i - 1].y - l.y : 0;
+        if (!i || item || gap > l.runs[0].size * 1.45) paras.push({ segments: [...l.segments] });
+        else appendLine(paras.at(-1), l.segments);
+      }
+      const picture = await cellPicture(page, t, row, c, boxes, height, n);
+      cells.push({ ...c, text: [picture, ...paras.map((p) => inline(p.segments))].filter(Boolean).join('<br>'), bold: c.runs.length > 0 && c.runs.every((r) => /^(code)?strong/.test(r.role.style)) });
+    }
+    rows.push(cells);
+  }
+  return { cols, grid: fullGrid(rows, cols) };
 }
 
 // Joins a wrapped line onto a block. FAA text breaks lines only between words,
@@ -651,12 +778,22 @@ function escapeMd(text) {
 
 function inline(segments) {
   const merged = [];
-  for (const s of segments) {
+  for (let [i, s] of segments.entries()) {
+    // Italics or bold going on over a line break.
+    if (profile.word && i && s.text === ' ' && segments[i - 1].style === segments[i + 1]?.style) s = { ...s, style: segments[i - 1].style };
     const last = merged.at(-1);
     if (last && last.style === s.style) last.text += s.text;
     else merged.push({ ...s });
   }
-  return merged.map(({ text, style }) => {
+  const cursive = (s) => profile.word && /em$/.test(s?.style ?? '') && s.text.trim();
+  return merged.map(({ text, style }, i) => {
+    // Bold inside italics: one pair of asterisks around it all, or Markdown cannot tell which ones close what.
+    if (cursive({ text, style }) && (cursive(merged[i - 1]) || cursive(merged[i + 1]))) {
+      const [, lead, core, trail] = text.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      const words = style === 'em' ? escapeMd(core) : `**${escapeMd(core)}**`;
+      return `${lead}${cursive(merged[i - 1]) ? '' : '*'}${words}${cursive(merged[i + 1]) ? '' : '*'}${trail}`;
+    }
+    if (/^code/.test(style) && text.trim()) return text.replace(/\S.*\S|\S/, (code) => (style === 'code' ? `\`${code}\`` : `**\`${code}\`**`));
     const lead = text.match(/^\s*/)[0];
     const trail = text.match(/\s*$/)[0];
     if (style === 'html') return text;
@@ -722,7 +859,13 @@ function chapterMarkdown(blocks) {
   const out = [];
   for (const [i, b] of blocks.entries()) {
     if (b.type === 'heading') out.push(`${'#'.repeat(b.level)} ${inline(b.segments)}`);
-    else if (b.type === 'figure') out.push(figureHtml(b.figure));
+    else if (b.type === 'figure') out.push(figureHtml(b.figure), ...(b.figure.note ? [b.figure.note] : []));
+    else if (b.type === 'code') out.push(codeHtml(b));
+    else if (b.type === 'table') {
+      const table = tableMarkdown(b.table.grid);
+      review.letters += letters(table); // its cells were not counted as running text
+      out.push(table);
+    }
     else if (b.type === 'item') addItem(out, blocks, i);
     else out.push(inline(b.segments));
   }
@@ -742,7 +885,14 @@ function addItem(out, blocks, i) {
   let from = i;
   while (lettered(blocks[from])) from--;
   const nested = lettered(b) && blocks[from]?.type === 'item' && blocks[from].ordered;
-  const line = `${lettered(b) ? `${nested ? '   ' : ''}${at}.` : b.ordered ? b.marker : '-'} ${inline(b.segments)}`;
+  // In a book with one column, an item set further in belongs to the one before it.
+  let indent = '';
+  for (let [at, x] = [i - 1, b.x]; profile.word && blocks[at]?.type === 'item'; at--) {
+    if (blocks[at].x > x - 10) continue;
+    indent += blocks[at].ordered ? '   ' : '  ';
+    x = blocks[at].x;
+  }
+  const line = `${indent}${lettered(b) ? `${nested ? '   ' : ''}${at}.` : b.ordered ? b.marker : '-'} ${inline(b.segments)}`;
   if (!lettered(b) || nested) {
     if (follows) out[out.length - 1] += `\n${line}`;
     else out.push(line);
@@ -794,6 +944,7 @@ function measure(markdown, lettersLost) {
     figureNumberGaps: figureGaps(),
     slivers: review.figures.filter((f) => f.number && Math.min(f.width, f.height) < 40).map((f) => f.number),
     tableRows: review.tableRows,
+    lostNotes: review.lostNotes,
     leftoverRuns: review.leftovers.length,
     leftoverWords: [...new Set(review.leftovers.flatMap((l) => l.text.match(/[A-Za-z]{4,}/g) ?? []))].sort(),
     lettersLost,

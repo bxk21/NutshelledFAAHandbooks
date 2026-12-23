@@ -83,7 +83,7 @@ const plain = (md) => md.replace(/<sub>.*?<\/sub>/g, '').replace(/<[^>]+>/g, '')
 export function paragraphs(markdown) {
   const out = [];
   let section = '';
-  const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<figure[\s\S]*?<\/figure>/g, '');
+  const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<(figure|pre)[\s\S]*?<\/\1>/g, '').replace(/`[^`\n]*`/g, '');
   for (const block of body.split(/\n\n+/)) {
     const h = block.match(/^#{1,6} (.*)$/);
     if (h) section = plain(h[1]).trim();

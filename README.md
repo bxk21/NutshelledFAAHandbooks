@@ -6,19 +6,20 @@ Built for touchscreens first, with light and dark themes, and hosted free as a s
 
 ## What is in it
 
-Every chapter and the glossary of three handbooks; their appendices are not converted. Each also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
+Every chapter of four handbooks and the glossary of the three that have one; their appendices are not converted. Each handbook also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
 
 | Handbook | Edition | Source |
 |---|---|---|
 | Pilot's Handbook of Aeronautical Knowledge (PHAK) | FAA-H-8083-25C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak) |
 | Airplane Flying Handbook (AFH) | FAA-H-8083-3C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook) |
 | Instrument Flying Handbook (IFH) | FAA-H-8083-15B | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation) |
+| Aviation Weather Handbook (AWH) | FAA-H-8083-28B | [faa.gov](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28-aviation-weather-handbook) |
 
-`sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. No figure in these editions carries a credit line to a third party. The converter looks for one and lists it for review, so check there when a new edition arrives.
+`sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. A few figures in the Aviation Weather Handbook come from someone else, such as the University Corporation for Atmospheric Research and two journal papers. They are shown with the credit the FAA prints, in the caption, in a footnote under the figure or in the picture itself. The converter lists every credit it finds for review.
 
 ### Order of conversion
 
-Beginners first, so the PHAK and the AFH came before the IFH. Next is the Aviation Weather Handbook.
+Beginners first: the PHAK and the AFH, then the IFH, then the AWH.
 
 ## Working on it
 
@@ -39,7 +40,7 @@ Converting a handbook part, and how to fix what the converter gets wrong: [docs/
 ### How it fits together
 
 - **Content**: Markdown per chapter in `src/content/handbooks/`, converted once from the FAA PDFs and committed. Figures are WebP in `public/figures/`.
-- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns figure and chapter references and the first use of each glossary term and acronym into Nutshell links.
+- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns references to figures, tables, sections and chapters and the first use of each glossary term and acronym into Nutshell links.
 - **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place.
 - **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with five small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
 

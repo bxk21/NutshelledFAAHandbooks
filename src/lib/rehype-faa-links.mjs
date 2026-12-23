@@ -1,5 +1,6 @@
 // Build-time links that turn the handbook text into Nutshell expandables:
 // 1. "Figure 4-3" opens that figure in place, in this chapter or another.
+//    So do "Table 24-3" and, where headings are numbered, "Section 26.5.1".
 // 2. "Chapter 5, Aerodynamics of Flight" opens that chapter's introduction.
 // 3. The first use of each glossary term or acronym in a top-level (h2)
 //    section opens its explanation.
@@ -12,6 +13,8 @@ import { normalize, sectionHash } from './nutshell-match.mjs';
 import { loadReferences } from './references.mjs';
 
 const FIGURES_RE = /\bFigures? \d+-\d+[A-Z]?\b(?:(?:,? and |,? or |, | through | to )\d+-\d+[A-Z]?\b)*/g;
+const TABLES_RE = /\bTables? \d+-\d+\b(?:(?:,? and |,? or |, | through | to )\d+-\d+\b)*/g;
+const SECTIONS_RE = /\bSections? \d+(?:\.\d+)+(?:(?:,? and |,? or |, | through | to )\d+(?:\.\d+)+)*/g;
 const CHAPTER_RE = /\bChapter (\d+)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 
 const link = (href, text) => ({
@@ -77,16 +80,26 @@ function splitWithLinks(value, hits) {
 /** Links to figures and chapters, wherever they are in the handbook. */
 function crossReferences(value, slug, refs) {
   const hits = [];
-  for (const m of value.matchAll(FIGURES_RE)) {
-    if (elsewhere(value, m)) continue;
-    for (const [i, n] of [...m[0].matchAll(/\d+-\d+[A-Z]?/g)].entries()) {
-      const figure = refs.figures.get(n[0]) ?? refs.figures.get(n[0].replace(/[A-Z]$/, ''));
-      if (!figure) continue;
-      const start = i === 0 ? 0 : n.index; // the first link takes the word "Figure" with it
-      const text = m[0].slice(start, n.index + n[0].length);
-      hits.push({ index: m.index + start, length: text.length, text, href: `${figure.slug === slug ? '' : `/${refs.handbook}/${figure.slug}`}${figure.hash}` });
+  /** One link for each number in "Figures 10-6, 10-7 and 10-8"; the first takes the word before it. */
+  const link = (re, numberRe, find) => {
+    for (const m of value.matchAll(re)) {
+      if (elsewhere(value, m)) continue;
+      for (const [i, n] of [...m[0].matchAll(numberRe)].entries()) {
+        const href = find(n[0]);
+        if (!href) continue;
+        const start = i === 0 ? 0 : n.index;
+        const text = m[0].slice(start, n.index + n[0].length);
+        hits.push({ index: m.index + start, length: text.length, text, href });
+      }
     }
-  }
+  };
+  const at = (to) => to && `${to.slug === slug ? '' : `/${refs.handbook}/${to.slug}`}${to.hash}`;
+  link(FIGURES_RE, /\d+-\d+[A-Z]?/g, (n) => at(refs.figures.get(n) ?? refs.figures.get(n.replace(/[A-Z]$/, ''))));
+  link(TABLES_RE, /\d+-\d+/g, (n) => at(refs.tables.get(n)));
+  link(SECTIONS_RE, /\d+(?:\.\d+)+/g, (n) => {
+    const to = refs.numbered.get(n);
+    return to && (to.slug === slug ? to.href.slice(to.href.indexOf('#')) : to.href);
+  });
   for (const m of value.matchAll(CHAPTER_RE)) {
     const chapter = refs.chapters.get(Number(m[1]));
     if (!chapter || chapter.slug === slug || elsewhere(value, m)) continue;
@@ -137,7 +150,7 @@ export default function rehypeFaaLinks(options = {}) {
         node.properties = { ...node.properties, 'data-pagefind-weight': '8' };
         if (isEntries) closeEntry();
         const text = textOf(node).trim();
-        sectionHeading = normalize(text);
+        sectionHeading = normalize(text.replace(/^\d+(\.\d+)+ /, ''));
         if (isEntries || /^h[12]$/.test(node.tagName)) used = new Set();
         if (isEntries && node.tagName === 'h3') {
           const [, base, inner] = text.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [null, text, ''];
@@ -146,7 +159,13 @@ export default function rehypeFaaLinks(options = {}) {
         out.push(node);
         continue;
       }
+      // Wide tables scroll sideways by themselves, not with the page.
+      if (node.type === 'element' && node.tagName === 'table') {
+        out.push({ type: 'element', tagName: 'div', properties: { className: ['table-scroll'], tabIndex: 0 }, children: [node] });
+        continue;
+      }
       out.push(node);
+      if (/^Table \d+-\d+\./.test(textOf(node))) continue; // a table's caption
       if (node.type !== 'element' || !['p', 'ul', 'ol', 'blockquote'].includes(node.tagName)) continue;
 
       const here = (href) => (href.startsWith(`/${handbook}/${slug}#`) ? href.slice(href.indexOf('#')) : href);

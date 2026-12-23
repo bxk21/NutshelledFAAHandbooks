@@ -62,6 +62,7 @@ test('every chapter is listed on the home page', async ({ page }) => {
   await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(19);
   await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(20);
   await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(15);
+  await expect(page.locator('main a[href^="/awh/"]')).toHaveCount(29);
 });
 
 test.describe('on a phone', () => {
