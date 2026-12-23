@@ -23,8 +23,21 @@ export function glossaryEntries(markdown) {
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Finds glossary terms in running text: whole words, longest first. */
-function termMatcher(entries, skip) {
+/** The words around a match, with the match itself in ‹›: what the rules in sources/ are tested on. */
+const around = (text, index, length) => `${text.slice(Math.max(0, index - 80), index)}‹${text.slice(index, index + length)}›${text.slice(index + length, index + length + 80)}`;
+
+/** Whether a glossary term's rule lets it link here: { chapters, when, unless }, each optional. */
+function allows(rule, context, chapter) {
+  if (rule.chapters && !rule.chapters.includes(chapter)) return false;
+  if (rule.when && !new RegExp(rule.when, 'i').test(context)) return false;
+  return !(rule.unless && new RegExp(rule.unless, 'i').test(context));
+}
+
+/**
+ * Finds glossary terms in running text: whole words, longest first. A term with
+ * a rule links only where the rule allows it, or to the rule's `otherwise`.
+ */
+function termMatcher(entries, skip, rules, hrefOf, chapterOf) {
   const byNormal = new Map(entries.map((e) => [normalize(e.term), e]));
   const forms = new Map();
   for (const e of entries) {
@@ -38,7 +51,12 @@ function termMatcher(entries, skip) {
   if (!forms.size) return () => [];
   const pattern = [...forms.keys()].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
   const re = new RegExp(`(?<![\\w-])(${pattern})(?![\\w-])`, 'gi');
-  return (text) => [...text.matchAll(re)].map((m) => ({ index: m.index, length: m[1].length, text: m[1], term: forms.get(m[1].toLowerCase()) }));
+  return (text, slug) => [...text.matchAll(re)].flatMap((m) => {
+    const hit = { index: m.index, length: m[1].length, text: m[1], term: forms.get(m[1].toLowerCase()) };
+    const rule = rules[hit.term];
+    if (!rule || allows(rule, around(text, m.index, m[1].length), chapterOf(slug))) return [{ ...hit, href: hrefOf(hit.term) }];
+    return rule.otherwise ? [{ ...hit, href: rule.otherwise }] : [];
+  });
 }
 
 /** "See air data computer." entries stand for the entry they name. */
@@ -49,14 +67,16 @@ function followSee(entry, byNormal) {
 
 /**
  * @param {{ handbook: string, parts: { slug: string, chapter?: number, title: string, markdown: string }[],
- *   glossary?: string, skipTerms?: string[], acronyms?: any, base?: any }} input
+ *   glossary?: string, skipTerms?: string[], termRules?: any, acronyms?: any, base?: any }} input
  * `base`: the references of another handbook, asked about acronyms this one does not explain.
  */
-export function buildReferences({ handbook, parts, glossary = '', skipTerms = [], acronyms = {}, base = null }) {
+export function buildReferences({ handbook, parts, glossary = '', skipTerms = [], termRules = {}, acronyms = {}, base = null }) {
   const entries = glossaryEntries(glossary);
   const byNormal = new Map(entries.map((e) => [normalize(e.term), e]));
-  const matchTerms = termMatcher(entries, new Set(skipTerms));
   const glossaryHref = (term) => `/${handbook}/glossary${sectionHash(term)}`;
+  // A misspelled name, or a term a new edition of the glossary dropped: npm run check:acronyms says so.
+  const unknownTerms = [...skipTerms, ...Object.keys(termRules)].filter((name) => !entries.some((e) => e.term === name));
+  const matchTerms = termMatcher(entries, new Set(skipTerms), termRules, glossaryHref, (slug) => parts.find((p) => p.slug === slug)?.chapter);
 
   // ---- chapters, sections and figures
   const chapters = new Map();
@@ -64,7 +84,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
   const sections = [];
   const prose = new Map();
   for (const p of parts) {
-    if (p.chapter) chapters.set(p.chapter, p);
+    if (p.chapter && !chapters.has(p.chapter)) chapters.set(p.chapter, p); // the first section of a divided chapter
     prose.set(p.slug, paragraphs(p.markdown));
     for (const h of p.markdown.matchAll(/^(#{2,6}) (.+)$/gm)) {
       const text = plainText(h[2]);
@@ -81,8 +101,8 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
 
   // ---- acronyms
   const own = new Map(); // written for this site: abbr → senses
-  for (const [abbr, expansion, text] of acronyms.entries ?? []) {
-    own.set(abbr, [...(own.get(abbr) ?? []), { abbr, expansion, text }]);
+  for (const [abbr, expansion, text, inherited] of acronyms.entries ?? []) {
+    own.set(abbr, [...(own.get(abbr) ?? []), { abbr, expansion, text, inherited }]);
   }
   const inGlossary = glossaryAcronyms(entries, acronyms.glossary?.notAbbreviations);
   const ignoredWords = new Set(Object.values(acronyms.ignore?.words ?? {}).flat());
@@ -95,7 +115,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
 
   // Abbreviations with a subscript, written V_NE here: V<sub>MC</sub> is not VMC.
   const subscripted = new Map();
-  for (const m of glossary.matchAll(/^### (.*?([A-Z])<sub>([A-Z0-9]+)<\/sub>.*)$/gm)) {
+  for (const m of glossary.matchAll(/^### (.*?([A-Z])\*{0,3}<sub>([A-Z0-9]+)<\/sub>.*)$/gm)) {
     const entry = byNormal.get(normalize(plainText(m[1])));
     if (entry && !subscripted.has(`${m[2]}_${m[3]}`)) subscripted.set(`${m[2]}_${m[3]}`, followSee(entry, byNormal));
   }
@@ -133,21 +153,29 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     return entry ? fromGlossary(entry) : { href: `/${handbook}/acronyms${sectionHash(heading(sense))}`, sense };
   };
 
-  /** What `abbr` means in the part `slug`: { href, term | sense }, or null. */
-  function acronym(abbr, slug) {
+  /** What `abbr` means in the part `slug`, among the words `context`: { href, term | sense }, or null. */
+  function acronym(abbr, slug, context = '') {
     if (acronyms.misprints?.[abbr]) return subscript(...acronyms.misprints[abbr].split('_')); // "VSO" for V<sub>S0</sub>
     const senses = own.get(abbr) ?? [];
     const g = inGlossary.get(abbr);
     // An "airport code" the base handbook explains is an acronym after all: PAPI.
     if (!senses.length && !g && (ignoredWords.has(abbr) || ignoredRe.test(abbr))) return fromBase(abbr);
-    for (const d of detected.get(abbr) ?? []) {
-      if (d.slug !== slug) continue;
-      const key = expansionKey(d.expansion);
+    const meaning = (expansion) => {
+      const key = expansionKey(expansion);
       const sense = senses.find((s) => expansionKey(s.expansion) === key);
-      if (sense) return fromOwn(sense);
-      if (byKey.has(key)) return fromGlossary(byKey.get(key));
+      return sense ? fromOwn(sense) : byKey.has(key) ? fromGlossary(byKey.get(key)) : null;
+    };
+    for (const [expansion, when] of Object.entries(acronyms.contexts?.[abbr] ?? {})) {
+      const to = new RegExp(when).test(context) && meaning(expansion);
+      if (to) return to;
     }
-    if (senses.length) return fromOwn(senses[0]);
+    for (const d of detected.get(abbr) ?? []) {
+      const to = d.slug === slug && meaning(d.expansion);
+      if (to) return to;
+    }
+    if (g && slug === 'glossary') return fromGlossary(g); // the glossary uses its own words
+    // This handbook's glossary knows better than an entry written for another handbook.
+    if (senses.length && !(g && senses[0].inherited)) return fromOwn(senses[0]);
     if (g) return fromGlossary(g);
     const exact = byNormal.get(normalize(abbr));
     if (exact && exact.term === abbr) return fromGlossary(followSee(exact, byNormal));
@@ -173,7 +201,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     const text = hyphenated(printed);
     for (const m of text.matchAll(ACRONYM_RE)) {
       if (STATES.has(m[1]) && /[a-z], $/.test(text.slice(0, m.index))) continue; // "Washington, DC"
-      const to = acronym(m[1], slug);
+      const to = acronym(m[1], slug, around(printed, m.index, m[0].length));
       if (!to && (ignoredWords.has(m[1]) || ignoredRe.test(m[1]))) continue;
       if (to || !m[1].includes('/')) {
         hits.push({ index: m.index, length: m[0].length, text: printed.slice(m.index, m.index + m[0].length), abbr: m[1], to });
@@ -194,7 +222,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     for (const p of ps) {
       const section = sectionAt.get(`${slug}\n${normalize(p.section)}`);
       if (!section || p.heading || isCoded(p.text)) continue;
-      const hrefs = [...matchTerms(p.text).map((t) => glossaryHref(t.term)), ...acronymsIn(p.text, slug).filter((a) => a.to).map((a) => a.to.href)];
+      const hrefs = [...matchTerms(p.text, slug).map((t) => t.href), ...acronymsIn(p.text, slug).filter((a) => a.to).map((a) => a.to.href)];
       for (const href of hrefs) {
         const per = mentions.get(href) ?? new Map();
         per.set(section, (per.get(section) ?? 0) + 1);
@@ -267,7 +295,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     return [...out.values()].sort((a, b) => b.count - a.count);
   }
 
-  return { handbook, entries, chapters, figures, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
+  return { handbook, entries, unknownTerms, chapters, figures, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
 }
 
 /** One handbook's acronym list, plus the entries of the one it extends that its own chapters use. */
@@ -282,8 +310,9 @@ function acronymList(handbook, text) {
   };
   return { base: loadReferences(list.extends), list: {
     ...list,
-    entries: [...list.entries, ...base.entries.filter(([abbr]) => !mine.has(abbr) && used(abbr))],
-    ignore: { patterns: [...base.ignore.patterns, ...(list.ignore?.patterns ?? [])], words: { ...base.ignore.words, ...list.ignore?.words } },
+    entries: [...list.entries, ...base.entries.filter(([abbr]) => !mine.has(abbr) && used(abbr)).map((e) => [...e.slice(0, 3), true])],
+    contexts: { ...base.contexts, ...list.contexts },
+    ignore: { patterns: [...base.ignore.patterns, ...(list.ignore?.patterns ?? [])], words: { base: Object.values(base.ignore.words).flat(), ...list.ignore?.words } },
   } };
 }
 
@@ -299,11 +328,13 @@ export function loadReferences(handbook) {
   const read = (slug) => readFileSync(new URL(`${slug}.md`, dir), 'utf8');
   const parts = listed.parts.filter((p) => p.kind === 'chapter' && files.has(`${p.slug}.md`)).map((p) => ({ ...p, markdown: read(p.slug) }));
   const acronyms = acronymList(handbook, parts.map((p) => p.markdown).join('\n'));
+  const glossaryLinks = readJson(new URL(`glossary-links/${handbook}.json`, SOURCES));
   const refs = buildReferences({
     handbook,
     parts,
     glossary: files.has('glossary.md') ? read('glossary') : '',
-    skipTerms: Object.keys(readJson(new URL(`glossary-links/${handbook}.json`, SOURCES))?.skip ?? {}),
+    skipTerms: Object.keys(glossaryLinks?.skip ?? {}),
+    termRules: glossaryLinks?.rules,
     acronyms: acronyms.list,
     base: acronyms.base,
   });

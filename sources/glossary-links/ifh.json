@@ -1,0 +1,60 @@
+{
+  "about": "How the build links glossary terms. See phak.json.",
+  "skip": {
+    "Technique": "its definition (\"the manner in which procedures are executed\") says no more than the word"
+  },
+  "rules": {
+    "Clearance": {
+      "why": "room to spare, and medical clearance",
+      "unless": "(medical|obstacles?|obstructions?|terrain|propeller|ground|clouds?|wing ?tip|tip|wheel|vertical|adequate|sufficient|minimum|safe|blade|valve|tail|runway|required) ‹clearance|‹clearance› (between|above|of (at least|the (propeller|obstacle|terrain)|\\d)|from (the )?(clouds?|terrain|obstacles?|ground))|clearances? and visibility|distance from clouds"
+    },
+    "Deviation": {
+      "why": "the compass error, not any departure from a course or value",
+      "when": "compass|magnetic|variation|‹deviation› card",
+      "unless": "course ‹dev|pilot ‹dev"
+    },
+    "Holding": {
+      "why": "the maneuver, not the verb or a holding position on the ground",
+      "when": "‹holding› (pattern|fix|instruction|procedure|clearance|speed|airspeed|maneuver|altitude|course|side|point|stack|en ?route)|(for|while|during|enter\\w*|leav\\w*|in|assigned|of) ‹holding›(?! (the|a|position|short))",
+      "unless": "holding› it\\b"
+    },
+    "Ident": {
+      "why": "the transponder button, not an identifier",
+      "when": "transponder|button|controller"
+    },
+    "Lift": {
+      "why": "the verb",
+      "unless": "\\bto ‹lift|air‹?lift|‹lift› (them|the (nose|tail|wheel|airplane|aircraft|load))"
+    },
+    "Orientation": {
+      "why": "knowing where you are, not which way a thing points",
+      "when": "spatial|eyes|disorient|aware|vestibular|pilot|poor ‹|‹orientation› is maintained",
+      "unless": "antenna|VORTAC|goal|runway ‹|wind ‹"
+    },
+    "Scan": {
+      "why": "of the instruments, not of an antenna",
+      "unless": "radar|PRM|antenna|‹scan› rate"
+    },
+    "Stress": {
+      "why": "the body's, not the aircraft's",
+      "unless": "structur|on the aircraft|straight line"
+    },
+    "Tracking": {
+      "why": "flying a track, not what radar does",
+      "unless": "radar|transponder|target|software|precisely ‹"
+    },
+    "Variation": {
+      "why": "between true and magnetic north",
+      "when": "compass|magnetic|isogonic|true course|west|east"
+    },
+    "Weight": {
+      "why": "\"gives equal weight\"",
+      "unless": "equal ‹weight"
+    },
+    "Work": {
+      "why": "the physics word, not the verb",
+      "when": "‹work› is|force|power",
+      "unless": "pilot ‹work|systems ‹work"
+    }
+  }
+}

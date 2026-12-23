@@ -112,6 +112,17 @@ function splitSmall(run, small) {
   return out;
 }
 
+/** Puts the raised numerator of a fraction such as 1⁄2 on the line its slash stands on. */
+export function joinFractions(runs) {
+  for (const slash of runs.filter((r) => r.str.startsWith('⁄'))) {
+    const top = runs.find((r) => /^\d+$/.test(r.str) && r.size < slash.size * 0.75 && Math.abs(r.x + r.w - slash.x) < 2 && r.y > slash.y && r.y - slash.y < slash.size / 2);
+    if (!top) continue;
+    // "1" and "1⁄2" stand close together: without a space they read as eleven halves.
+    const whole = runs.some((r) => r !== top && /\d$/.test(r.str) && Math.abs(r.y - slash.y) < 1 && Math.abs(r.x + r.w - top.x) < 2);
+    Object.assign(top, { y: slash.y, size: slash.size, font: slash.font, str: whole ? ` ${top.str}` : top.str });
+  }
+}
+
 /** `resizedText`: look for subscripts pdfjs merged into their line (see smallPieces). */
 export async function readPage(page, { resizedText = false } = {}) {
   const opList = await page.getOperatorList();
@@ -126,8 +137,10 @@ export async function readPage(page, { resizedText = false } = {}) {
     let font = it.fontName;
     try { font = page.commonObjs.get(it.fontName)?.name ?? font; } catch { /* font not resolved */ }
     const size = Math.round(Math.hypot(a, b) * 10) / 10 || Math.abs(d);
-    runs.push(...splitSmall({ x, y, w: it.width, size, font: baseFont(font), str: it.str }, small));
+    runs.push(...splitSmall({ x, y, w: it.width, size, font: baseFont(font), str: it.str, up: Math.abs(a) < 0.01 && b > 0 }, small)); // up: set sideways, reading up the page
   }
+
+  joinFractions(runs);
 
   // Walk the operator list keeping the current transform matrix and clip,
   // recording the visible box of every image and every filled/stroked path.
@@ -167,6 +180,9 @@ export async function readPage(page, { resizedText = false } = {}) {
       case OPS.paintSolidColorImageMask:
         record('image', transformBox(ctm, 0, 0, 1, 1));
         break;
+      case OPS.shadingFill: // a gradient fills whatever the clip lets through
+        boxes.push({ kind: 'path', ...clip });
+        break;
       case OPS.constructPath: {
         const minMax = args?.[2];
         const setsClip = clipPending;
@@ -182,4 +198,24 @@ export async function readPage(page, { resizedText = false } = {}) {
     }
   }
   return { width, height, runs, boxes };
+}
+
+/**
+ * The gaps a small picture may sit in on a printed line: between two pieces of
+ * text, and before the first or after the last when the lines next to it start
+ * further left or end further right. As [{ r, next, i }]: the text on each side
+ * (an empty piece at the edge of the column) and the index of `r`.
+ */
+export function gapsInLine(line, lines) {
+  const first = line.runs[0];
+  const last = line.runs.at(-1);
+  const edge = (x) => ({ x, w: 0, str: '' });
+  const near = lines.filter((o) => o !== line && Math.abs(o.y - line.y) < 16 && o.runs[0].x < last.x + last.w && o.runs.at(-1).x + o.runs.at(-1).w > first.x);
+  const left = Math.min(first.x, ...near.map((o) => o.runs[0].x));
+  const right = Math.max(last.x + last.w, ...near.map((o) => o.runs.at(-1).x + o.runs.at(-1).w));
+  return [
+    { r: edge(left), next: first, i: -1 },
+    ...line.runs.slice(1).map((next, i) => ({ r: line.runs[i], next, i })),
+    { r: last, next: edge(right), i: line.runs.length - 1 },
+  ];
 }

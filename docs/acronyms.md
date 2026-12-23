@@ -2,11 +2,13 @@
 
 Every acronym in the chapters opens its explanation the first time each second-level section uses it. `src/lib/acronyms.mjs` finds them and `src/lib/references.mjs` decides what each one means:
 
-1. the meaning this chapter spells out ("glideslope (GS)" in chapter 14, "groundspeed (GS)" in chapter 16);
-2. otherwise the first entry for it in `sources/acronyms/<handbook>.json`;
-3. otherwise the FAA glossary's own "Term (ABC)" entry;
-4. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens the PHAK's glossary or acronym page, unless it spells the letters out as something else;
-5. otherwise the words the handbook spells it out with anywhere.
+1. the meaning whose pattern under `contexts` fits the words around it;
+2. otherwise the meaning this chapter spells out ("glideslope (GS)" in chapter 14, "groundspeed (GS)" in chapter 16);
+3. otherwise, inside the glossary, the glossary's own "Term (ABC)" entry;
+4. otherwise the first entry for it in `sources/acronyms/<handbook>.json`;
+5. otherwise the FAA glossary's "Term (ABC)" entry, which also comes before an entry inherited from another handbook's list: LOC is a localizer in the Instrument Flying Handbook (IFH), whatever the PHAK means by it;
+6. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens the PHAK's glossary or acronym page, unless it spells the letters out as something else;
+7. otherwise the words the handbook spells it out with anywhere.
 
 If the glossary defines that meaning, the link opens the glossary. If not, it opens the handbook's acronym page, which `scripts/build-acronyms.mjs` generates before every build. The explanations on that page are this site's words, not the FAA's, and the page says so.
 
@@ -21,6 +23,8 @@ Glossary and acronym entries link the terms they use, and end with "Read more": 
 `npm run check:acronyms` lists acronyms nothing explains. Add each to `sources/acronyms/<handbook>.json`:
 
 - `entries`: `[acronym, what it stands for, one or two sentences]`. For two meanings, add two entries, the usual one first. Write a subscript with an underscore: `V_NE`.
+- `contexts`: for an acronym the numbered rules above get wrong in places. `"LOC": { "localizer": "GPS|VOR" }` opens the localizer entry where the 80 characters on either side fit the pattern. Case matters, and the acronym itself is in `‹›`.
+- an entry with an empty explanation opens the glossary entry of that name.
 - `ignore`: place names, form numbers, chart codes and other capitals that are not acronyms.
 - `glossary.notAbbreviations`: glossary headings whose parenthesis is not an abbreviation of the term.
 - `misprints`: subscripts the FAA misprinted (V<sub>N0</sub> for V<sub>NO</sub>), or set as plain capitals (VSO for V<sub>S0</sub>).

@@ -10,7 +10,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseHTML } from 'linkedom';
-import { normalize, resolveHash } from '../src/lib/nutshell-match.mjs';
+import { normalize, resolver } from '../src/lib/nutshell-match.mjs';
 
 const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 
@@ -28,9 +28,9 @@ export function duplicateHeadings(root) {
 }
 
 /** Problem description for one Nutshell link, or null when it resolves as intended. */
-export function checkLink(targetRoot, hash) {
+export function checkLink(targetRoot, hash, resolve = resolver(targetRoot)) {
   if (!hash || hash === '#') return null;
-  const found = resolveHash(targetRoot, hash);
+  const found = resolve(hash);
   if (!found) return 'resolves to nothing';
   if (/^#start=figure/i.test(hash)) {
     return found.querySelector('img') ? null : `lands on a paragraph without the figure ("${found.textContent.trim().slice(0, 60)}")`;
@@ -64,6 +64,8 @@ export async function checkSite(dist) {
     pages.set(routeOf(dist, file), document);
   }
   const problems = [];
+  const resolvers = new Map(); // one per page, for the thousands of links into the glossaries
+  const resolverFor = (root) => resolvers.get(root) ?? resolvers.set(root, resolver(root)).get(root);
   for (const [route, document] of pages) {
     const content = document.querySelector('#content');
     if (!content) continue;
@@ -82,7 +84,7 @@ export async function checkSite(dist) {
         problems.push(`${route}: "${a.textContent.trim()}" links to missing page ${path}`);
         continue;
       }
-      const problem = checkLink(target, `#${decodeURI(hash)}`);
+      const problem = checkLink(target, `#${decodeURI(hash)}`, resolverFor(target));
       if (problem) problems.push(`${route}: "${a.textContent.trim()}" (${href}) ${problem}`);
     }
   }

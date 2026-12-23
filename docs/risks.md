@@ -8,7 +8,7 @@ Yes, for prose, headings, lists and figures. See [conversion.md](conversion.md) 
 
 Nutshell links to a section by its heading's text, so two headings that read the same make the second unreachable. The build fails on any such pair (`scripts/check-headings.mjs`), and on any `:` link that resolves to nothing. A repeat is fixed by qualifying one heading in `sources/fixes/`, which survives reconversion. The check caught the one real case, the glossary's V<sub>MC</sub> and VMC.
 
-Nutshell's own heading search takes the first heading that *contains* the wanted text, so a link to "Pressure" could open "Atmospheric Pressure". The vendored copy (`src/vendor/nutshell.js`, marked `PATCH`) tries an exact match first. `src/lib/nutshell-match.mjs` reproduces the patched matching, and the build check runs it over the built pages, so the check and the browser agree on where every link lands.
+Nutshell's own heading search takes the first heading that *contains* the wanted text, so a link to "Pressure" could open "Atmospheric Pressure". The vendored copy (`src/vendor/nutshell.js`, marked `PATCH`) tries an exact match first, and for a figure link a paragraph that begins with the caption before one that repeats it. `src/lib/nutshell-match.mjs` reproduces the patched matching, and the build check runs it over the built pages, so the check and the browser agree on where every link lands.
 
 ## 3. Is calling `Nutshell.start()` on every search re-render safe?
 

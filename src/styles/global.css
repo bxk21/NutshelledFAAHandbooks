@@ -93,6 +93,11 @@ figure p {
   line-height: 1.4;
 }
 figure img { display: block; max-width: 100%; height: auto; filter: var(--figure-filter); margin-bottom: 0.5rem; }
+/* A chart symbol printed inside a sentence. */
+/* Markdown has no lettered lists; the converter nests them or wraps them. */
+.lettered > ol, article ol ol { list-style-type: lower-alpha; }
+
+img.symbol { display: inline; max-width: 100%; vertical-align: middle; background: #fff; border-radius: 2px; filter: var(--figure-filter); }
 
 article table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.95rem; }
 article th, article td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
@@ -198,3 +203,9 @@ article th, article td { border-bottom: 1px solid var(--border); padding: 0.4rem
 .result-hit .excerpt { font-family: Charter, Georgia, serif; color: var(--muted); }
 .result-hit mark { background: var(--mark); color: inherit; }
 .open-in-chapter { display: inline-flex; min-height: var(--tap); align-items: center; font-size: 0.9rem; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 10; padding: 0.5rem 0.75rem; background: var(--bg); }
+
+.show-more { display: block; margin: 1rem auto; }
+.show-more[hidden] { display: none; }

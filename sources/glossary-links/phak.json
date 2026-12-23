@@ -1,5 +1,5 @@
 {
-  "about": "Glossary terms the build must not link automatically, with the reason. Add a term when its glossary definition is a different sense from the one the handbook text uses, or when it is too plain to need one.",
+  "about": "How the build links glossary terms. \"skip\": never linked, with the reason: the glossary defines a different sense from the one the text uses, or the word is too plain to need a definition. \"rules\": linked only in some places. \"chapters\" lists the chapters where a term links; \"when\" and \"unless\" are patterns tested on the 80 characters around it, with the term itself in ‹›; \"otherwise\" is where it links in the other places. See docs/conversion.md.",
   "skip": {
     "Aircraft": "too plain to need a definition",
     "Airplane": "too plain to need a definition",
@@ -7,6 +7,118 @@
     "Station": "weight-and-balance sense; chapters also mean a weather station",
     "Stress": "physiological sense; chapters also mean structural stress",
     "Variation": "magnetic-compass sense; chapters also mean any change (\"pressure variation\")",
-    "Work": "physics sense; chapters also use the everyday word (\"at work\")"
+    "Work": "physics sense; chapters also use the everyday word (\"at work\")",
+    "Technique": "its definition (\"the manner in which procedures are executed\") says no more than the word",
+    "Speed": "too plain to need a definition",
+    "Minimum altitude": "a chart symbol's sense; the chapters mean any highest or lowest altitude",
+    "Maximum altitude": "a chart symbol's sense; the chapters mean any highest or lowest altitude"
+  },
+  "rules": {
+    "Attitude": {
+      "why": "this glossary has only the state of mind; the aircraft's attitude is in the AFH's",
+      "chapters": [
+        2,
+        17
+      ],
+      "unless": "pitch|bank|indicator|aircraft|airplane|heading|altitude|instrument|flight ‹",
+      "otherwise": "/afh/glossary#Attitude"
+    },
+    "Ceiling": {
+      "why": "the cloud layer, not an aircraft's highest altitude",
+      "unless": "(service|absolute|combat) ‹ceiling|rate of climb, ‹|‹ceiling›, payload"
+    },
+    "Clearance": {
+      "why": "room to spare, and medical clearance",
+      "unless": "(medical|obstacles?|obstructions?|terrain|propeller|ground|clouds?|wing ?tip|tip|wheel|vertical|adequate|sufficient|minimum|safe|blade|valve|tail|runway|required) ‹clearance|‹clearance› (between|above|of (at least|the (propeller|obstacle|terrain)|\\d)|from (the )?(clouds?|terrain|obstacles?|ground))|clearances? and visibility|distance from clouds"
+    },
+    "Course": {
+      "why": "the everyday word and training courses",
+      "unless": "(\\bof|\\bto take a|due|training|ground|school|refresher|written|online|obstacle|approved|safety|study|collision|crash|this|the entire|review|clinic) ‹course|‹course› (of|lights|work|material|outline|content|deviation)"
+    },
+    "Delta": {
+      "why": "the symbol, not Taxiway Delta or ATIS Delta",
+      "when": "greek|symbol"
+    },
+    "Deviation": {
+      "why": "the compass error, not any departure from a course or value",
+      "when": "compass|magnetic|variation|‹deviation› card",
+      "unless": "course ‹dev|pilot ‹dev"
+    },
+    "Force (F)": {
+      "why": "the Air Force and the verb",
+      "unless": "\\bair ‹force|task ‹force|to ‹force|‹force› (an|the) (aircraft|airplane|landing)"
+    },
+    "Front": {
+      "why": "the weather front, not \"in front of\"",
+      "chapters": [
+        12,
+        13
+      ],
+      "unless": "\\bin ‹front|‹front› (of (the|an?) (aircraft|airplane)|seat|side)"
+    },
+    "Holding": {
+      "why": "the maneuver, not the verb or a holding position on the ground",
+      "when": "‹holding› (pattern|fix|instruction|procedure|clearance|speed|airspeed|maneuver|altitude|course|side|stack|en ?route)|(for|while|during|enter\\w*|leav\\w*|in|assigned|of) ‹holding›(?! (the|a|position|short))",
+      "unless": "holding› it\\b|runway"
+    },
+    "Lift": {
+      "why": "the verb",
+      "unless": "\\bto ‹lift|air‹?lift|‹lift› (them|the (nose|tail|wheel|airplane|aircraft|load))"
+    },
+    "Mass": {
+      "why": "\"mass produced\"",
+      "unless": "‹mass› produc"
+    },
+    "Moment": {
+      "why": "the instant (\"at the moment\")",
+      "unless": "\\b(at|for|from|during) (the|that|any|a|one|this)( \\w+)? ‹moment|‹moment› (when|later|before|after|you|to |notice)|critical ‹moment|spur of"
+    },
+    "Orientation": {
+      "why": "knowing where you are, not which way a thing points",
+      "when": "spatial|eyes|disorient|aware|vestibular|pilot|poor ‹|‹orientation› is maintained",
+      "unless": "antenna|VORTAC|goal|runway ‹|wind ‹"
+    },
+    "Parallels": {
+      "why": "the lines of latitude, not the verb",
+      "when": "latitude|equator"
+    },
+    "Scan": {
+      "why": "reading the instruments, not looking for traffic",
+      "when": "instrument|cross-check|flight deck|gauge",
+      "unless": "traffic|runway"
+    },
+    "Stability": {
+      "why": "the aircraft's, not the atmosphere's",
+      "unless": "atmospher|lapse|air mass|‹stability› (chart|index|of (the )?air\\b)|moisture"
+    },
+    "Stall": {
+      "why": "a compressor stall is an engine fault",
+      "unless": "compressor ‹stall|‹stall› of the compressor"
+    },
+    "Tension": {
+      "why": "a grip on the controls",
+      "when": "control|grip|yoke"
+    },
+    "Track": {
+      "why": "the verb and other tracks",
+      "unless": "gear ‹|acquire and ‹|hurricane|\\b(to|can|not|automatically) ‹track|rail|‹track› (and field|record|the|a|an|up)\\b|keep ‹track|satellite"
+    },
+    "Tracking": {
+      "why": "flying a track to a station",
+      "unless": "\\bby ‹tracking|barometric|satellite|weather|storm"
+    },
+    "Trend": {
+      "why": "what an instrument shows",
+      "when": "‹trend› (vector|line|indicator|information|arrow)|airspeed|altitude|instrument"
+    },
+    "Vector": {
+      "why": "an arrow for a force, not a heading from ATC",
+      "when": "lift|force|thrust|component|quantit|drag|weight|arrow|velocity",
+      "unless": "\\bATC\\b|clearance|‹vector› to|trend ‹|given a ‹"
+    },
+    "Vectoring": {
+      "why": "headings from ATC, not a jet nozzle",
+      "unless": "exhaust|thrust"
+    }
   }
 }

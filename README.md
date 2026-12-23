@@ -6,18 +6,19 @@ Built for touchscreens first, with light and dark themes, and hosted free as a s
 
 ## What is in it
 
-All 17 chapters and the glossary of the Pilot's Handbook of Aeronautical Knowledge (its appendices are not converted yet), and all 18 chapters and the glossary of the Airplane Flying Handbook. Each also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
+Every chapter and the glossary of three handbooks; their appendices are not converted. Each also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
 
 | Handbook | Edition | Source |
 |---|---|---|
 | Pilot's Handbook of Aeronautical Knowledge (PHAK) | FAA-H-8083-25C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak) |
 | Airplane Flying Handbook (AFH) | FAA-H-8083-3C | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook) |
+| Instrument Flying Handbook (IFH) | FAA-H-8083-15B | [faa.gov](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation) |
 
-`sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. Some figures carry a credit line to a third party; the converter lists those for review, and they need checking before publishing.
+`sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. No figure in these editions carries a credit line to a third party. The converter looks for one and lists it for review, so check there when a new edition arrives.
 
 ### Order of conversion
 
-Beginners first, so the two above came first. Next are the Instrument Flying Handbook and the Aviation Weather Handbook.
+Beginners first, so the PHAK and the AFH came before the IFH. Next is the Aviation Weather Handbook.
 
 ## Working on it
 
@@ -40,7 +41,7 @@ Converting a handbook part, and how to fix what the converter gets wrong: [docs/
 - **Content**: Markdown per chapter in `src/content/handbooks/`, converted once from the FAA PDFs and committed. Figures are WebP in `public/figures/`.
 - **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns figure and chapter references and the first use of each glossary term and acronym into Nutshell links.
 - **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place.
-- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with three small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
+- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with five small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
 
 ## Deploying
 

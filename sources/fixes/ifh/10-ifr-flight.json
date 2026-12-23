@@ -1,0 +1,7 @@
+[
+  {
+    "why": "two columns set with tabs",
+    "find": "##### Altitude Mean Sea Level (MSL) Airspeed (KIAS)\n\nUp to 6,000 feet 200\n\n6,001 – 14,000 feet 230\n\n14,001 feet and above 265",
+    "replace": "| Altitude, mean sea level (MSL) | Airspeed (KIAS) |\n| --- | ---: |\n| Up to 6,000 feet | 200 |\n| 6,001 – 14,000 feet | 230 |\n| 14,001 feet and above | 265 |"
+  }
+]

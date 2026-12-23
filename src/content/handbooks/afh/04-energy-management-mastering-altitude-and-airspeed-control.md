@@ -111,7 +111,7 @@ As illustrated in *Figure 4-3*, when the throttle increases thrust above drag (*
 On the front side of the power required curve, where the airplane cruises at high speed (1 in *Figure 4-4*) and a low angle of attack (AOA) with little or no excess power or excess thrust (A in *Figure 4-4*), pulling back on the yoke or stick (elevator up) will result in a brief energy exchange climb, causing the airplane to slow down from 1 to 2 toward the center of the power curve *\[Figure 4-4\]*. This decrease in airspeed results in a reduction in total drag; hence available energy in the form of positive excess power (*P*<sub>S</sub> *\> 0*) where thrust exceeds drag (*T – D \> 0*). With this excess power (B in *Figure 4-4*) the airplane can now climb at a constant airspeed or turn in level flight while maintaining a constant airspeed at an increased load factor.
 
 <figure id="figure-4-4">
-<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-4.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-4.webp" alt="Figure 4-4. The front side and backside of the power required c urve, the power available curve, and the r elative excess power available (power available - power required) at different speeds." width="802" height="646" loading="lazy" decoding="async"></a><br><strong>Figure 4-4.</strong> <em>The front side and backside of the power required c urve, the power available curve, and the r elative excess power available (power available - power required) at different speeds.</em></p>
+<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-4.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-4.webp" alt="Figure 4-4. The front side and backside of the power required curve, the power available curve, and the relative excess power available (power available - power required) at different speeds." width="802" height="646" loading="lazy" decoding="async"></a><br><strong>Figure 4-4.</strong> <em>The front side and backside of the power required curve, the power available curve, and the relative excess power available (power available - power required) at different speeds.</em></p>
 </figure>
 
 On the backside of the power required curve, where the airplane flies at low speed (3 in *Figure 4-4*) and high AOA with little or no excess power or excess thrust (C in *Figure 4-4*), pushing forward on the yoke or stick (elevator down) will result in a brief energy exchange descent, causing the airplane to accelerate from 3 to 2 toward the center of the power curve *\[Figure 4-4\]*. This increase in airspeed results in a reduction in total drag; hence available energy in the form of positive excess power (*P*<sub>S</sub> *\>0*) where thrust exceeds drag (T – D \> 0). With this excess power (B in *Figure 4-4*) the airplane can now climb at a constant airspeed or turn in level flight while maintaining a constant airspeed at an increased load factor. This role of the elevator is critical to prevent unintentional, excessive deceleration or sink rate as illustrated later in the chapter (refer to *Preventing Irreversible Deceleration and/or Sink Rate* section).
@@ -119,7 +119,7 @@ On the backside of the power required curve, where the airplane flies at low spe
 While the elevator can assist the throttle in changing *T – D* and *P*<sub>S</sub> through changes in airspeed via energy exchange as described above, occasionally the elevator can directly increase the “D” in *T – D* at any given speed during a level turn, thus helping the airplane rapidly bleed off total energy. As the airplane banks, load factor (lift/weight) increases because total lift has to increase to pull the airplane into the turn while simultaneously balancing its weight. This is accomplished by pulling back on the yoke (or stick) to increase AOA which results in increased induced drag and power required at any given speed. This action will quickly slow the airplane down and decrease total energy more rapidly than by just reducing the throttle setting to idle. This additional role of the elevator is shown on the power curve. *\[Figure 4-5\]*
 
 <figure id="figure-4-5">
-<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-5.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-5.webp" alt="Figure 4-5. T he effect of increased load factor on total drag and power required at different airspeeds." width="791" height="639" loading="lazy" decoding="async"></a><br><strong>Figure 4-5.</strong> <em>T he effect of increased load factor on total drag and power required at different airspeeds.</em></p>
+<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-5.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-5.webp" alt="Figure 4-5. The effect of increased load factor on total drag and power required at different airspeeds." width="791" height="639" loading="lazy" decoding="async"></a><br><strong>Figure 4-5.</strong> <em>The effect of increased load factor on total drag and power required at different airspeeds.</em></p>
 </figure>
 
 Applying the respective role of the controls to manage the airplane’s energy state leads to a set of simple “rules” for proper throttle-elevator coordination to effectively control vertical flight path and airspeed. What are these basic rules of energy control?
@@ -186,8 +186,12 @@ As can be visualized in *Figure 4-8*, there are three general energy control rul
 
 **Elevator:** adjust pitch attitude as appropriate to distribute the total energy being gained over altitude and airspeed:
 
-a. To climb at constant speed, pitch up just enough to maintain the desired speed;
-b. To accelerate at constant altitude, gradually pitch down just enough to maintain path.
+<div class="lettered">
+
+1. To climb at constant speed, pitch up just enough to maintain the desired speed;
+2. To accelerate at constant altitude, gradually pitch down just enough to maintain path.
+
+</div>
 
 Upon reaching new desired energy state, adjust pitch attitude and throttle setting as needed to maintain the new path-speed profile.
 
@@ -197,8 +201,12 @@ Upon reaching new desired energy state, adjust pitch attitude and throttle setti
 
 **Elevator:** adjust pitch attitude as appropriate to distribute the total energy being lost over altitude and airspeed:
 
-a. To descend at constant speed, pitch down just enough to maintain the desired speed;
-b. To slow down at constant altitude, gradually pitch up just enough to maintain path.
+<div class="lettered">
+
+1. To descend at constant speed, pitch down just enough to maintain the desired speed;
+2. To slow down at constant altitude, gradually pitch up just enough to maintain path.
+
+</div>
 
 Upon reaching new desired energy state, adjust pitch attitude and throttle setting as needed to maintain the new path-speed profile.
 
@@ -208,8 +216,12 @@ Upon reaching new desired energy state, adjust pitch attitude and throttle setti
 
 **Elevator:** adjust pitch attitude to exchange energy between altitude and airspeed:
 
-a. To trade speed for altitude, pitch up;
-b. To trade altitude for speed, pitch down.
+<div class="lettered">
+
+1. To trade speed for altitude, pitch up;
+2. To trade altitude for speed, pitch down.
+
+</div>
 
 Upon reaching new desired energy state, adjust pitch attitude and throttle setting as needed to maintain the new path-speed profile.
 
@@ -248,7 +260,7 @@ In addition to learning effective techniques for maintaining stabilized path-spe
 Although the intention is to correct altitude and airspeed deviations, the pilot is always acting on the airplane’s energy state. Thus, it is important to translate altitude-speed deviations into energy errors. *\[Figure 4-11\]* Because the airplane’s total energy is distributed over altitude and airspeed, there are two types of energy errors: 1) total energy errors and 2) energy distribution errors.
 
 <figure id="figure-4-11">
-<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-11.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-11.webp" alt="Figure 4-11. .An energy state matrix that translates the main altitude-speed deviations into energy errors relative to the desired energy state (5)." width="711" height="416" loading="lazy" decoding="async"></a><br><strong>Figure 4-11.</strong> <em>.An energy state matrix that translates the main altitude-speed deviations into energy errors relative to the desired energy state (5).</em></p>
+<p><a href="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-11.webp" class="figure-zoom"><img src="/figures/afh/04-energy-management-mastering-altitude-and-airspeed-control/figure-4-11.webp" alt="Figure 4-11. An energy state matrix that translates the main altitude-speed deviations into energy errors relative to the desired energy state (5)." width="711" height="416" loading="lazy" decoding="async"></a><br><strong>Figure 4-11.</strong> <em>An energy state matrix that translates the main altitude-speed deviations into energy errors relative to the desired energy state (5).</em></p>
 </figure>
 
 Monitoring the altimeter (or other flight path reference) and airspeed indicator allows the pilot to distinguish these two types of energy errors. In total energy errors, the airplane has too much energy (blue boxes) or too little energy (red boxes). The pilot will notice that altitude and speed deviate in the same direction (“lower-and-slower” or “higher-and-faster”). On the other hand, in energy distribution errors the airplane may have the correct amount of total energy (green boxes) but its distribution over altitude and speed is incorrect. Here, altitude and speed deviate in opposite directions (“higher-and-slower” or “lower-and-faster”). In this case, the pilot deals with relative deviations—not absolute altitude and speed.
@@ -368,11 +380,11 @@ The airplane’s rate of energy gain due to maximum available engine thrust at a
 
 The airplane’s rate of energy loss due to total drag at a given airspeed. Expressed as *DV*, where *D* = total drag and *V* = airspeed. Usually measured in horsepower, foot-pound per minute, or foot-pound per second.
 
-### Specific Excess Power (P )
+### Specific Excess Power (P<sub>S</sub>)
 
 Measured in feet per minute or feet per second, it represents rate of energy change—the ability of an airplane to climb or accelerate from a given flight condition. Available specific excess power is found by dividing the difference between power available and power required by the airplane’s weight.
 
-### Energy Height or Total Specific Energy (E )
+### Energy Height or Total Specific Energy (E<sub>S</sub>)
 
 Measured in units of height (e.g., feet), it represents the airplane’s total energy per unit weight. It is found by dividing the sum of potential energy and kinetic energy by the airplane’s weight. It also represents the maximum height that an airplane would reach from its current altitude, if it were to trade all its speed for altitude.
 

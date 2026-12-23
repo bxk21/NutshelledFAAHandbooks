@@ -1,0 +1,27 @@
+[
+  {
+    "why": "weights set as text",
+    "find": "Basic empty weight 3,200 lbs Zero fuel weight 4,400 lbs Maximum takeoff weight 5,200 lbs Maximum usable fuel 180 gal",
+    "replace": "| Weight or capacity |  |\n| --- | ---: |\n| Basic empty weight | 3,200 lbs |\n| Zero fuel weight | 4,400 lbs |\n| Maximum takeoff weight | 5,200 lbs |\n| Maximum usable fuel | 180 gal |"
+  },
+  {
+    "why": "sum set as text: Useful load",
+    "find": "Maximum takeoff weight 5,200 lbs Basic empty weight –3,200 lbs Useful load 2,000 lbs",
+    "replace": "|  |  |\n| --- | ---: |\n| Maximum takeoff weight | 5,200 lbs |\n| Basic empty weight | –3,200 lbs |\n| **Useful load** | **2,000 lbs** |"
+  },
+  {
+    "why": "sum set as text: Payload",
+    "find": "Zero fuel weight 4,400 lbs Basic empty weight –3,200 lbs Payload 1,200 lbs",
+    "replace": "|  |  |\n| --- | ---: |\n| Zero fuel weight | 4,400 lbs |\n| Basic empty weight | –3,200 lbs |\n| **Payload** | **1,200 lbs** |"
+  },
+  {
+    "why": "sum set as text: Fuel allowed",
+    "find": "Maximum takeoff weight 5,200 lbs Zero fuel weight –4,400 lbs Fuel allowed 800 lbs",
+    "replace": "|  |  |\n| --- | ---: |\n| Maximum takeoff weight | 5,200 lbs |\n| Zero fuel weight | –4,400 lbs |\n| **Fuel allowed** | **800 lbs** |"
+  },
+  {
+    "why": "two sums set as text: weight with maximum fuel, then payload allowed",
+    "find": "Basic empty weight 3,200 lbs Maximum usable fuel +1,080 lbs Weight with max. fuel 4,280 lbs Maximum takeoff weight 5,200 lbs Weight with max. fuel –4,280 lbs Payload allowed 920 lbs",
+    "replace": "|  |  |\n| --- | ---: |\n| Basic empty weight | 3,200 lbs |\n| Maximum usable fuel | +1,080 lbs |\n| **Weight with max. fuel** | **4,280 lbs** |\n\n|  |  |\n| --- | ---: |\n| Maximum takeoff weight | 5,200 lbs |\n| Weight with max. fuel | –4,280 lbs |\n| **Payload allowed** | **920 lbs** |"
+  }
+]

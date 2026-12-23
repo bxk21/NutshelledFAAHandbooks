@@ -1,13 +1,72 @@
 {
-  "about": "Glossary terms the build must not link automatically, with the reason. See phak.json.",
+  "about": "How the build links glossary terms. See phak.json.",
   "skip": {
     "Accessories": "engine sense; chapters also use the everyday word",
     "Altitude (AGL)": "one kind of altitude; the chapters mean any",
-    "Force (F)": "too plain to need a definition",
     "Moment": "weight-and-balance sense; chapters also mean an instant (\"at the moment\")",
     "Speed": "too plain to need a definition",
     "Station": "weight-and-balance sense; chapters also mean a radio or weather station",
     "Timing": "multiengine-training sense; chapters also use the everyday word",
-    "Track": "ground-path sense; chapters also use the verb"
+    "Track": "ground-path sense; chapters also use the verb",
+    "Altitude (MSL)": "too plain, and wrong where the text means height above the ground",
+    "Force (F)": "too plain to need a definition"
+  },
+  "rules": {
+    "Absolute altitude": {
+      "why": "\"not absolute altitude and speed\"",
+      "unless": "not ‹absolute"
+    },
+    "Altitude engine": {
+      "why": "\"low altitude engine inoperative emergency\"",
+      "unless": "(low|high|simulated|this|that|an) ‹altitude"
+    },
+    "Attitude": {
+      "why": "the aircraft's, not the pilot's",
+      "unless": "hazardous ‹|mental ‹|safety ‹|‹attitude› toward"
+    },
+    "Coordination": {
+      "why": "of the controls, not of a crew",
+      "unless": "(crew|resource) ‹coord|‹coordination› (with|between|among)"
+    },
+    "Critical altitude": {
+      "why": "of a turbocharged engine, not the energy chapter's",
+      "chapters": [
+        12,
+        13,
+        15
+      ]
+    },
+    "Exhaust": {
+      "why": "a turbine engine's exhaust duct",
+      "chapters": [
+        15,
+        16
+      ]
+    },
+    "Lift": {
+      "why": "the verb",
+      "unless": "\\bto ‹lift|air‹?lift|‹lift› (them|the (nose|tail|wheel|airplane|aircraft|load))"
+    },
+    "Roll": {
+      "why": "the motion, not the ground roll",
+      "unless": "(ground|landing|takeoff|tak(e|ing)-?off|rollout|initial|the|after-landing) ‹roll›(?! (rate|axis|about|and pitch|control|into|angle))|‹roll› ?-?out|to ‹roll› (forward|down|along|to a)"
+    },
+    "Skid": {
+      "why": "the uncoordinated turn, not the tires or a tail skid",
+      "when": "turn|/‹skid|uncoordinated|‹skid›/|rudder",
+      "unless": "\\btires?\\b|locked|wheel ‹|tailwheel|brak"
+    },
+    "Slip": {
+      "why": "the maneuver, not the verb",
+      "unless": "\\bto ‹slip› (into|off|out|through|past)|foot|feet"
+    },
+    "Spool": {
+      "why": "the turbine shaft, not \"spool up\"",
+      "unless": "‹spool› (up|down)|to ‹spool"
+    },
+    "Stall": {
+      "why": "a compressor stall is an engine fault",
+      "unless": "compressor ‹stall|‹stall› of the compressor"
+    }
   }
 }

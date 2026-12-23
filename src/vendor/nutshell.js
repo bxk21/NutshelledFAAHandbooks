@@ -1,12 +1,17 @@
 /* Nutshell v1.0.8 by Nicky Case (CC0, see NUTSHELL-LICENSE), from
    https://raw.githubusercontent.com/ncase/nutshell/v1.0.8/nutshell.js
    (sha256 6aa10306fb1a20891f4096c419db0e723fc2c0b040de1ebe494248f2684c7813).
-   Three local changes, each marked "PATCH (NutshelledFAAHandbooks)":
+   Five local changes, each marked "PATCH (NutshelledFAAHandbooks)":
    1. A #Heading link picks a heading whose whole text matches before falling
       back to the first heading that merely contains it, so "#Pressure" no
       longer opens "Atmospheric Pressure".
    2. Fetched pages are cached per page, not per link, so opening a second
-      glossary term does not download and sanitize the glossary again. */
+      glossary term does not download and sanitize the glossary again.
+   3. A link that ends in a subscript (V-speeds) keeps it.
+   4. Links tell screen readers whether their bubble is open.
+   5. A #start= link picks a paragraph that begins with the text before one
+      that contains it, so a figure link opens the figure and not a paragraph
+      that repeats its caption. */
 /*************************************************************************
 
 
@@ -646,6 +651,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             // Style: closed Expandable
             ex.classList.add('nutshell-expandable');
             ex.setAttribute("mode", "closed");
+            ex.setAttribute("aria-expanded", "false"); // PATCH (NutshelledFAAHandbooks) 4: say so
 
             // Remove colon, replace with animated balls
             let linkText = document.createElement('span');
@@ -741,6 +747,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
                 bubble = Nutshell.createBubble(ex, clickX);
                 ex.parentNode.insertBefore(bubble, punctuation.nextSibling); // place the bubble AFTER PUNCTUATION
                 ex.setAttribute("mode", "open");
+                ex.setAttribute("aria-expanded", "true"); // PATCH (NutshelledFAAHandbooks) 4
                 ex.updateFollowupText();
 
                 // One more
@@ -756,6 +763,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
                 bubble.close(); // handles its own UI
                 bubble = null;
                 ex.setAttribute("mode", "closed");
+                ex.setAttribute("aria-expanded", "false"); // PATCH (NutshelledFAAHandbooks) 4
                 setTimeout(ex.updateFollowupText, ANIM_TIME);
 
                 // One less
@@ -1339,9 +1347,13 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
                             let startText = decodeURIComponent(queryKeys.start);
 
                             // Forgiving-search the <p> for "start"
-                            let found = null;
                             let paragraphs = [...safeEl.querySelectorAll('p')];
-                            for(let i=0; i<paragraphs.length; i++){
+                            // PATCH (NutshelledFAAHandbooks) 5: one that begins with it comes first.
+                            let _wantedStart = startText.toLowerCase().replace(/[^a-z0-9]/g,'');
+                            let found = paragraphs.find(
+                                p => p.innerText.toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(_wantedStart)
+                            ) || null;
+                            for(let i=0; i<paragraphs.length && !found; i++){
                                 let p = paragraphs[i];
                                 if(_forgivingMatchTest(p.innerText, startText)){
                                     found = p;

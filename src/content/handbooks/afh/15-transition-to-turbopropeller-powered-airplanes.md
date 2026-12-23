@@ -222,58 +222,58 @@ Flight training should prepare the pilot to demonstrate a comprehensive knowledg
 ### Ground Training
 
 1. High-Altitude Flight Environment
-a. Airspace and Reduced Vertical Separation Minimum (RVSM) Operations
-b. Title 14 Code of Federal Regulations (14 CFR) part 91, section 91.211, Requirements for Use of Supplemental Oxygen
+   1. Airspace and Reduced Vertical Separation Minimum (RVSM) Operations
+   2. Title 14 Code of Federal Regulations (14 CFR) part 91, section 91.211, Requirements for Use of Supplemental Oxygen
 2. Weather
-a. Atmosphere
-b. Winds and clear air turbulence
-c. Icing
+   1. Atmosphere
+   2. Winds and clear air turbulence
+   3. Icing
 3. Flight Planning and Navigation
-a. Flight planning
-b. Weather charts
-c. Navigation
-d. Navigation aids (NAVAIDs)
-e. High Altitude Redesign (HAR)
-f. RNAV/Required Navigation Performance (RNP) and Receiver Autonomous Integrity Monitoring (RAIM) prediction
+   1. Flight planning
+   2. Weather charts
+   3. Navigation
+   4. Navigation aids (NAVAIDs)
+   5. High Altitude Redesign (HAR)
+   6. RNAV/Required Navigation Performance (RNP) and Receiver Autonomous Integrity Monitoring (RAIM) prediction
 4. Physiological Training
-a. Respiration
-b. Hypoxia
-c. Effects of prolonged oxygen use
-d. Decompression sickness
-e. Vision
-f. Altitude chamber (optional)
+   1. Respiration
+   2. Hypoxia
+   3. Effects of prolonged oxygen use
+   4. Decompression sickness
+   5. Vision
+   6. Altitude chamber (optional)
 5. High-Altitude Systems and Components
-a. Oxygen and oxygen equipment
-b. Pressurization systems
-c. High-altitude components
+   1. Oxygen and oxygen equipment
+   2. Pressurization systems
+   3. High-altitude components
 6. Aerodynamics and Performance Factors
-a. Acceleration and deceleration
-b. Gravity (G)-forces
-c. Mach Tuck and Mach Critical (turbojet airplanes)
-d. Swept-wing concept
+   1. Acceleration and deceleration
+   2. Gravity (G)-forces
+   3. Mach Tuck and Mach Critical (turbojet airplanes)
+   4. Swept-wing concept
 7. Emergencies
-a. Decompression
-b. Donning of oxygen masks
-c. Failure of oxygen mask or complete loss of oxygen supply/system
-d. In-flight fire
-e. Flight into severe turbulence or thunderstorms
-f. Compressor stalls
+   1. Decompression
+   2. Donning of oxygen masks
+   3. Failure of oxygen mask or complete loss of oxygen supply/system
+   4. In-flight fire
+   5. Flight into severe turbulence or thunderstorms
+   6. Compressor stalls
 
 ### Flight Training
 
 1. Preflight Briefing
 2. Preflight Planning
-a. Weather briefing and considerations
-b. Course plotting
-c. Airplane Flight Manual (AFM)
-d. Flight plan
+   1. Weather briefing and considerations
+   2. Course plotting
+   3. Airplane Flight Manual (AFM)
+   4. Flight plan
 3. Preflight Inspection
-a. Functional test of oxygen system, including the verification of supply and pressure, regulator operation, oxygen flow, mask fit, and pilot and air traffic control (ATC) communication using mask microphones
+   1. Functional test of oxygen system, including the verification of supply and pressure, regulator operation, oxygen flow, mask fit, and pilot and air traffic control (ATC) communication using mask microphones
 4. Engine Start Procedures, Run-up, Takeoff, and Initial Climb
 5. Climb to High Altitude and Normal Cruise Operations While Operating Above 25,000 Feet Mean Sea Level (MSL)
 6. Emergencies
-a. Simulated rapid decompression, including the immediate donning of oxygen masks
-b. Emergency descent
+   1. Simulated rapid decompression, including the immediate donning of oxygen masks
+   2. Emergency descent
 7. Planned Descents
 8. Shutdown Procedures
 9. Postflight Discussion

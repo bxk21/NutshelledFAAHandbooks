@@ -18,8 +18,15 @@ const link = (href, text) => ({
   type: 'element',
   tagName: 'a',
   properties: { href, className: ['xref'] },
-  children: [{ type: 'text', value: `:${text}` }],
+  // Nutshell expands links that start with a colon; without scripts it is only noise (Base.astro hides it).
+  children: [{ type: 'element', tagName: 'span', properties: { className: ['colon'] }, children: [{ type: 'text', value: ':' }] }, { type: 'text', value: text }],
 });
+
+// "AC 150/5300-13, Airport Design, Chapter 3" and "Figure 3-1 in AC 150/5300-13" are another document's.
+const OTHER = String.raw`(?:\bAC (?:No\. )?\d[\w/.-]*|\bAIM\b|Aeronautical Information Manual|FAA-[A-Z]+-[\w-]+|Advisory Circular)`;
+const OTHER_BEFORE = new RegExp(`${OTHER}[^.;]{0,60}$`);
+const OTHER_AFTER = new RegExp(`^[^.;]{0,40}?\\b(?:in|of) (?:the )?(?:FAA |current )?${OTHER}`);
+const elsewhere = (value, m) => OTHER_BEFORE.test(value.slice(0, m.index)) || OTHER_AFTER.test(value.slice(m.index + m[0].length));
 
 /** Splits text nodes under `node` with `makeLinks`, skipping links, figures and headings. */
 function rewriteText(node, makeLinks) {
@@ -71,6 +78,7 @@ function splitWithLinks(value, hits) {
 function crossReferences(value, slug, refs) {
   const hits = [];
   for (const m of value.matchAll(FIGURES_RE)) {
+    if (elsewhere(value, m)) continue;
     for (const [i, n] of [...m[0].matchAll(/\d+-\d+[A-Z]?/g)].entries()) {
       const figure = refs.figures.get(n[0]) ?? refs.figures.get(n[0].replace(/[A-Z]$/, ''));
       if (!figure) continue;
@@ -81,11 +89,12 @@ function crossReferences(value, slug, refs) {
   }
   for (const m of value.matchAll(CHAPTER_RE)) {
     const chapter = refs.chapters.get(Number(m[1]));
-    if (!chapter || chapter.slug === slug) continue;
-    const named = m[2] && normalize(m[2]).startsWith(normalize(chapter.title));
+    if (!chapter || chapter.slug === slug || elsewhere(value, m)) continue;
+    const title = chapter.title.replace(/, Section I\b.*$/, '');
+    const named = m[2] && normalize(m[2]).startsWith(normalize(title));
     // "Chapter 4, “Air Traffic Control,” of the AIM" is another book's chapter.
     if (!named && (m[2] || /^[,”"]? of (the|FAA|AC)\b/.test(value.slice(m.index + m[0].length)))) continue;
-    const text = named ? value.slice(m.index, m.index + m[0].length - (m[2].length - chapter.title.length)) : `Chapter ${m[1]}`;
+    const text = named ? value.slice(m.index, m.index + m[0].length - (m[2].length - title.length)) : `Chapter ${m[1]}`;
     const intro = refs.sections.find((s) => s.slug === chapter.slug);
     if (intro) hits.push({ index: m.index, length: text.length, text, href: intro.href });
   }
@@ -124,6 +133,8 @@ export default function rehypeFaaLinks(options = {}) {
 
     for (const node of tree.children) {
       if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
+        // The section about a word comes before those that only use it.
+        node.properties = { ...node.properties, 'data-pagefind-weight': '8' };
         if (isEntries) closeEntry();
         const text = textOf(node).trim();
         sectionHeading = normalize(text);
@@ -152,7 +163,7 @@ export default function rehypeFaaLinks(options = {}) {
       rewriteText(node, (value) => {
         const hits = crossReferences(value, slug, refs);
         const words = skipWords ? [] : [
-          ...refs.matchTerms(value).map((t) => ({ ...t, href: refs.glossaryHref(t.term), name: normalize(t.term) })),
+          ...refs.matchTerms(value, slug).map((t) => ({ ...t, name: normalize(t.term) })),
           ...refs.acronymsIn(value, slug).filter((a) => a.to).map((a) => ({ ...a, href: a.to.href, name: normalize(a.to.term ?? a.to.sense.expansion) })),
         ].sort((a, b) => a.index - b.index || b.length - a.length);
         for (const w of words) {

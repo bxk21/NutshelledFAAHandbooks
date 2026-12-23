@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the four intensity levels are a list set in tab stops",
+    "find": "1. “LIGHT” (\\< 30 dBZ)\n\n2. “MODERATE” (30 to 40 dBZ)\n\n3. “HEAVY” (\\>40 to 50 dBZ)\n\n4. “EXTREME” (\\>50 dBZ)",
+    "replace": "1. “LIGHT” (\\< 30 dBZ)\n2. “MODERATE” (30 to 40 dBZ)\n3. “HEAVY” (\\>40 to 50 dBZ)\n4. “EXTREME” (\\>50 dBZ)"
+  }
+]

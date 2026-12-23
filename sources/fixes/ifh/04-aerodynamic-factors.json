@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the subscript starts one letter late",
+    "find": "CL-M<sub>AX</sub>",
+    "replace": "CL-<sub>MAX</sub>"
+  }
+]

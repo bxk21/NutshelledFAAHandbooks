@@ -61,6 +61,7 @@ test('every chapter is listed on the home page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(19);
   await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(20);
+  await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(15);
 });
 
 test.describe('on a phone', () => {
@@ -74,7 +75,7 @@ test.describe('on a phone', () => {
   test('expandables, the search box and the chips are at least 44px tall to a finger', async ({ page }) => {
     await page.goto(CHAPTER);
     const heights = await page.evaluate(() =>
-      [...document.querySelectorAll('#content a.nutshell-expandable, .search input, .chip')].map((el) => {
+      [...document.querySelectorAll('#content a.nutshell-expandable, .search input, .chip')].filter((el) => el.checkVisibility()).map((el) => {
         // An expandable's target is its ::after box, which overhangs the word.
         const after = getComputedStyle(el, '::after');
         const overhang = after.content === 'none' ? 0 : -(parseFloat(after.top) + parseFloat(after.bottom));

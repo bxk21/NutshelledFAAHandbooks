@@ -10,7 +10,8 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { createCanvas } from '@napi-rs/canvas';
 import sharp from 'sharp';
-import { openPdf, readPage } from './pdf-layout.mjs';
+import { rightColumn } from './columns.mjs';
+import { gapsInLine, openPdf, readPage } from './pdf-layout.mjs';
 import { normalize } from '../../src/lib/nutshell-match.mjs';
 import { PROFILES } from './profiles.mjs';
 
@@ -39,14 +40,16 @@ await mkdir(figDir, { recursive: true });
 
 const doc = await openPdf(pdfPath);
 
-const review = { captions: [], figures: [], leftovers: [], hyphenJoins: [], urlJoins: [], pageLabels: [], fixes: [], unreferenced: [], renamed: [], misnumbered: [], tableRows: [] };
+const review = { captions: [], figures: [], leftovers: [], hyphenJoins: [], urlJoins: [], pageLabels: [], fixes: [], unreferenced: [], renamed: [], misnumbered: [], tableRows: [], symbols: [], letters: 0, addedLetters: 0 };
 review.fixes = await loadFixes();
+let vocabulary = new Set(); // every word of the running text
 let columnWidth = 0;
 const lineWidths = [];
 
 async function main() {
 const items = []; // flow items in reading order: lines and figures
-for (let n = 1; n <= doc.numPages; n++) {
+const [firstPage, lastPage] = part.pages ?? [1, doc.numPages]; // a chapter of a one-PDF handbook
+for (let n = firstPage; n <= lastPage; n++) {
   const page = await doc.getPage(n);
   const { width, height, runs, boxes } = await readPage(page, profile);
   for (const r of runs) {
@@ -55,10 +58,22 @@ for (let n = 1; n <= doc.numPages; n++) {
     // Numbers in heading type are the figures on an instrument's dial.
     if (r.role.type === 'heading' && /^[\d\s]+$/.test(r.str)) r.role = { type: 'figure' };
   }
+  // The subscript of a V speed in a heading is too small to count as heading type.
+  for (const r of runs.filter((r) => r.role.type === 'figure' && r.size < 8)) {
+    const h = runs.find((o) => o.role.type === 'heading' && !o.role.style && o.font === r.font && o.y - r.y > 0 && o.y - r.y < 3 && Math.abs(r.x - o.x - o.w) < 2);
+    if (h) r.role = { type: 'heading', level: h.role.level, style: 'sub' };
+  }
   const label = runs.filter((r) => r.role.type === 'pageLabel').sort((a, b) => a.x - b.x).map((r) => r.str.trim()).join('');
   if (label) review.pageLabels.push(label);
 
-  const figures = findFigures({ runs, boxes, width, height, page: n });
+  const split = columnSplit(runs, width, n);
+  let figures = findFigures({ runs, boxes, width, height, page: n });
+  const inFigure = (r) => figures.some((f) => insideBox(r, f.box));
+  const prose = (r) => ['heading', 'body'].includes(r.role.type) && !inFigure(r) && !r.caption;
+  const symbols = [];
+  for (const col of [0, 1]) await inlineSymbols(symbols, page, n, runs.filter((r) => prose(r) && columnOf(r, split) === col), runs, boxes, height);
+  // A drawing already shown in its sentence is not shown again below it.
+  figures = figures.filter((f) => f.number || !symbols.some((s) => overlaps(s.box, f.box, -1)));
   for (const fig of figures) {
     fig.file = `${fig.id}.webp`;
     const size = await renderFigure(page, fig, height, join(figDir, fig.file));
@@ -66,13 +81,13 @@ for (let n = 1; n <= doc.numPages; n++) {
     review.figures.push(fig);
   }
 
-  const inFigure = (r) => figures.some((f) => insideBox(r, f.box));
-  const flow = runs.filter((r) => ['heading', 'body'].includes(r.role.type) && !inFigure(r) && !r.caption);
+  const flow = [...runs.filter((r) => prose(r) && !r.inSymbol), ...symbols];
   for (const r of runs) {
-    if ((r.role.type === 'figure' || (r.role.type === 'captionText' && !r.caption)) && !r.role.hidden && !inFigure(r)) review.leftovers.push({ page: n, x: r.x, y: r.y, text: r.str, font: r.font, size: r.size });
+    if ((r.role.type === 'figure' || (r.role.type === 'captionText' && !r.caption)) && !r.role.hidden && !r.inSymbol && !inFigure(r)) review.leftovers.push({ page: n, x: r.x, y: r.y, text: r.str, font: r.font, size: r.size });
   }
 
-  const split = columnSplit(runs, width, n);
+  review.letters += letters(flow.filter((r) => !r.html).map((r) => r.str).join(''));
+
   for (const col of [0, 1]) {
     const colRuns = flow.filter((r) => columnOf(r, split) === col);
     // A line of nothing but degree signs slipped out of a drawing's labels.
@@ -102,8 +117,14 @@ for (const w of lineWidths) counts.set(w, (counts.get(w) ?? 0) + 1);
 columnWidth = [...counts].sort((a, b) => b[1] - a[1])[0][0];
 
 const blocks = buildBlocks(items);
+vocabulary = new Set(blocks.filter((b) => b.segments).flatMap((b) => blockText(b).toLowerCase().match(/[a-z]+/g) ?? []));
 const placed = placeFigures(blocks);
-const body = applyFixes(part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed));
+const converted = part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed);
+// Every letter of the running text must reach the page, whatever became of its
+// layout, except the "a." of a lettered list, which the page numbers itself.
+const markers = blocks.filter((b) => b.type === 'item' && /^[a-z]/.test(b.marker)).length;
+const lettersLost = Math.max(0, review.letters + review.addedLetters - markers - letters(converted.replace(/<figure[\s\S]*?<\/figure>/g, '')));
+const body = applyFixes(converted);
 const frontmatter = [
   '---',
   `title: ${JSON.stringify(part.title)}`,
@@ -117,7 +138,7 @@ const frontmatter = [
   '',
 ].filter((l) => l !== null).join('\n');
 await writeFile(join(contentDir, `${slug}.md`), `${frontmatter}\n${body}\n`);
-const measured = measure(body);
+const measured = measure(body, lettersLost);
 await writeFile(join(reviewDir, `${slug}.review.md`), reviewMarkdown());
 await writeFile(join(reviewDir, `${slug}.measures.json`), `${JSON.stringify(measured, null, 2)}\n`);
 console.log(`wrote ${join(contentDir, `${slug}.md`)}: ${blocks.filter((b) => b.type === 'heading').length} headings, ${review.figures.length} figures, ${review.leftovers.length} leftover runs`);
@@ -158,25 +179,10 @@ function columnOf(r, split) {
 const splitByParity = {};
 function columnSplit(runs, pageWidth, pageNumber) {
   if (profile.margin) return Infinity; // one column
-  const counts = new Map();
-  for (const r of runs.filter((r) => r.role.type === 'body' && r.size >= 9)) {
-    const x = Math.round(r.x);
-    counts.set(x, (counts.get(x) ?? 0) + 1);
-  }
-  const starts = [...counts].filter(([, n]) => n >= 3).map(([x]) => x).sort((a, b) => a - b);
   const parity = pageNumber % 2;
-  // The right column's margin, minus slack for runs that start a hair early. The
-  // last column of a table in the left half also starts a few lines at one place,
-  // but there lines of the left column run across it.
-  const body = runs.filter((r) => r.role.type === 'body' && r.size >= 9 && r.str.trim());
-  const crossed = (x) => body.filter((r) => r.x < x - 6 && r.x + r.w > x + 2).length;
-  let right = starts.find((x) => x - starts[0] > pageWidth / 3 && crossed(x) < 3);
-  if (right) {
-    // A right column that is all one list has its few markers left of that.
-    const markers = body.filter((r) => LIST_MARKER.test(r.str.trim()) && r.x < right && r.x > right - 30 && crossed(r.x) < 3);
-    right = Math.min(right, ...markers.map((r) => r.x));
-    splitByParity[parity] = right - 6;
-  }
+  const right = rightColumn(runs, pageWidth);
+  // Minus slack for runs that start a hair early.
+  if (right !== undefined) splitByParity[parity] = right - 6;
   return splitByParity[parity] ?? pageWidth / 2;
 }
 
@@ -192,7 +198,7 @@ const insideOf = (a, b) => a.x0 >= b.x0 && a.x1 <= b.x1 && a.y0 >= b.y0 && a.y1 
 /** How far apart two boxes are horizontally; 0 when one is above the other. */
 const aside = (a, b) => Math.max(0, a.x0 - b.x1, b.x0 - a.x1);
 const isItalicBody = (r) => r.role.type === 'body' && r.role.style === 'em';
-const runBox = (r) => ({ x0: r.x, y0: r.y - r.size * 0.25, x1: r.x + r.w, y1: r.y + r.size * 0.8 });
+const runBox = (r) => (r.up ? { x0: r.x - r.size * 0.8, y0: r.y, x1: r.x + r.size * 0.25, y1: r.y + r.w } : { x0: r.x, y0: r.y - r.size * 0.25, x1: r.x + r.w, y1: r.y + r.size * 0.8 });
 
 // A figure is a caption ("Figure 4-3." + italic text) plus the drawn graphics
 // directly above it. Graphics with no caption below (page backgrounds, rules)
@@ -201,8 +207,9 @@ function findFigures({ runs, boxes, width, height, page }) {
   const pageArea = width * height;
   const clusters = [];
   for (const b of boxes) {
-    // A page background, unless it is a picture in a layout that has none.
-    if ((b.x1 - b.x0) * (b.y1 - b.y0) > (profile.margin && b.kind === 'image' ? 0.9 : 0.6) * pageArea) continue;
+    // A page background has the text on it; a figure that fills the page does not.
+    const share = ((b.x1 - b.x0) * (b.y1 - b.y0)) / pageArea;
+    if (share > 0.9 || (share > 0.6 && runs.some((r) => ['body', 'heading'].includes(r.role.type) && r.str.trim().length > 3 && insideBox(r, b)))) continue;
     if (b.x1 - b.x0 < 0.5 && b.y1 - b.y0 < 0.5) continue;
     const box = { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 };
     const hits = clusters.filter((c) => overlaps(c.box, box, 6));
@@ -211,15 +218,12 @@ function findFigures({ runs, boxes, width, height, page }) {
     clusters.push(merged);
   }
 
+  const sideways = runs.find((r) => r.role.type === 'captionLabel' && r.up);
+  if (sideways) return [sidewaysFigure(sideways, runs, clusters, page)];
+
   const captions = [];
   for (const label of runs.filter((r) => r.role.type === 'captionLabel')) {
-    let number = label.str.match(/(\d+-\d+[A-Z]?)/)[1];
-    // The FAA misprints a caption's chapter now and then ("Figure 6-48" in chapter 7).
-    if (part.chapter && Number(number.split('-')[0]) !== part.chapter) {
-      const meant = `${part.chapter}-${number.split('-')[1]}`;
-      review.misnumbered.push(`${number} → ${meant}`);
-      number = meant;
-    }
+    const number = figureNumber(label);
     const parts = [label];
     label.caption = true;
     let lineY = label.y;
@@ -227,10 +231,13 @@ function findFigures({ runs, boxes, width, height, page }) {
     const right = Math.min(width, ...runs.filter((r) => r.role.type === 'captionLabel' && r.x > label.x + 5 && Math.abs(r.y - label.y) < 30).map((r) => r.x - 2));
     // A few captions are set as large as body italics (Figure 2-23).
     const large = runs.some((r) => isItalicBody(r) && Math.abs(r.y - label.y) < 2 && r.x > label.x && r.x - (label.x + label.w) < 8);
-    const isText = (r) => r.role.type === 'captionText' || (large && isItalicBody(r));
+    // Words set in another font (“hold short” in bold), and the letters that
+    // point into the figure ("A illustrates …"), which are set like its labels.
+    const isInset = (r) => (r.role.type === 'figure' ? /^[A-Z]$/.test(r.str.trim()) : r.role.type === 'body' && r.role.style && r.str.trim()) && runs.some((o) => o.role.type === 'captionText' && Math.abs(o.y - r.y) < 2.5 && Math.min(Math.abs(o.x + o.w - r.x), Math.abs(r.x + r.w - o.x)) < 8);
+    const isText = (r) => r.role.type === 'captionText' || (large && isItalicBody(r)) || isInset(r);
     for (;;) {
       const next = runs.filter((r) => isText(r) && !r.caption && r.x < right
-        && ((Math.abs(r.y - lineY) < 2 && r.x > label.x) || (lineY - r.y > 5 && lineY - r.y < 14 && Math.abs(r.x - label.x) < 3)));
+        && ((Math.abs(r.y - lineY) < 2 && r.x > label.x) || (lineY - r.y > 5 && lineY - r.y < 14 && Math.abs(r.x - label.x) < (r.role.type === 'figure' ? 3 : 14))));
       if (!next.length && profile.margin) {
         // Centred captions: the next line starts anywhere, but is all italic.
         const below = runs.filter((r) => lineY - r.y > 5 && lineY - r.y < 14 && r.str.trim());
@@ -247,7 +254,11 @@ function findFigures({ runs, boxes, width, height, page }) {
       parts.push(r);
     }
     const text = parts.slice(1).sort((a, b) => (Math.abs(a.y - b.y) > 4 ? b.y - a.y : a.x - b.x))
-      .map((r, i, all) => (i && r.size < 9 && all[i - 1].size > r.size ? '' : i && all[i - 1].size < 9 && r.size > all[i - 1].size && !/^\s/.test(r.str) ? '' : ' ') + r.str.trim()).join('').trim().replace(/\s+/g, ' ').replace(/ ([°.,])/g, '$1');
+      .map((r, i, all) => {
+        const before = all[i - 1];
+        const touching = before && Math.abs(before.y - r.y) <= 4 && r.x - before.x - before.w < 0.8;
+        return (touching && ![r, before].some((o) => o.role.type === 'figure') ? '' : ' ') + r.str;
+      }).join('').trim().replace(/\s+/g, ' ').replace(/ ([°.,])/g, '$1').replace(/^\. /, '');
     review.captions.push(number);
     captions.push({ number, label, text, top: label.y + label.size, box: parts.map(runBox).reduce(union) });
   }
@@ -282,6 +293,27 @@ function findFigures({ runs, boxes, width, height, page }) {
     }
   }
 
+  // Artwork in separate pieces with nothing but their own labels between them.
+  const printed = runs.filter((r) => ['body', 'heading', 'captionLabel', 'captionText'].includes(r.role.type) && r.str.trim());
+  for (let joined = true; joined;) {
+    joined = false;
+    for (const c of spare) {
+      if (c.box.x1 - c.box.x0 < 20 || c.box.y1 - c.box.y0 < 20) continue;
+      const apart = (f) => Math.max(aside(c.box, f.box), c.box.y0 - f.box.y1, f.box.y0 - c.box.y1);
+      const fig = figures.filter((f) => apart(f) < 60 && c.box.y1 > f.caption.top).sort((a, b) => apart(a) - apart(b))[0];
+      if (!fig) continue;
+      const grown = union(fig.box, c.box);
+      if (printed.some((r) => overlaps(runBox(r), grown, -1) && !insideBox(r, c.box) && !insideBox(r, fig.box))) continue;
+      if (printed.some((r) => r.role.type === 'body' && r.str.trim().length > 20 && insideBox(r, c.box))) continue;
+      if (figures.some((f) => f !== fig && overlaps(f.box, grown))) continue;
+      fig.box = grown;
+      fig.raster ||= c.raster;
+      spare.splice(spare.indexOf(c), 1);
+      joined = true;
+      break;
+    }
+  }
+
   for (const fig of figures) {
     // Labels drawn as text belong to the figure even when they sit just outside its strokes.
     const labels = runs.filter((r) => (r.role.type === 'figure' || r.role.symbol) && overlaps(runBox(r), fig.box, r.role.symbol ? 0 : 10));
@@ -301,11 +333,14 @@ function findFigures({ runs, boxes, width, height, page }) {
     // A photo's bounding box can run behind the neighbouring column (Figure
     // 4-8); trim the crop back to the edge of any body line it overlaps.
     const center = (fig.box.x0 + fig.box.x1) / 2;
-    for (const r of runs.filter((r) => r.role.type === 'body' && r.size >= 9 && overlaps(runBox(r), fig.box))) {
+    const whole = { ...fig.box };
+    for (const r of runs.filter((r) => r.role.type === 'body' && !r.caption && r.size >= 9 && r.str.trim() && overlaps(runBox(r), fig.box))) {
       if (r.x + r.w / 2 < center) fig.box.x0 = Math.max(fig.box.x0, r.x + r.w + 4);
       else fig.box.x1 = Math.min(fig.box.x1, r.x - 4);
       fig.trimmed = true;
     }
+    // Losing more than half its width: that text is printed on the artwork, not beside it (a form).
+    if (fig.box.x1 - fig.box.x0 < (whole.x1 - whole.x0) / 2) Object.assign(fig, { box: whole, trimmed: false });
     // An image's hidden margin can reach into the figure beside it, or up over
     // the caption of the figure above; keep to this figure's own column and rows.
     for (const cap of captions) {
@@ -336,7 +371,7 @@ function findFigures({ runs, boxes, width, height, page }) {
     if (figures.some((f) => overlaps(f.box, c.box))) continue;
     const inside = runs.filter((r) => !r.caption && insideBox(r, c.box));
     const own = inside.filter((r) => r.role.type === 'figure');
-    if (own.map((r) => r.str).join('').length < 40 || own.length < inside.length / 2) continue;
+    if ((own.map((r) => r.str).join('').length < 40 || own.length < inside.length / 2) && !setInText(c.box, runs)) continue;
     let box = c.box;
     for (const r of own) box = union(box, runBox(r));
     const n = figures.filter((f) => !f.number).length + 1;
@@ -348,6 +383,85 @@ function findFigures({ runs, boxes, width, height, page }) {
     });
   }
   return figures;
+}
+
+/** The number on a caption's label. The FAA misprints its chapter now and then ("Figure 6-48" in chapter 7). */
+function figureNumber(label) {
+  const number = label.str.match(/(\d+-\d+[A-Z]?)/)[1];
+  if (!part.chapter || Number(number.split('-')[0]) === part.chapter) return number;
+  const meant = `${part.chapter}-${number.split('-')[1]}`;
+  review.misnumbered.push(`${number} → ${meant}`);
+  return meant;
+}
+
+/** A page turned on its side, all one figure, with the caption reading up its right edge. */
+function sidewaysFigure(label, runs, clusters, page) {
+  const number = figureNumber(label);
+  const caption = [label];
+  for (let x = label.x; ;) {
+    const next = runs.filter((r) => r.up && r.role.type === 'captionText' && !caption.includes(r) && ((Math.abs(r.x - x) < 2 && r.y > label.y) || (r.x - x > 5 && r.x - x < 14)));
+    if (!next.length) break;
+    caption.push(...next);
+    x = Math.max(...next.map((r) => r.x));
+  }
+  for (const r of caption) r.caption = true;
+  const captionText = caption.slice(1).sort((a, b) => (Math.abs(a.x - b.x) > 4 ? a.x - b.x : a.y - b.y)).map((r) => r.str.trim()).join(' ').replace(/\s+/g, ' ');
+  review.captions.push(number);
+  const inside = runs.filter((r) => !r.caption && r.role.type !== 'pageLabel' && r.x < label.x - label.size);
+  const box = [...clusters.map((c) => c.box).filter((b) => b.x0 < label.x - label.size), ...inside.map(runBox)].reduce(union);
+  return {
+    id: `figure-${number}`, number, page, raster: clusters.some((c) => c.raster), turn: 90, captionText,
+    labels: inside.map((r) => r.str.trim()),
+    text: [...inside].sort((a, b) => a.x - b.x || a.y - b.y).map((r) => r.str.trim()).join(' '),
+    creditFlag: [captionText, ...inside.map((r) => r.str)].some((t) => CREDIT_RE.test(t)),
+    box: { x0: Math.max(0, box.x0 - 3), y0: Math.max(0, box.y0 - 3), x1: Math.min(label.x - label.size, box.x1 + 3), y1: box.y1 + 3 },
+  };
+}
+
+/** Small drawings set inside a sentence: "a triangle containing a “T” (▼) appears". Each becomes a picture in the line. */
+async function inlineSymbols(symbols, page, n, text, runs, boxes, height) {
+  const lines = groupLines(text);
+  for (const l of lines) {
+    if (l.role.type !== 'body') continue;
+    for (const { r, next, i } of gapsInLine(l, lines)) {
+      // Justified text never opens a gap this wide, and an opening bracket never one at all.
+      const width = next.x - (r.x + r.w);
+      if (width < (/\($/.test(r.str.trim()) ? 4 : 10) || width > 120 || LIST_MARKER.test(r.str.trim())) continue;
+      const gap = { x0: r.x + r.w - 2, x1: next.x + 2, y0: l.y - 7, y1: l.y + 13 };
+      const drawn = boxes.filter((b) => insideOf(b, gap));
+      if (!drawn.length) continue;
+      // Beside the line, it may be a slice of a taller picture the text runs around.
+      const all = drawn.reduce(union);
+      if ((!r.str || !next.str) && boxes.some((b) => b.x1 - b.x0 < 200 && !insideOf(b, gap) && overlaps(b, all, 8))) continue;
+      const labels = runs.filter((o) => o.role.type === 'figure' && insideBox(o, gap));
+      for (const o of labels) o.inSymbol = true;
+      const box = [...drawn, ...labels.map(runBox)].reduce(union, { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+      if (box.y1 - box.y0 < 3 && !/\($/.test(r.str.trim())) continue; // the bar of a fraction
+      const file = `symbol-${n}-${symbols.length + 1}.webp`;
+      const fig = { box: { x0: Math.max(gap.x0 + 2, box.x0 - 1), y0: box.y0 - 1, x1: Math.min(gap.x1 - 2, box.x1 + 1), y1: box.y1 + 1 } };
+      const size = await renderFigure(page, fig, height, join(figDir, file));
+      const alt = labels.map((o) => o.str.trim()).join(' ') || 'chart symbol';
+      // The gap is the only space there is between the picture and a word beside it.
+      const [before, after] = [/[\p{L}\p{N}]$/u.test(r.str) ? ' ' : '', /^[\p{L}\p{N}]/u.test(next.str) ? ' ' : ''];
+      symbols.push({ box: fig.box, x: r.x + r.w, y: l.y, w: next.x - (r.x + r.w), size: 10, font: '', str: '', role: { type: 'body', style: 'html' }, html: `${before}<img class="symbol" src="/figures/${handbookId}/${slug}/${file}" alt="${escapeHtml(alt)}" width="${size.width}" height="${size.height}">${after}` });
+      review.symbols.push(`p${n}: ${file}, after "${l.runs.slice(0, i + 1).map((o) => o.str).join('').slice(-50)}"`);
+    }
+  }
+}
+
+/** A small picture the text of a column runs around: a chart symbol shown where it is explained. */
+function setInText(box, runs) {
+  const [w, h] = [box.x1 - box.x0, box.y1 - box.y0];
+  if (w < 25 || w > 120 || h < 8 || h > 120) return false;
+  const text = runs.filter((r) => r.role.type === 'body' && r.size >= 9 && r.str.trim());
+  if (text.some((r) => overlaps(runBox(r), { ...box, y0: box.y0 + 3, y1: box.y1 - 3 }))) return false;
+  const beside = text.filter((r) => r.y > box.y0 - 10 && r.y < box.y1 + 8 && r.x + r.w < box.x0 + 1 && box.x0 - (r.x + r.w) < 12);
+  return new Set(beside.map((r) => Math.round(r.y))).size >= 1;
+}
+
+/** How many letters a text has, not counting HTML tags. */
+function letters(text) {
+  return (text.replace(/(?<!\\)<\/?[a-z][^>]*>/g, '').match(/[A-Za-z]/g) ?? []).length;
 }
 
 /** Text of a drawing, top to bottom and left to right. */
@@ -362,6 +476,11 @@ function readingOrder(runs) {
     .replace(/(\s*\.){4,}\s*/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** "com- pressor" in a drawing's narrow column is a word the text uses whole. */
+function rejoined(text) {
+  return text.replace(/([A-Za-z]+)- ([a-z]+)/g, (all, a, b) => (vocabulary.has(`${a}${b}`.toLowerCase()) ? `${a}${b}` : all));
+}
+
 /** The distinct words in a drawing, for the search index; numbers are not worth indexing. */
 function searchWords(text) {
   const seen = new Map();
@@ -369,21 +488,28 @@ function searchWords(text) {
   return [...seen.values()].join(' ');
 }
 
-async function renderFigure(page, fig, pageHeight, file) {
+let rendered = {}; // the last page drawn: its figures and symbols are cut from one picture
+async function renderPage(page) {
+  if (rendered.page === page) return rendered;
   const viewport = page.getViewport({ scale: RENDER_SCALE });
   const canvas = createCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+  return (rendered = { page, canvas: { width: canvas.width, height: canvas.height }, png: canvas.toBuffer('image/png') });
+}
+
+async function renderFigure(page, fig, pageHeight, file) {
+  const { canvas, png } = await renderPage(page);
   const left = Math.floor(fig.box.x0 * RENDER_SCALE);
   const top = Math.floor((pageHeight - fig.box.y1) * RENDER_SCALE);
   const w = Math.min(canvas.width - left, Math.ceil((fig.box.x1 - fig.box.x0) * RENDER_SCALE));
   const h = Math.min(canvas.height - top, Math.ceil((fig.box.y1 - fig.box.y0) * RENDER_SCALE));
-  const png = canvas.toBuffer('image/png');
   // Extract first, then trim plain margins (an image box larger than its artwork).
   const cropped = await sharp(png).extract({ left, top, width: w, height: h }).png().toBuffer();
-  const info = await sharp(cropped).trim({ threshold: 8 }).webp({ quality: 80 }).toFile(file);
+  const upright = fig.turn ? await sharp(cropped).rotate(fig.turn).png().toBuffer() : cropped;
+  const info = await sharp(upright).trim({ threshold: 8 }).webp({ quality: 80 }).toFile(file);
   // Display at 1.5 CSS px per PDF point: the printed size on a typical screen.
   const toCss = (px) => Math.round((px / RENDER_SCALE) * 1.5);
   return { width: toCss(info.width), height: toCss(info.height), bytes: info.size };
@@ -393,7 +519,7 @@ function groupLines(runs) {
   const sorted = [...runs].sort((a, b) => b.y - a.y || a.x - b.x);
   const lines = [];
   for (const r of sorted) {
-    const small = r.role.type === 'body' && r.size < 9;
+    const small = r.role.type === 'body' ? r.size < 9 : r.role.style === 'sub';
     const line = lines.find((l) => Math.abs(l.y - r.y) < (small ? 3 : 1.5));
     if (line) line.runs.push(r);
     else lines.push({ y: r.y, runs: [r] });
@@ -414,15 +540,15 @@ function groupLines(runs) {
       const bold = style.startsWith('strong');
       if (r.size < 9 && r.role.type === 'body') style = r.y < l.y - 0.5 ? 'sub' : r.y > l.y + 0.5 ? 'sup' : style;
       const space = prevEnd !== null && r.x - prevEnd > 0.8 && !['sub', 'sup'].includes(style) ? ' ' : '';
-      l.segments.push({ text: space + r.str, style, bold });
+      l.segments.push(r.html ? { text: r.html, style } : { text: space + r.str, style, bold });
       prevEnd = r.x + r.w;
     }
   }
   return lines.sort((a, b) => b.y - a.y);
 }
 
-const LIST_MARKER = /^(•|\d+\.|[a-z]\.)$/;
-const GARBLED_RE = /=\s*=|^\.\s\.|=\s*\d$|^(<su[bp]>|\d\s)[^.]{0,30}.*=|^(flight hours|NM|knots)\S* specific/;
+const LIST_MARKER = /^(•|\d+\.|[a-z][.)])$/;
+const GARBLED_RE = /=\s*=|^\.\s\.|=\s*\d$|^(<su[bp]>|\d\s)[^.]{0,30}.*=|^(flight hours|NM|knots)\S* specific|(?<![\d>])⁄|[a-z] \d \d [a-z]|^(?:[A-Z][\w. ]{3,40} [–+-]?[\d,.]+ (?:lbs?|gal)\b\.?\s*){3,}/;
 const LEADER = /\s*(?:\.\s?){5,}\s*/;
 const isItalicLine = (l) => l.runs.every((r) => r.role.style === 'em' && r.size >= 9);
 
@@ -449,7 +575,7 @@ function buildBlocks(flowItems) {
         blocks.push({ type: 'heading', level: l.role.level, segments: [...l.segments] });
       }
     } else if (LIST_MARKER.test(firstText) && l.runs.length > 1 && l.runs[1].x - l.runs[0].x > (firstText === '•' ? 5 : 8)) {
-      blocks.push({ type: 'item', ordered: firstText !== '•', marker: firstText, segments: l.segments.slice(1).map((s, i) => (i === 0 ? { ...s, text: s.text.trimStart() } : s)) });
+      blocks.push({ type: 'item', ordered: firstText !== '•', marker: firstText, textX: l.runs[1].x, segments: l.segments.slice(1).map((s, i) => (i === 0 ? { ...s, text: s.text.trimStart() } : s)) });
     } else {
       // Into the next column: the line above was full, or the sentence plainly goes on.
       const midSentence = last && !/[.!?:”"\])]\s*$/.test(blockText(last)) && /^[a-z]/.test(firstText);
@@ -460,7 +586,7 @@ function buildBlocks(flowItems) {
         // In one column, the only thing a sentence runs past is a figure.
         && (sameColumn ? gap < (profile.paragraphGap ?? 16) || (midSentence && (blocks.at(-1).type === 'figure' || (profile.margin && gap < 26 && prev.x1 - prev.colX > columnWidth * 0.85))) : fullPrevLine)
         // A line back at the margin ends a list item, unless it finishes its sentence.
-        && !(last.type === 'item' && l.x0 - l.colX < 15 && (sameColumn ? gap < 16 : /[.!?]$/.test(blockText(last).trim())));
+        && !(last.type === 'item' && l.x0 - l.colX < 15 && !(sameColumn && Math.abs(l.x0 - last.textX) < 3) && (sameColumn ? gap < 16 : /[.!?]$/.test(blockText(last).trim())));
       // A whole line in italics with extra space under it is a fifth-level heading.
       const next = flowItems.slice(i + 1).find((f) => f.kind === 'line')?.line;
       const runIn = isItalicLine(l) && next && next.page === l.page && next.col === l.col && !isItalicLine(next)
@@ -484,8 +610,9 @@ function buildBlocks(flowItems) {
 function appendLine(block, segments) {
   const tail = block.segments.at(-1);
   const end = tail.text;
-  if (/[A-Za-z]-$/.test(end)) {
-    review.hyphenJoins.push(`${end.split(/\s/).at(-1)}${segments[0].text.trim().split(/\s/)[0]}`);
+  if (/[A-Za-z]-\s*$/.test(end) && !/^(and|or|to)(\s|$)/.test(segments[0].text.trim())) {
+    tail.text = end.trimEnd();
+    review.hyphenJoins.push(`${end.trimEnd().split(/\s/).at(-1)}${segments[0].text.trim().split(/\s/)[0]}`);
   } else if (/\S[/_]$/.test(end) && /[./]/.test(end.split(/\s/).at(-1))) {
     review.urlJoins.push(`${end.split(/\s/).at(-1)}${segments[0].text.trim().split(/\s/)[0]}`);
   } else {
@@ -532,6 +659,7 @@ function inline(segments) {
   return merged.map(({ text, style }) => {
     const lead = text.match(/^\s*/)[0];
     const trail = text.match(/\s*$/)[0];
+    if (style === 'html') return text;
     const core = escapeMd(text.trim());
     if (!core) return text;
     const wrap = { em: ['*', '*'], strong: ['**', '**'], strongem: ['***', '***'], sub: ['<sub>', '</sub>'], sup: ['<sup>', '</sup>'] }[style] ?? ['', ''];
@@ -546,12 +674,12 @@ function figureHtml(f) {
   if (!f.number) {
     return [
       `<figure id="${f.id}"${credit}>`,
-      `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${attr(f.text)}" data-pagefind-index-attrs="alt" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a></p>`,
+      `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${attr(f.text || 'Illustration')}" data-pagefind-index-attrs="alt" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a></p>`,
       '</figure>',
     ].join('\n');
   }
   const alt = attr(`Figure ${f.number}. ${f.captionText}`);
-  const words = searchWords(f.text);
+  const words = searchWords(rejoined(f.text));
   const attrs = `${credit}${words ? ` data-figure-words="${attr(words)}" data-pagefind-index-attrs="data-figure-words"` : ''}`;
   return [
     `<figure id="figure-${f.number}"${attrs}>`,
@@ -580,6 +708,7 @@ function qualifyRepeats(blocks) {
       for (let n = 2; !name; n++) if (!seen.has(normalize(`${own} (${n})`))) name = `${own} (${n})`;
       b.segments.push({ text: name.slice(own.length), style: '' });
       review.renamed.push(name);
+      review.addedLetters += letters(name.slice(own.length));
     }
     seen.add(normalize(text(b)));
     path.push({ level: b.level, name: own });
@@ -589,26 +718,46 @@ function qualifyRepeats(blocks) {
 function chapterMarkdown(blocks) {
   qualifyRepeats(blocks);
   const out = [];
-  let prevType = null;
-  for (const b of blocks) {
+  for (const [i, b] of blocks.entries()) {
     if (b.type === 'heading') out.push(`${'#'.repeat(b.level)} ${inline(b.segments)}`);
     else if (b.type === 'figure') out.push(figureHtml(b.figure));
-    else if (b.type === 'item') {
-      const line = `${b.ordered ? `${b.marker}` : '-'} ${inline(b.segments)}`;
-      if (prevType === 'item') out[out.length - 1] += `\n${line}`;
-      else out.push(line);
-    } else out.push(inline(b.segments));
-    prevType = b.type;
+    else if (b.type === 'item') addItem(out, blocks, i);
+    else out.push(inline(b.segments));
   }
   return out.join('\n\n');
+}
+
+/**
+ * Adds the list item `blocks[i]` to `out`. Markdown has no lettered lists: "a."
+ * under "1." is a nested list, which the stylesheet letters, and a lettered list
+ * on its own is wrapped so the stylesheet knows it.
+ */
+function addItem(out, blocks, i) {
+  const lettered = (b) => b?.type === 'item' && /^[a-z]/.test(b.marker);
+  const b = blocks[i];
+  const follows = blocks[i - 1]?.type === 'item';
+  const at = b.marker.charCodeAt(0) - 96;
+  let from = i;
+  while (lettered(blocks[from])) from--;
+  const nested = lettered(b) && blocks[from]?.type === 'item' && blocks[from].ordered;
+  const line = `${lettered(b) ? `${nested ? '   ' : ''}${at}.` : b.ordered ? b.marker : '-'} ${inline(b.segments)}`;
+  if (!lettered(b) || nested) {
+    if (follows) out[out.length - 1] += `\n${line}`;
+    else out.push(line);
+    return;
+  }
+  if (lettered(blocks[i - 1])) out[out.length - 1] += `\n${line}`;
+  else out.push('<div class="lettered">', line);
+  if (!lettered(blocks[i + 1])) out.push('</div>');
 }
 
 // Glossary entries are paragraphs that open with a bold "Term." run; each
 // becomes a heading so Nutshell can expand it by name.
 function glossaryMarkdown(blocks) {
   const out = [];
-  for (const b of blocks) {
+  for (const [at, b] of blocks.entries()) {
     if (b.type === 'heading') { out.push(`## ${inline(b.segments)}`); continue; }
+    if (b.type === 'item') { addItem(out, blocks, at); continue; }
     if (b.type !== 'para') { out.push(inline(b.segments)); continue; }
     // The bold run may carry bold subscripts: "Coefficient of lift (C<sub>L</sub>)."
     const termSegs = [];
@@ -625,18 +774,27 @@ function glossaryMarkdown(blocks) {
   return out.join('\n\n');
 }
 
-/** What quality.mjs compares with the accepted conversion to spot lost content. */
-function measure(markdown) {
+/** Figure numbers skipped. A chapter's second section carries on from the first one's numbers. */
+function figureGaps() {
   const nums = review.captions.map((n) => Number(n.split('-')[1].replace(/\D/g, '')));
+  const from = part.section > 1 ? Math.min(...nums) : 1;
+  return Array.from({ length: Math.max(0, Math.max(0, ...nums) - from + 1) }, (_, i) => i + from).filter((n) => !nums.includes(n));
+}
+
+/** What quality.mjs compares with the accepted conversion to spot lost content. */
+function measure(markdown, lettersLost) {
   return {
     words: markdown.replace(/<figure[\s\S]*?<\/figure>/g, '').split(/\s+/).filter(Boolean).length,
     headings: (markdown.match(/^#+ /gm) ?? []).length,
     figures: review.figures.length,
     captionsWithoutArt: review.captions.filter((n) => !review.figures.some((f) => f.number === n)),
     emptyCaptions: review.figures.filter((f) => markdown.includes(`<strong>Figure ${f.number}.</strong> <em></em>`)).map((f) => f.number),
-    figureNumberGaps: Array.from({ length: Math.max(0, ...nums) }, (_, i) => i + 1).filter((n) => !nums.includes(n)),
+    figureNumberGaps: figureGaps(),
+    slivers: review.figures.filter((f) => f.number && Math.min(f.width, f.height) < 40).map((f) => f.number),
     tableRows: review.tableRows,
     leftoverRuns: review.leftovers.length,
+    leftoverWords: [...new Set(review.leftovers.flatMap((l) => l.text.match(/[A-Za-z]{4,}/g) ?? []))].sort(),
+    lettersLost,
     // Stacked fractions come out as shuffled pieces; each needs a hand fix.
     garbledFormulas: markdown.split(/\n\n+/).filter((b) => !/^[#<-]/.test(b) || /^<su[bp]>/.test(b)).filter((b) => GARBLED_RE.test(b)).map((b) => b.slice(0, 80)),
     // Text at reading size that landed nowhere means a font the profile should know.
@@ -650,11 +808,11 @@ function reviewMarkdown() {
   lines.push('| Figure | Page | Raster image | Credit line | Crop | Size | Caption |', '|---|---|---|---|---|---|---|');
   for (const f of review.figures) lines.push(`| ${f.number ?? f.id} | ${f.page} | ${f.raster ? 'yes' : 'no'} | ${f.creditFlag ? '**REVIEW**' : 'no'} | ${f.trimmed ? 'trimmed' : 'graphics box'} | ${Math.round(f.bytes / 1024)} KB | ${f.captionText} |`);
   const missing = review.captions.filter((n) => !review.figures.some((f) => f.number === n));
-  const nums = review.captions.map((n) => Number(n.split('-')[1].replace(/\D/g, '')));
-  const gaps = Array.from({ length: Math.max(0, ...nums) }, (_, i) => i + 1).filter((n) => !nums.includes(n));
+  const gaps = figureGaps();
   lines.push('', '## Figures not converted', '', `Captions with no artwork found: ${missing.join(', ') || 'none'}. Numbers with no caption: ${gaps.join(', ') || 'none'}.`);
   lines.push(`Figures the text never mentions (placed by layout): ${review.unreferenced.join(', ') || 'none'}.`);
   lines.push(`Captions whose chapter number was corrected: ${review.misnumbered.join(', ') || 'none'}.`);
+  lines.push('', '## Symbols inside sentences', '', review.symbols.map((s) => `- ${s}`).join('\n') || 'None.');
   lines.push('', '## Table rows set as text', '', 'Each needs a hand fix that turns it into a table.', '', review.tableRows.map((r) => `- ${r}`).join('\n') || 'None.');
   lines.push('', '## Text not placed in the flow or in a figure', '');
   const byPage = Map.groupBy(review.leftovers, (l) => l.page);

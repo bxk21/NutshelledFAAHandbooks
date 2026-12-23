@@ -3025,15 +3025,11 @@ An FSS service providing continuously updated automated telephone recordings of 
 
 Restriction to flight imposed in order to:
 
-Protect persons and property in the air or on the surface from an existing or imminent flight associated hazard;
-
-Provide a safe environment for the operation of disaster relief aircraft;
-
-Prevent an unsafe congestion of sightseeing aircraft above an incident;
-
-Protect the President, Vice President, or other public figures; and,
-
-Provide a safe environment for space agency operations.
+1. Protect persons and property in the air or on the surface from an existing or imminent flight associated hazard;
+2. Provide a safe environment for the operation of disaster relief aircraft;
+3. Prevent an unsafe congestion of sightseeing aircraft above an incident;
+4. Protect the President, Vice President, or other public figures; and,
+5. Provide a safe environment for space agency operations.
 
 Pilots are expected to check appropriate NOTAMs during flight planning when conducting flight in an area where a temporary flight restriction is in effect.
 

@@ -28,6 +28,13 @@ test('figure 4-1 does not open figure 4-10', () => {
   assert.equal(found.querySelector('img').getAttribute('src'), '1.webp');
 });
 
+test('a figure opens even when a paragraph above it repeats its caption', () => {
+  const root = body('<p>See Figure 5-25. The indicator is called an HSI.</p><figure><p><img src="f.webp"><strong>Figure 5-25.</strong> <em>The indicator is called an HSI.</em></p></figure>');
+  const hash = figureHash('5-25', 'The indicator is called an HSI.');
+  assert.ok(resolveHash(root, hash).querySelector('img'));
+  assert.equal(checkLink(root, hash), null);
+});
+
 test('headings that differ only in markup or case count as repeated', () => {
   const root = body('<h3>V<sub>MC</sub></h3><h3>VMC</h3><h3>Lift</h3>');
   assert.deepEqual(duplicateHeadings(root), [['VMC', 2]]);
@@ -53,8 +60,9 @@ const GLOSSARY = [
 
 const text = (value) => ({ type: 'text', value });
 const el = (tagName, children) => ({ type: 'element', tagName, properties: {}, children });
+const words = (node) => node.value ?? node.children.map(words).join('');
 const links = (node) =>
-  node.type === 'element' && node.tagName === 'a' ? [[node.properties.href, node.children[0].value]] : (node.children ?? []).flatMap(links);
+  node.type === 'element' && node.tagName === 'a' ? [[node.properties.href, words(node)]] : (node.children ?? []).flatMap(links);
 
 const figure = (n, caption) => `<figure id="figure-${n}"><p><img src="f.webp"><br><strong>Figure ${n}.</strong> <em>${caption}</em></p></figure>`;
 const PARTS = [
@@ -133,6 +141,46 @@ test('a figure in another chapter, and each figure in a list, opens', () => {
 test('"Chapter 14" links to that chapter, but not when it is another book’s', () => {
   assert.deepEqual(transform(page('Read Chapter 14, Airport Operations, first.')), [['/phak/14-airport-operations#Introduction', ':Chapter 14, Airport Operations']]);
   assert.deepEqual(transform(page('Read Chapter 14, “Air Traffic Control,” of the AIM, or Chapter 14 of the AIM.')), []);
+});
+
+test('a chapter or figure of another FAA document does not open this handbook’s', () => {
+  assert.deepEqual(transform(page(
+    'See AC 150/5300-13, Airport Design, Chapter 14.', 'Use Figure 4-2 in AC 150/5300-13.', 'It is found in the AIM, Chapter 14.', 'Read FAA-H-8083-3, Chapter 14, Airport Operations.',
+  )), []);
+  // The document named in the sentence before is not the one meant.
+  assert.equal(transform(page('Read the AIM. Then see Figure 4-2.')).length, 1);
+});
+
+test('a term with a rule links only where the rule lets it, or where the rule says', () => {
+  const refs = buildReferences({
+    handbook: 'phak', parts: PARTS, glossary: GLOSSARY,
+    termRules: { Drag: { chapters: [14] }, Lift: { unless: 'to ‹lift' }, Station: { when: 'weight', otherwise: '/x#Station' } },
+  });
+  const found = (text, slug = '04-principles-of-flight') => refs.matchTerms(text, slug).map((t) => t.href);
+  assert.deepEqual(found('Drag.'), []);
+  assert.deepEqual(found('Drag.', '14-airport-operations'), ['/phak/glossary#Drag']);
+  assert.deepEqual(found('Begin to lift the nose.'), []);
+  assert.deepEqual(found('The lift grows.'), ['/phak/glossary#Lift']);
+  assert.deepEqual(found('Weight at a station.'), ['/phak/glossary#Station']);
+  assert.deepEqual(found('A radio station.'), ['/x#Station']);
+  assert.deepEqual(buildReferences({ handbook: 'phak', parts: PARTS, glossary: GLOSSARY, skipTerms: ['Drga'] }).unknownTerms, ['Drga']);
+});
+
+test('the words around an acronym can decide which meaning it opens', () => {
+  const acronyms = { ...ACRONYMS, contexts: { GS: { glideslope: 'LOC and ‹' } } };
+  const refs = buildReferences({ handbook: 'phak', parts: PARTS, glossary: GLOSSARY, acronyms });
+  const opens = (text) => refs.acronymsIn(text, '04-principles-of-flight').at(-1).to.href;
+  assert.equal(opens('Fly the LOC and GS.'), '/phak/acronyms#GSglideslope');
+  assert.equal(opens('Compute the GS.'), '/phak/acronyms#GSgroundspeed');
+});
+
+test('a second handbook’s glossary comes before an entry inherited from the first', () => {
+  const refs = buildReferences({
+    handbook: 'ifh', parts: [{ slug: '01-intro', chapter: 1, title: 'Intro', markdown: '## Introduction\n\nThe LOC.\n' }],
+    glossary: '### Localizer (LOC)\n\nThe course part of an ILS.\n',
+    acronyms: { entries: [['LOC', 'loss of control', 'Bad.', true]] },
+  });
+  assert.equal(refs.acronym('LOC', '01-intro').href, '/ifh/glossary#LocalizerLOC');
 });
 
 test('an acronym opens the meaning its own chapter spells out, and the usual one elsewhere', () => {

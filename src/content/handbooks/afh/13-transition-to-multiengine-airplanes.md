@@ -249,29 +249,56 @@ The multiengine airplane is where most pilots encounter the term “zero fuel we
 
 Assume a hypothetical multiengine airplane with the following weights and capacities:
 
-Basic empty weight 3,200 lbs Zero fuel weight 4,400 lbs Maximum takeoff weight 5,200 lbs Maximum usable fuel 180 gal
+| Weight or capacity |  |
+| --- | ---: |
+| Basic empty weight | 3,200 lbs |
+| Zero fuel weight | 4,400 lbs |
+| Maximum takeoff weight | 5,200 lbs |
+| Maximum usable fuel | 180 gal |
 
 1. Calculate the useful load:
 
-Maximum takeoff weight 5,200 lbs Basic empty weight –3,200 lbs Useful load 2,000 lbs
+|  |  |
+| --- | ---: |
+| Maximum takeoff weight | 5,200 lbs |
+| Basic empty weight | –3,200 lbs |
+| **Useful load** | **2,000 lbs** |
 
 The useful load is the maximum combination of usable fuel, passengers, baggage, and cargo that the airplane is capable of carrying.
 
 2. Calculate the payload:
 
-Zero fuel weight 4,400 lbs Basic empty weight –3,200 lbs Payload 1,200 lbs
+|  |  |
+| --- | ---: |
+| Zero fuel weight | 4,400 lbs |
+| Basic empty weight | –3,200 lbs |
+| **Payload** | **1,200 lbs** |
 
 The payload is the maximum combination of passengers, baggage, and cargo that the airplane is capable of carrying. A zero fuel weight, if published, is the limiting weight.
 
 3. Calculate the fuel capacity at maximum payload (1,200 lb):
 
-Maximum takeoff weight 5,200 lbs Zero fuel weight –4,400 lbs Fuel allowed 800 lbs
+|  |  |
+| --- | ---: |
+| Maximum takeoff weight | 5,200 lbs |
+| Zero fuel weight | –4,400 lbs |
+| **Fuel allowed** | **800 lbs** |
 
 Assuming maximum payload, the only weight permitted in excess of the zero fuel weight should consist of usable fuel. In this case, 133.3 gallons (gal).
 
 4. Calculate the payload at maximum fuel capacity (180 gal):
 
-Basic empty weight 3,200 lbs Maximum usable fuel +1,080 lbs Weight with max. fuel 4,280 lbs Maximum takeoff weight 5,200 lbs Weight with max. fuel –4,280 lbs Payload allowed 920 lbs
+|  |  |
+| --- | ---: |
+| Basic empty weight | 3,200 lbs |
+| Maximum usable fuel | +1,080 lbs |
+| **Weight with max. fuel** | **4,280 lbs** |
+
+|  |  |
+| --- | ---: |
+| Maximum takeoff weight | 5,200 lbs |
+| Weight with max. fuel | –4,280 lbs |
+| **Payload allowed** | **920 lbs** |
 
 Assuming maximum fuel, the payload is the difference between the weight of the fueled airplane and the maximum takeoff weight.
 
@@ -469,7 +496,7 @@ The preceding discussion about performing a go-around assumes that the maneuver 
 
 There are two main considerations for OEI operations—*performance and control*. Multiengine pilots learn to operate the airplane for maximum *rate of climb performance* at the blue radial indicated airspeed by training to fly without sideslip. Pilots also learn to recognize and recover from loss of *directional control* associated with the red radial indicated airspeed by performing a V<sub>MC</sub> demonstration. Since the object of a V<sub>MC</sub> demonstration is not performance, sideslip occurs during the maneuver. Detailed discussion on both the loss of directional control and maximum OEI climb performance follows.
 
-### Derivation of V
+### Derivation of V<sub>MC</sub>
 
 V<sub>MC</sub> is a speed established by the manufacturer, published in the AFM/POH, and marked on most airspeed indicators with a red radial line. A knowledgeable and competent multiengine pilot understands that V<sub>MC</sub> is ***not*** a fixed airspeed under all conditions. V<sub>MC</sub> is a fixed airspeed only for the very specific set of circumstances under which it was determined during aircraft certification. In reality, V<sub>MC</sub> varies with a variety of factors as outlined below. The V<sub>MC</sub> noted in practice and demonstration, or in actual OEI operation, could be less or even greater than the published value, depending on conditions and pilot technique.
 
@@ -513,7 +540,7 @@ The 5° bank angle maximum is a historical limit imposed upon manufacturers in a
 
 During *dynamic* V<sub>MC</sub> determination in aircraft certification, cuts of the critical engine using the mixture control are performed by flight test pilots while gradually reducing the speed with each attempt. V<sub>MC</sub> is the minimum speed at which directional control could be maintained within 20**°** of the original entry heading when a cut of the critical engine was made. During such tests, the climb angle with both engines operating was high, and the pitch attitude following the engine cut had to be quickly lowered to regain the initial speed. Transitioning pilots should understand that attempting to demonstrate V<sub>MC</sub> with an engine cut from high power, or intentionally failing an engine at speeds less than V<sub>SSE</sub> creates a high likelihood for loss of control and an accident.
 
-### V Demo
+### V<sub>MC</sub> Demo
 
 The actual demonstration of V<sub>MC</sub> and recovery in flight training more closely resembles *static* V<sub>MC</sub> determination in aircraft certification. For a demonstration that avoids the hazard of unintended contact with the ground, the pilot selects an altitude that will allow performance of the maneuver at least 3,000 feet AGL. The following description assumes a twin with non-counter-rotating engines, where the left engine is critical.
 
@@ -527,7 +554,7 @@ To keep the foregoing description simple, there were several important backgroun
 
 Maintaining altitude is not a criterion in accomplishing this maneuver. This is a demonstration of controllability, not performance. Many airplanes will lose (or gain) altitude during the demonstration. Remaining at or above a minimum of 3,000 feet AGL throughout the maneuver is considered to be effective risk mitigation of certain hazards.
 
-### V Demo Stall Avoidance
+### V<sub>MC</sub> Demo Stall Avoidance
 
 As discussed earlier, with normally aspirated engines, V<sub>MC</sub> decreases with altitude. Stalling speed (V<sub>S</sub>), however, remains the same. Except for a few models, published V<sub>MC</sub> is almost always higher than V<sub>S</sub>. At sea level there is usually a margin of several knots between V<sub>MC</sub> and V<sub>S</sub>, but the margin decreases with altitude, and at some altitude, V<sub>MC</sub> and V<sub>S</sub> are the same. *\[Figure 13-14\]*
 
@@ -564,25 +591,19 @@ Used individually, neither is correct. Used together in the proper combination, 
 
 Three different scenarios of airplane control inputs are presented below. The first two are not correct and can increase the risk of a loss of control. They are presented to illustrate the reasons for the zero sideslip approach to best climb performance.
 
-1. Engine inoperative flight with wings level and ball centered requires large rudder input toward the operative
-
-engine. *\[Figure 13-15\]* The result is a moderate sideslip toward the inoperative engine. Climb performance is reduced by the moderate sideslip. With wings level, V<sub>MC</sub> is significantly higher than published as there is no horizontal component of lift available to help the rudder combat asymmetrical thrust.
+1. Engine inoperative flight with wings level and ball centered requires large rudder input toward the operative engine. *\[Figure 13-15\]* The result is a moderate sideslip toward the inoperative engine. Climb performance is reduced by the moderate sideslip. With wings level, V<sub>MC</sub> is significantly higher than published as there is no horizontal component of lift available to help the rudder combat asymmetrical thrust.
 
 <figure id="figure-13-15">
 <p><a href="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-15.webp" class="figure-zoom"><img src="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-15.webp" alt="Figure 13-15. Wings level engine-out flight." width="812" height="361" loading="lazy" decoding="async"></a><br><strong>Figure 13-15.</strong> <em>Wings level engine-out flight.</em></p>
 </figure>
 
-2. Engine inoperative flight using ailerons alone requires an 8–10° bank angle toward the operative engine.
-
-*\[Figure 13-16\]* This assumes no rudder input, the ball is displaced well toward the operative engine, and climb performance is greatly reduced by the large sideslip toward the operative engine. Due to the increased risk of loss of control, instructors should not normally demonstrate this.
+2. Engine inoperative flight using ailerons alone requires an 8–10° bank angle toward the operative engine. *\[Figure 13-16\]* This assumes no rudder input, the ball is displaced well toward the operative engine, and climb performance is greatly reduced by the large sideslip toward the operative engine. Due to the increased risk of loss of control, instructors should not normally demonstrate this.
 
 <figure id="figure-13-16">
 <p><a href="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-16.webp" class="figure-zoom"><img src="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-16.webp" alt="Figure 13-16. Excessive bank engine-out flight." width="807" height="337" loading="lazy" decoding="async"></a><br><strong>Figure 13-16.</strong> <em>Excessive bank engine-out flight.</em></p>
 </figure>
 
-3. Rudder and ailerons used together in the proper combination result in a bank of approximately 2° toward the
-
-operative engine. The ball is displaced approximately one-third to one-half toward the operative engine. The result is zero sideslip and maximum climb performance. *\[Figure 13-17\]* Any attitude other than zero sideslip increases drag, decreasing performance. V<sub>MC</sub> under these circumstances is higher than published, as less than the 5° bank certification limit is employed.
+3. Rudder and ailerons used together in the proper combination result in a bank of approximately 2° toward the operative engine. The ball is displaced approximately one-third to one-half toward the operative engine. The result is zero sideslip and maximum climb performance. *\[Figure 13-17\]* Any attitude other than zero sideslip increases drag, decreasing performance. V<sub>MC</sub> under these circumstances is higher than published, as less than the 5° bank certification limit is employed.
 
 <figure id="figure-13-17">
 <p><a href="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-17.webp" class="figure-zoom"><img src="/figures/afh/13-transition-to-multiengine-airplanes/figure-13-17.webp" alt="Figure 13-17. Zero sideslip engine-out flight." width="811" height="396" loading="lazy" decoding="async"></a><br><strong>Figure 13-17.</strong> <em>Zero sideslip engine-out flight.</em></p>

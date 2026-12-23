@@ -30,14 +30,21 @@ export interface PagefindApi {
 }
 
 let loading: Promise<PagefindApi> | undefined;
+let attempts = 0;
 
 /** Loads the index script built by `pagefind --site dist` (absent in `astro dev`). */
 export function loadPagefind(): Promise<PagefindApi> {
   // A variable keeps Vite from trying to bundle a file that only exists after the build.
-  const path = '/pagefind/pagefind.js';
+  // A browser remembers that a module failed to load, so each retry needs its own address.
+  const path = `/pagefind/pagefind.js${attempts ? `?retry=${attempts}` : ''}`;
   loading ??= import(/* @vite-ignore */ path).then(async (pagefind: PagefindApi) => {
     await pagefind.init();
     return pagefind;
+  });
+  // A dropped connection must not be the answer to every later search.
+  loading.catch(() => {
+    loading = undefined;
+    attempts += 1;
   });
   return loading;
 }

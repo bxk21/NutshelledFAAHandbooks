@@ -23,5 +23,10 @@
     "why": "table set as text",
     "find": "CATEGORY LIMIT LOAD FACTOR 1 Normal 3.8 to –1.52 Utility (mild acrobatics, 4.4 to –1.76 including spins) Acrobatic 6.0 to –3.00\n\n1 For aircraft",
     "replace": "| Category | Limit load factor |\n|---|---|\n| Normal<sup>1</sup> | 3.8 to –1.52 |\n| Utility (mild acrobatics, including spins) | 4.4 to –1.76 |\n| Acrobatic | 6.0 to –3.00 |\n\n<sup>1</sup> For aircraft"
+  },
+  {
+    "why": "the exponent in the formula for dynamic pressure",
+    "find": "(in feet per 2 second); q = dynamic pressure per square foot (q = 1⁄2 ρv );",
+    "replace": "(in feet per second); q = dynamic pressure per square foot (q = ½ρv<sup>2</sup>);"
   }
 ]

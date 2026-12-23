@@ -27,12 +27,14 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
+    <noscript><style is:inline>.xref .colon { display: none; }</style></noscript>
     <script is:inline src="/vendor/nutshell.min.js"></script>
     <script is:inline>
       Nutshell.setOptions({ startOnLoad: false, dontEmbedHeadings: true });
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="site-name" href="/">Nutshelled FAA Handbooks</a>
       <nav aria-label="Handbooks">
@@ -70,6 +72,19 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
         // which the search results rely on too.
         Nutshell.start(document.getElementById('content'));
       })();
+    </script>
+    <script>
+      // Links are written the way Nutshell finds a section (#GroundEffect), not
+      // as the heading's id, so one opened in a new tab needs help to land there.
+      import { resolveHash } from '../lib/nutshell-match.mjs';
+      const land = () => {
+        const { hash } = location;
+        const content = document.getElementById('content');
+        if (hash.length < 2 || !content || document.getElementById(decodeURIComponent(hash.slice(1)))) return;
+        resolveHash(content, hash)?.scrollIntoView();
+      };
+      land();
+      addEventListener('hashchange', land);
     </script>
   </body>
 </html>

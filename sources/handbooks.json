@@ -348,5 +348,200 @@
         "retrieved": "2026-12-22"
       }
     ]
+  },
+  "ifh": {
+    "title": "Instrument Flying Handbook",
+    "shortTitle": "IFH",
+    "edition": "FAA-H-8083-15B",
+    "page": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+    "onePdf": "Instrument Flying Handbook",
+    "profile": "faa-2col",
+    "parts": [
+      {
+        "slug": "01-the-national-airspace-system",
+        "kind": "chapter",
+        "chapter": 1,
+        "title": "The National Airspace System",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          20,
+          51
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "02-the-air-traffic-control-system",
+        "kind": "chapter",
+        "chapter": 2,
+        "title": "The Air Traffic Control System",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          52,
+          67
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "03-human-factors",
+        "kind": "chapter",
+        "chapter": 3,
+        "title": "Human Factors",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          68,
+          77
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "04-aerodynamic-factors",
+        "kind": "chapter",
+        "chapter": 4,
+        "title": "Aerodynamic Factors",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          78,
+          95
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "05-flight-instruments",
+        "kind": "chapter",
+        "chapter": 5,
+        "title": "Flight Instruments",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          96,
+          133
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "06-airplane-attitude-instrument-flying-section-i-using-analog-instrumentation",
+        "kind": "chapter",
+        "chapter": 6,
+        "section": 1,
+        "title": "Airplane Attitude Instrument Flying, Section I: Using Analog Instrumentation",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          134,
+          147
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "06-airplane-attitude-instrument-flying-section-ii-using-an-electronic-flight-display",
+        "kind": "chapter",
+        "chapter": 6,
+        "section": 2,
+        "title": "Airplane Attitude Instrument Flying, Section II: Using an Electronic Flight Display",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          148,
+          161
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "07-airplane-basic-flight-maneuvers-section-i-using-analog-instrumentation",
+        "kind": "chapter",
+        "chapter": 7,
+        "section": 1,
+        "title": "Airplane Basic Flight Maneuvers, Section I: Using Analog Instrumentation",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          162,
+          193
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "07-airplane-basic-flight-maneuvers-section-ii-using-an-electronic-flight-display",
+        "kind": "chapter",
+        "chapter": 7,
+        "section": 2,
+        "title": "Airplane Basic Flight Maneuvers, Section II: Using an Electronic Flight Display",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          194,
+          223
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "08-helicopter-attitude-instrument-flying",
+        "kind": "chapter",
+        "chapter": 8,
+        "title": "Helicopter Attitude Instrument Flying",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          224,
+          243
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "09-navigation-systems",
+        "kind": "chapter",
+        "chapter": 9,
+        "title": "Navigation Systems",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          244,
+          291
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "10-ifr-flight",
+        "kind": "chapter",
+        "chapter": 10,
+        "title": "IFR Flight",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          292,
+          325
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "11-emergency-operations",
+        "kind": "chapter",
+        "chapter": 11,
+        "title": "Emergency Operations",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          326,
+          339
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "glossary",
+        "kind": "glossary",
+        "title": "Glossary",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          346,
+          365
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      }
+    ]
   }
 }

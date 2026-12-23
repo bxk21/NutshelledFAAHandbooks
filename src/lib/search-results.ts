@@ -11,7 +11,7 @@
 //    passed to Nutshell.convertLinksToExpandables().
 // 3. Close a hit's open bubbles before removing it, or Nutshell's count of
 //    open bubbles stays high and "close all" shows with nothing open.
-import { sectionHash } from './nutshell-match.mjs';
+import { normalize, sectionHash } from './nutshell-match.mjs';
 import type { PagefindResultData, PagefindSubResult } from './pagefind';
 
 export interface Hit {
@@ -30,13 +30,23 @@ const cleanUrl = (url: string) => url.replace(/\.html(?=#|$)/, '');
 
 const score = (sub: PagefindSubResult) => (sub.weighted_locations ?? []).reduce((sum, l) => sum + l.balanced_score, 0);
 
-/** Pages keep Pagefind's order; within a page, Pagefind lists sections in page order, so rank them. */
-export function hitsFrom(pages: PagefindResultData[], perPage = 3): Hit[] {
+/** "Ground effect", "Ground effects" and "V-speeds (V speeds)" are all about "ground effect" or "V speeds". */
+function isAbout(title: string, term: string) {
+  const plain = (t: string) => normalize(t).replace(/s$/, '');
+  const [, before, inside] = title.match(/^(.*?)\s*\(([^)]*)\)$/) ?? ['', title, ''];
+  return [title, before, inside].some((t) => t && plain(t) === plain(term));
+}
+
+/**
+ * Sections named after the search come first. Otherwise pages keep Pagefind's
+ * order; within a page, Pagefind lists sections in page order, so rank them.
+ */
+export function hitsFrom(pages: PagefindResultData[], term: string, perPage = 3): Hit[] {
   const hits: Hit[] = [];
   for (const page of pages) {
     const pageUrl = cleanUrl(page.url).split('#')[0];
     const pageTitle = page.meta.title ?? pageUrl;
-    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
+    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => Number(isAbout(b.title, term)) - Number(isAbout(a.title, term)) || score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
     for (const sub of subs.slice(0, perPage)) {
       hits.push({
         key: cleanUrl(sub.url),
@@ -48,7 +58,7 @@ export function hitsFrom(pages: PagefindResultData[], perPage = 3): Hit[] {
       });
     }
   }
-  return hits;
+  return hits.sort((a, b) => Number(isAbout(b.title, term)) - Number(isAbout(a.title, term)));
 }
 
 interface HitParts {

@@ -656,7 +656,7 @@ If the compass needle were mounted so that it could pivot freely in three dimens
 The center of gravity of the float assembly is located lower than the pivotal point. As the aircraft turns, the force that results from the magnetic dip causes the float assembly to swing in the same direction that the float turns. The result is a false northerly turn indication. Because of this lead of the compass card, or float assembly, a northerly turn should be stopped prior to arrival at the desired heading. This compass error is amplified with the proximity to either magnetic pole. One rule of thumb to correct for this leading error is to stop the turn 15 degrees plus half of the latitude (i.e., if the aircraft is being operated in a position near 40 degrees latitude, the turn should be stopped 15+20=35 degrees prior to the desired heading). *\[Figure 8-36A\]*
 
 <figure id="figure-8-36" data-figure-words="Left turn error Right DIP" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/08-flight-instruments/figure-8-36.webp" class="figure-zoom"><img src="/figures/phak/08-flight-instruments/figure-8-36.webp" alt="Figure 8-36. Northerly and southerly turning errors." width="724" height="409" loading="lazy" decoding="async"></a><br><strong>Figure 8-36.</strong> <em>Northerly and southerly turning errors.</em></p>
+<p><a href="/figures/phak/08-flight-instruments/figure-8-36.webp" class="figure-zoom"><img src="/figures/phak/08-flight-instruments/figure-8-36.webp" alt="Figure 8-36. Northerly and southerly turning errors." width="724" height="410" loading="lazy" decoding="async"></a><br><strong>Figure 8-36.</strong> <em>Northerly and southerly turning errors.</em></p>
 </figure>
 
 ##### Southerly Turning Errors

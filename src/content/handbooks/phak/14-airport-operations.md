@@ -159,7 +159,7 @@ If a taxiway intersects a runway somewhere other than at the threshold, the sign
 If the runway holding position sign is located on a taxiway at the intersection of two runways, the designations for both runways are shown on the sign along with arrows showing the approximate alignment of each runway. *\[Figure 14-11A* and *B\]* In addition to showing the approximate runway alignment, the arrows indicate the direction(s) to the threshold of the runway whose designation is immediately next to each corresponding arrow.
 
 <figure id="figure-14-11" data-figure-words="Runway NC- MAR APR Not used for navigation" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/14-airport-operations/figure-14-11.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-11.webp" alt="Figure 14-11. (A) Taxiway Bravo location sign collocated with runway/runway intersection holding signs at Sioux Gateway Airport (SUX) (B) Airport diagram of Sioux Gateway Airport (SUX), Sioux City, Iowa. The area outlined in red is a designated “ ” (HS1)." width="725" height="817" loading="lazy" decoding="async"></a><br><strong>Figure 14-11.</strong> <em>(A) Taxiway Bravo location sign collocated with runway/runway intersection holding signs at Sioux Gateway Airport (SUX) (B) Airport diagram of Sioux Gateway Airport (SUX), Sioux City, Iowa. The area outlined in red is a designated “ ” (HS1).</em></p>
+<p><a href="/figures/phak/14-airport-operations/figure-14-11.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-11.webp" alt="Figure 14-11. (A) Taxiway Bravo location sign collocated with runway/runway intersection holding signs at Sioux Gateway Airport (SUX) (B) Airport diagram of Sioux Gateway Airport (SUX), Sioux City, Iowa. The area outlined in red is a designated “hot spot” (HS1)." width="725" height="817" loading="lazy" decoding="async"></a><br><strong>Figure 14-11.</strong> <em>(A) Taxiway Bravo location sign collocated with runway/runway intersection holding signs at Sioux Gateway Airport (SUX) (B) Airport diagram of Sioux Gateway Airport (SUX), Sioux City, Iowa. The area outlined in red is a designated “hot spot” (HS1).</em></p>
 </figure>
 
 This type of taxiway and runway/runway intersection geometry can be very confusing and create navigational challenges. Extreme caution must be exercised when taxiing onto or crossing this type of intersection. *Figure 14-11A* and *B* shows a depiction of a taxiway, runway/runway intersection and is also designated as a “**hot spot**” on the airport diagram. In the example, Taxiway Bravo intersects with two runways, 31-13 and 35-17, which cross each other.
@@ -205,8 +205,6 @@ Runway numbers and letters are determined from the approach direction. The runwa
 <figure id="figure-14-16">
 <p><a href="/figures/phak/14-airport-operations/figure-14-16.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-16.webp" alt="Figure 14-16. Two of three parallel runways." width="726" height="460" loading="lazy" decoding="async"></a><br><strong>Figure 14-16.</strong> <em>Two of three parallel runways.</em></p>
 </figure>
-
-***hot spot***
 
 #### Land and Hold Short Operations (LAHSO)
 
@@ -500,7 +498,7 @@ At most airports and military air bases, traffic pattern altitudes for propeller
 1. Enter pattern in level flight, abeam the midpoint of the runway, at pattern altitude. (1,000' AGL is recommended pattern altitude unless otherwise established.) *\[Figure 14-39\]*
 
 <figure id="figure-14-39" data-figure-words="Application traffic LEGEND pattern indicators Entry Recommended standard left-hand depicted right-hand would mirror image Downwind Segmented circle Departure Base Crosswind Final RUNWAY" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/14-airport-operations/figure-14-39.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-39.webp" alt="Figure 14-39. Traffic pattern operations—single runway." width="717" height="380" loading="lazy" decoding="async"></a><br><strong>Figure 14-39.</strong> <em>Traffic pattern operations—single runway.</em></p>
+<p><a href="/figures/phak/14-airport-operations/figure-14-39.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-39.webp" alt="Figure 14-39. Traffic pattern operations—single runway." width="730" height="381" loading="lazy" decoding="async"></a><br><strong>Figure 14-39.</strong> <em>Traffic pattern operations—single runway.</em></p>
 </figure>
 
 2. Maintain pattern altitude until abeam approach end of the landing runway on downwind leg. *\[Figure 14-39\]*
@@ -508,10 +506,13 @@ At most airports and military air bases, traffic pattern altitudes for propeller
 4. After takeoff or go-around, continue straight ahead until beyond departure end of runway. *\[Figure 14-39\]*
 5. If remaining in the traffic pattern, commence turn to crosswind leg beyond the departure end of the runway within 300 feet of pattern altitude. *\[Figure 14-39\]*
 6. If departing the traffic pattern, continue straight out, or exit with a 45° turn (to the left when in a left-hand traffic pattern; to the right when in a right-hand traffic pattern) beyond the departure end of the runway, after reaching pattern altitude. *\[Figure 14-39\]*
+
+### Example: Key to Traffic Pattern Operations—Parallel Runways
+
 1. Enter pattern in level flight, abeam the midpoint of the runway, at pattern altitude. (1,000' AGL is recommended pattern altitude unless otherwise established.) *\[Figure 14-40\]*
 
 <figure id="figure-14-40" data-figure-words="LEGEND Standard left-hand traffic pattern depicted Right-hand Base Crosswind Final Departure transgression zone Segmented circle Downwind Entry" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/14-airport-operations/figure-14-40.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-40.webp" alt="Figure 14-40. Traffic pattern operation—parallel runways." width="727" height="579" loading="lazy" decoding="async"></a><br><strong>Figure 14-40.</strong> <em>Traffic pattern operation—parallel runways.</em></p>
+<p><a href="/figures/phak/14-airport-operations/figure-14-40.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-40.webp" alt="Figure 14-40. Traffic pattern operation—parallel runways." width="727" height="581" loading="lazy" decoding="async"></a><br><strong>Figure 14-40.</strong> <em>Traffic pattern operation—parallel runways.</em></p>
 </figure>
 
 2. Maintain pattern altitude until abeam approach end of the landing runway on downwind leg. *\[Figure 14-40\]*
@@ -644,12 +645,8 @@ The following procedures are in place to assist pilots in vortex avoidance in th
 
 - Landing behind a larger aircraft on the same runway— stay at or above the larger aircraft’s approach flight path and land beyond its touchdown point. *\[Figure 14-47A\]*
 
-<figure id="figure-14-47" data-figure-words="Aircraft altitude above wake crossing over turbulence" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/14-airport-operations/figure-14-47.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-47.webp" alt="Figure 14-47. Vortex avoidance procedures." width="690" height="326" loading="lazy" decoding="async"></a><br><strong>Figure 14-47.</strong> <em>Vortex avoidance procedures.</em></p>
-</figure>
-
-<figure id="box-29-1">
-<p><a href="/figures/phak/14-airport-operations/box-29-1.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/box-29-1.webp" alt="A WIND Touchdown point of larger aircraft Side view" data-pagefind-index-attrs="alt" width="715" height="291" loading="lazy" decoding="async"></a></p>
+<figure id="figure-14-47" data-figure-words="WIND Touchdown point larger aircraft Side view altitude above wake Less than feet Parallel Runway Situation crossing over turbulence" data-pagefind-index-attrs="data-figure-words">
+<p><a href="/figures/phak/14-airport-operations/figure-14-47.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-47.webp" alt="Figure 14-47. Vortex avoidance procedures." width="726" height="930" loading="lazy" decoding="async"></a><br><strong>Figure 14-47.</strong> <em>Vortex avoidance procedures.</em></p>
 </figure>
 
 - Landing behind a larger aircraft on a parallel runway closer than 2,500 feet—consider the possibility of drift and stay at or above the larger aircraft’s final approach flight path and note its touchdown point. *\[Figure 14-47B\]*
@@ -678,17 +675,11 @@ The following procedures and considerations are in place to assist pilots in col
 - Traffic at VOR sites—due to converging traffic, sustained vigilance should be maintained in the vicinity of VORs and intersections.
 - Training operations—vigilance should be maintained and clearing turns should be made prior to a practice maneuver. During instruction, the pilot should be asked to verbalize the clearing procedures (call out “clear left, right, above, and below”).
 
-<figure id="box-29-2">
-<p><a href="/figures/phak/14-airport-operations/box-29-2.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/box-29-2.webp" alt="B Aircraft altitude is above wake Less than 2500 feet Parallel Runway Situation Touchdown point WIND" data-pagefind-index-attrs="alt" width="685" height="262" loading="lazy" decoding="async"></a></p>
-</figure>
-
 High-wing and low-wing aircraft have their respective blind spots. The pilot of a high-wing aircraft should momentarily raise the wing in the direction of the intended turn and look for traffic prior to commencing the turn. The pilot of a low- wing aircraft should momentarily lower the wing and look for traffic prior to commencing the turn.
 
 ### Training Operations
 
 Operators of pilot training programs are urged to adopt the following practices:
-
-### Best practices to see and avoid:
 
 - Pilots undergoing flight instruction at all levels should be requested to verbalize clearing procedures (call out “clear” left, right, above, or below) to instill and sustain the habit of vigilance during maneuvering.
 - High-wing airplane. Momentarily raise the wing in the direction of the intended turn and look.
@@ -703,6 +694,9 @@ Operators of pilot training programs are urged to adopt the following practices:
 - Prevailing weather conditions including reduced visibility and the position of the sun.
 - The attitude of the aircraft will create additional blind spots.
 - The physical limitations of the human eye, including the time required to (re)focus on near and far objects, from the instruments to the horizon for example; empty field myopia, narrow field of vision and atmospheric lighting all affect our ability to detect another aircraft.
+
+### Best practices to see and avoid:
+
 - ADS-B In is an effective system to help pilots see and avoid other aircraft. If your aircraft is equipped with ADS-B In, it is important to understand its features and how to use it properly. Many units provide visual and/or audio alerts to supplement the system's traffic display. Pilots should incorporate the traffic display in their normal traffic scan to provide awareness of nearby aircraft. Prior to taxiing onto an airport movement area, ADS-B In can provide advance indication of arriving aircraft and aircraft in the traffic pattern. Systems that incorporate a traffic-alerting feature can help minimize the pilot's inclination to fixate on the display. Refer to 4-5- 7e, ADS-B Limitations.
 - Understand the limitations of ADS-B In. In certain airspace, not all aircraft will be equipped with ADS-B Out or transponders and will not be visible on your ADS-B In display.
 - Limit the amount of time that you focus on flight instruments or tablets.
@@ -829,12 +823,12 @@ When ATC issues a “**hold short**” clearance, you are expected to taxi up to
 ATC is required to obtain a read-back from the pilot of all runway “**hold short**” instructions. Therefore, you must read back the entire clearance and “**hold short**” instruction, to include runway identifier and your call sign. *Figure 14-53* shows an example of a controller’s taxi and “**hold** **short**” instructions and the reply from the pilot.
 
 <figure id="figure-14-53" data-figure-words="Controller November Runway four taxi via Echo hold short two five Taxiway Delta Pilot" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/14-airport-operations/figure-14-53.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-53.webp" alt="Figure 14-53. Example of taxi and “ ” instructions from ATC to a pilot." width="357" height="235" loading="lazy" decoding="async"></a><br><strong>Figure 14-53.</strong> <em>Example of taxi and “ ” instructions from ATC to a pilot.</em></p>
+<p><a href="/figures/phak/14-airport-operations/figure-14-53.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-53.webp" alt="Figure 14-53. Example of taxi and “hold short” instructions from ATC to a pilot." width="357" height="235" loading="lazy" decoding="async"></a><br><strong>Figure 14-53.</strong> <em>Example of taxi and “hold short” instructions from ATC to a pilot.</em></p>
 </figure>
 
 #### ATC Instructions—Explicit Runway Crossing
 
-As of June 30, 2010, ATC is required to issue explicit instructions to “**cross**” or “**hold short**” of each runway. Instructions to “**cross**” a runway are normally issued one at a time, and an aircraft must have crossed the previous runway before another runway crossing is issued. Exceptions may apply for closely spaced runways that have less than 1,000 feet between centerlines. This applies to all runways to include active, inactive, or closed. *Figure 14-54* shows communication between ATC and a pilot who is requesting a taxi clearance. Extra caution should be used when directed by ATC to taxi onto or across a runway, especially at night and during reduced visibility conditions. Always comply with “**hold** ***hold short*** **short**” or crossing instructions when approaching an entrance to a runway. Scan the full length of the runway and the final approaches before entering or crossing any runway, even if ATC has issued a clearance.
+As of June 30, 2010, ATC is required to issue explicit instructions to “**cross**” or “**hold short**” of each runway. Instructions to “**cross**” a runway are normally issued one at a time, and an aircraft must have crossed the previous runway before another runway crossing is issued. Exceptions may apply for closely spaced runways that have less than 1,000 feet between centerlines. This applies to all runways to include active, inactive, or closed. *Figure 14-54* shows communication between ATC and a pilot who is requesting a taxi clearance. Extra caution should be used when directed by ATC to taxi onto or across a runway, especially at night and during reduced visibility conditions. Always comply with “**hold** **short**” or crossing instructions when approaching an entrance to a runway. Scan the full length of the runway and the final approaches before entering or crossing any runway, even if ATC has issued a clearance.
 
 <figure id="figure-14-54" data-figure-words="Pilot Ground November ready taxi from the ramp with Bravo ATC Runway two seven via Alpha hold short three one When able tower will issue crossing clearance cross" data-pagefind-index-attrs="data-figure-words">
 <p><a href="/figures/phak/14-airport-operations/figure-14-54.webp" class="figure-zoom"><img src="/figures/phak/14-airport-operations/figure-14-54.webp" alt="Figure 14-54. Communication between ATC and a pilot who is requesting taxi procedures." width="355" height="235" loading="lazy" decoding="async"></a><br><strong>Figure 14-54.</strong> <em>Communication between ATC and a pilot who is requesting taxi procedures.</em></p>

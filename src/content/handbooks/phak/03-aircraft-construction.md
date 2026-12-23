@@ -295,7 +295,7 @@ The performance instruments indicate the aircraft’s actual performance. Perfor
 The control instruments display immediate attitude and power changes and are calibrated to permit adjustments in precise increments. *\[Figure 3-20\]* The instrument for attitude display is the attitude indicator. The control instruments do not indicate aircraft speed or altitude. In order to determine these variables and others, a pilot must reference the performance instruments.
 
 <figure id="figure-3-20" data-figure-words="Manifold pressure gauge Attitude indicator WPT DIS DTK TRK NAV COM TAS Tachometer VOR XPDR IDNT LCL ALERTS" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/03-aircraft-construction/figure-3-20.webp" class="figure-zoom"><img src="/figures/phak/03-aircraft-construction/figure-3-20.webp" alt="Figure 3-20. Control instruments." width="729" height="868" loading="lazy" decoding="async"></a><br><strong>Figure 3-20.</strong> <em>Control instruments.</em></p>
+<p><a href="/figures/phak/03-aircraft-construction/figure-3-20.webp" class="figure-zoom"><img src="/figures/phak/03-aircraft-construction/figure-3-20.webp" alt="Figure 3-20. Control instruments." width="729" height="882" loading="lazy" decoding="async"></a><br><strong>Figure 3-20.</strong> <em>Control instruments.</em></p>
 </figure>
 
 ### Navigation Instruments

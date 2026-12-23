@@ -1,0 +1,87 @@
+// What words in the real handbooks open. The sentences are the handbooks' own,
+// each once linked wrongly. A term a new edition drops from its glossary is
+// passed over, so this never holds an update back.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { loadReferences } from '../src/lib/references.mjs';
+
+const slugOf = (refs, chapter) => (chapter === 'glossary' ? chapter : refs.chapters.get(chapter).slug);
+
+const TERMS = [
+  // handbook, chapter, sentence with the word in ‹›, what it opens (null: nothing)
+  ['phak', 5, 'With the aircraft in a nose-high ‹attitude›, there is a vertical component of thrust.', '/afh/glossary#Attitude'],
+  ['phak', 2, 'For example, ‹attitude› affects the quality of decisions.', '/phak/glossary#Attitude'],
+  ['phak', 12, 'An approaching ‹front› of any type brings a change in the weather.', '/phak/glossary#Front'],
+  ['phak', 14, 'The aircraft is parked in ‹front› of the terminal.', null],
+  ['phak', 14, 'Read back your complete ATC ‹clearance› with your aircraft call sign.', '/phak/glossary#Clearance'],
+  ['phak', 17, 'A pilot must have a medical ‹clearance› from an examiner.', null],
+  ['phak', 8, 'Deviation depends on the heading: a compass error called ‹deviation›.', '/phak/glossary#Deviation'],
+  ['phak', 14, 'Any ‹deviation› from the taxi instructions is a pilot error.', null],
+  ['phak', 16, 'As the aircraft drifts off ‹course›, the needle moves.', '/phak/glossary#Course'],
+  ['phak', 2, 'Of ‹course›, the pilot may choose another ‹course› of action.', null],
+  ['phak', 6, 'Moving the control surface and in ‹holding› it in the desired position.', null],
+  ['phak', 5, 'The pitching ‹moment› changes as the CP moves aft.', '/phak/glossary#Moment'],
+  ['phak', 2, 'At that ‹moment›, the pilot looked up.', null],
+  ['phak', 12, 'The ‹stability› of an air mass determines its weather, since stable atmosphere resists.', null],
+  ['afh', 3, 'The ability to sense a skid or ‹slip› is developed over time.', '/afh/glossary#Slip'],
+  ['afh', 2, 'It can cause the person pulling the propeller through to ‹slip› into the rotating blades.', null],
+  ['afh', 12, 'Rpm can be maintained up to the ‹critical altitude›.', '/afh/glossary#Criticalaltitude'],
+  ['afh', 4, 'Below a certain ‹critical altitude› there is no time left to recover.', null],
+  ['afh', 13, 'A simulated low ‹altitude engine› inoperative emergency.', null],
+  ['afh', 5, 'The pilot should ‹roll› the airplane into a bank.', '/afh/glossary#Roll'],
+  ['afh', 9, 'The ground ‹roll› is longer with a tailwind.', null],
+  ['afh', 9, 'Hard braking may cause the tires to ‹skid›.', null],
+  ['afh', 15, 'The engine takes longer to ‹spool› up.', null],
+  ['afh', 9, 'The airplane is at an ‹altitude› of 200 feet above the ground.', null],
+  ['ifh', 10, 'On an IFR ‹clearance›, the pilot reads back the route.', '/ifh/glossary#Clearance'],
+  ['ifh', 1, 'It gives obstruction ‹clearance› within 22 NM of a VOR.', null],
+  ['ifh', 10, 'When leaving any assigned ‹holding› fix or point.', '/ifh/glossary#Holding'],
+  ['ifh', 5, 'The ‹variation› is 10° west of true north.', '/ifh/glossary#Variation'],
+];
+
+test('a word opens its glossary entry only where it means what the entry says', () => {
+  const wrong = [];
+  for (const [handbook, chapter, marked, wanted] of TERMS) {
+    const refs = loadReferences(handbook);
+    const text = marked.replace(/[‹›]/g, '');
+    const word = marked.match(/‹([^›]+)›/)[1];
+    if (wanted && !loadReferences(wanted.split('/')[1]).entries.some((e) => wanted.endsWith(`#${e.term.replace(/[^A-Za-z0-9]/g, '')}`))) continue;
+    const hits = refs.matchTerms(text, slugOf(refs, chapter)).filter((t) => t.text.toLowerCase() === word.toLowerCase());
+    const opens = [...new Set(hits.map((h) => h.href))].join(' ') || null;
+    if (opens !== wanted) wrong.push(`${handbook} ${chapter} "${marked}" opens ${opens}, not ${wanted}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+const ACRONYMS = [
+  ['phak', 2, 'Changing the navigation source on the e-HSI from GPS to ‹LOC› or VOR.', /localizer/i],
+  ['phak', 5, 'Material that pilots need to prevent a ‹LOC› scenario after a stall.', /loss of control/i],
+  ['phak', 'glossary', 'Charts that include ‹DPs›, STARs and IAPs.', /departure/i],
+  ['phak', 16, 'Many receivers assume that ‹SA› is still active.', /selective/i],
+  ['phak', 14, 'Remain cautious and maintain ‹SA›.', /situational/i],
+  ['phak', 16, 'For a ‹TC› of 065° the TH would be the same.', /true course/i],
+  ['phak', 3, 'A ‹TC› is issued to the aircraft as a whole.', /type certificate/i],
+  ['ifh', 1, 'The ‹TAA› is controlled airspace.', /terminal arrival area/i],
+  ['ifh', 9, 'The angular movement of a conventional ‹LOC› needle.', /localizer/i],
+  ['ifh', 1, 'File and fly a ‹DP› at night.', /departure/i],
+  ['ifh', 5, 'Find it by correcting ‹IAS› for instrument error.', /indicated airspeed/i],
+  ['ifh', 4, 'For every degree above ‹ISA›, add 120 feet.', /standard atmosphere/i],
+  ['ifh', 8, 'See the ‹RFM› for the limits.', /rotorcraft flight manual/i],
+];
+
+test('an acronym with two meanings opens the one the page is using', () => {
+  const wrong = [];
+  for (const [handbook, chapter, marked, wanted] of ACRONYMS) {
+    const refs = loadReferences(handbook);
+    const word = marked.match(/‹([^›]+)›/)[1].replace(/s$/, '');
+    const to = refs.acronymsIn(marked.replace(/[‹›]/g, ''), slugOf(refs, chapter)).find((a) => a.abbr === word)?.to;
+    const opens = to?.sense?.expansion ?? to?.term;
+    if (!wanted.test(opens ?? '')) wrong.push(`${handbook} ${chapter} "${marked}" opens ${opens}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test('a divided chapter is opened at its first section', () => {
+  const refs = loadReferences('ifh');
+  if (refs.chapters.has(6)) assert.match(refs.chapters.get(6).slug, /section-i-/);
+});

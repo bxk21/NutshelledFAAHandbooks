@@ -8,11 +8,11 @@ const slugify = (title) => title.toLowerCase().replace(/[’']/g, '').replace(/[
 /** @returns {{ candidates: object[], problems: string[] }} */
 export function planChanges(book, live) {
   const problems = [];
-  const same = (a, b) => a.kind === b.kind && a.chapter === b.chapter;
+  const same = (a, b) => a.kind === b.kind && a.chapter === b.chapter && a.section === b.section;
   const candidates = live.parts.map((l) => {
     const known = book.parts.find((p) => same(p, l));
     const slug = known?.slug ?? (l.kind === 'chapter' ? `${String(l.chapter).padStart(2, '0')}-${slugify(l.title)}` : l.kind);
-    return { slug, kind: l.kind, chapter: l.chapter, title: l.title, pdf: l.pdf };
+    return { slug, kind: l.kind, chapter: l.chapter, title: l.title, pdf: l.pdf, ...(l.section && { section: l.section }), ...(l.pages && { pages: l.pages }) };
   });
   for (const p of book.parts) {
     if (!live.parts.some((l) => same(p, l))) problems.push(`${p.title} is no longer listed on the FAA's page; it is still on the site.`);

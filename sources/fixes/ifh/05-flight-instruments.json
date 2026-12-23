@@ -1,0 +1,27 @@
+[
+  {
+    "why": "two columns set with tabs",
+    "find": "Airport Elevation 496 feet\n\nAirport Temperature –50 °C",
+    "replace": "|  |  |\n| --- | ---: |\n| Airport elevation | 496 feet |\n| Airport temperature | –50 °C |"
+  },
+  {
+    "why": "two columns set with tabs",
+    "find": "Minimum Procedure Turn Altitude 1,800 feet\n\nMinimum FAF Crossing Altitude 1,200 feet\n\nStraight-in Minimum Descent Altitude 800 feet\n\nCircling Minimum Descent Altitude (MDA) 1,000 feet",
+    "replace": "|  |  |\n| --- | ---: |\n| Minimum procedure turn altitude | 1,800 feet |\n| Minimum FAF crossing altitude | 1,200 feet |\n| Straight-in minimum descent altitude | 800 feet |\n| Circling minimum descent altitude (MDA) | 1,000 feet |"
+  },
+  {
+    "why": "three columns set with tabs",
+    "find": "Minimum Procedure Turn Altitude 1,800 feet charted = 2,200 feet corrected Minimum FAF Crossing Altitude 1,200 feet charted = 1,500 feet corrected Straight-in MDA 800 feet charted = 900 feet corrected Circling MDA 1,000 feet charted = 1,200 feet corrected",
+    "replace": "|  | Charted | Corrected |\n| --- | ---: | ---: |\n| Minimum procedure turn altitude | 1,800 feet | 2,200 feet |\n| Minimum FAF crossing altitude | 1,200 feet | 1,500 feet |\n| Straight-in MDA | 800 feet | 900 feet |\n| Circling MDA | 1,000 feet | 1,200 feet |"
+  },
+  {
+    "why": "Figure 5-59: the frame letters are pictures (its description)",
+    "find": "out of the windscreen. illustrates the aircraft in relation to the outside terrain while and illustrate the manner in which the TAWS system displays the terrain. is providing a caution of terrain to be traversed, while provides an illustration of a warning with an aural and textural advisory (red) to pull up. also illustrates a pilot taking appropriate action (climb in this case) while illustrates that a hazard is no longer a factor.\" width",
+    "replace": "out of the windscreen. A illustrates the aircraft in relation to the outside terrain while B and C illustrate the manner in which the TAWS system displays the terrain. D is providing a caution of terrain to be traversed, while E provides an illustration of a warning with an aural and textural advisory (red) to pull up. E also illustrates a pilot taking appropriate action (climb in this case) while F illustrates that a hazard is no longer a factor.\" width"
+  },
+  {
+    "why": "Figure 5-59: the frame letters are pictures (its caption)",
+    "find": "out of the windscreen. illustrates the aircraft in relation to the outside terrain while and illustrate the manner in which the TAWS system displays the terrain. is providing a caution of terrain to be traversed, while provides an illustration of a warning with an aural and textural advisory (red) to pull up. also illustrates a pilot taking appropriate action (climb in this case) while illustrates that a hazard is no longer a factor.</em>",
+    "replace": "out of the windscreen. A illustrates the aircraft in relation to the outside terrain while B and C illustrate the manner in which the TAWS system displays the terrain. D is providing a caution of terrain to be traversed, while E provides an illustration of a warning with an aural and textural advisory (red) to pull up. E also illustrates a pilot taking appropriate action (climb in this case) while F illustrates that a hazard is no longer a factor.</em>"
+  }
+]

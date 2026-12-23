@@ -62,3 +62,14 @@ export async function currentHandbook(pageUrl, get = getText) {
   const parts = await Promise.all(partsOnPage(html, pageUrl).map(async (p) => ({ ...p, pdf: /\.pdf$/i.test(p.page) ? p.page : pdfOnPage(await get(p.page), p.page) })));
   return { edition: editionOnPage(html), parts };
 }
+
+/** The address of the one PDF a page links under exactly this text, and the edition in its name. */
+export function bookOnPage(html, linkText) {
+  const { document } = parseHTML(html);
+  const hrefs = new Set([...document.querySelectorAll('a[href]')]
+    .filter((a) => a.textContent.replace(/\s+/g, ' ').trim() === linkText && /\.pdf$/i.test(a.getAttribute('href')))
+    .map((a) => new URL(a.getAttribute('href'), SITE).href));
+  if (hrefs.size !== 1) throw new Error(`the page links ${hrefs.size} PDFs as "${linkText}"`);
+  const [pdf] = hrefs;
+  return { pdf, edition: editionOnPage(pdf) };
+}

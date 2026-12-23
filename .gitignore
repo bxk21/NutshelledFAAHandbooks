@@ -11,6 +11,8 @@ sources/pdf/
 tools/convert/out/
 # the last update's report (docs/updates.md)
 tools/update/report.md
+# new conversions while an update tries them (tools/update/update.mjs)
+tools/update/new/
 
 # minified from src/vendor/ by scripts/build-vendor.mjs
 public/vendor/

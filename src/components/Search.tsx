@@ -7,12 +7,20 @@ interface Props {
   filters: string[];
 }
 
-const MAX_PAGES = 8;
+/** Pages listed at first, and added by each "Show more". */
+const PAGE_STEP = 8;
 
 export default function Search({ filters }: Props) {
   const [query, setQuery] = useState('');
   const [handbook, setHandbook] = useState<string | null>(null);
+  const [shown, setShown] = useState(PAGE_STEP);
   const bar = useRef<HTMLDivElement>(null);
+
+  // Words typed before this script had loaded are in the box already.
+  useEffect(() => {
+    const typed = bar.current?.querySelector('input')?.value;
+    if (typed) setQuery(typed);
+  }, []);
 
   // The results sheet stops where the bar starts, whatever its height.
   useEffect(() => {
@@ -36,7 +44,12 @@ export default function Search({ filters }: Props) {
       statusLine.setAttribute('role', 'status');
       list = document.createElement('div');
       list.className = 'result-list';
-      container.append(statusLine, list);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'chip show-more';
+      more.textContent = 'Show more';
+      more.addEventListener('click', () => setShown((n) => n + PAGE_STEP));
+      container.append(statusLine, list, more);
     }
     const term = query.trim();
     if (!term) {
@@ -49,25 +62,38 @@ export default function Search({ filters }: Props) {
     let cancelled = false;
     const listEl = list;
     const statusEl = statusLine;
+    const moreEl = container.querySelector<HTMLElement>('.show-more');
     (async () => {
       try {
         const pagefind = await loadPagefind();
         const search = await pagefind.debouncedSearch(term, handbook ? { filters: { handbook: [handbook] } } : {}, 200);
         if (!search || cancelled) return;
-        const pages = await Promise.all(search.results.slice(0, MAX_PAGES).map((r) => r.data()));
+        const pages = await Promise.all(search.results.slice(0, shown).map((r) => r.data()));
         if (cancelled) return;
-        const hits = hitsFrom(pages);
-        statusEl.textContent = hits.length ? `${search.results.length} page${search.results.length === 1 ? '' : 's'} match “${term}”. Tap a title to read it here.` : `Nothing matches “${term}”.`;
+        const hits = hitsFrom(pages, term);
+        const found = search.results.length;
+        const best = found > pages.length ? ` These are the best ${pages.length}.` : '';
+        statusEl.textContent = hits.length ? `${found} page${found === 1 ? ' matches' : 's match'} “${term}”.${best} Tap a title to read it here.` : `Nothing matches “${term}”.`;
+        if (moreEl) moreEl.hidden = found <= pages.length;
         renderHits(container, listEl, hits);
       } catch {
-        statusEl.textContent = 'Search is available after `npm run build` (the index is built by Pagefind).';
+        if (cancelled) return; // a later search has already said how it went
+        statusEl.textContent = import.meta.env.DEV
+          ? 'Search is available after `npm run build` (the index is built by Pagefind).'
+          : 'Search could not load. Check your connection and try again.';
+        if (moreEl) moreEl.hidden = true;
         container.hidden = false;
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [query, handbook]);
+  }, [query, handbook, shown]);
+
+  const pick = (id: string | null) => {
+    setHandbook(id);
+    setShown(PAGE_STEP);
+  };
 
   return (
     <div class="search" ref={bar} data-pagefind-ignore>
@@ -80,17 +106,20 @@ export default function Search({ filters }: Props) {
           autocomplete="off"
           enterkeyhint="search"
           value={query}
-          onInput={(e) => setQuery(e.currentTarget.value)}
+          onInput={(e) => {
+            setQuery(e.currentTarget.value);
+            setShown(PAGE_STEP);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Escape') setQuery('');
           }}
         />
         <div class="chips" role="group" aria-label="Limit to a handbook">
-          <button type="button" class="chip" aria-pressed={handbook === null} onClick={() => setHandbook(null)}>
+          <button type="button" class="chip" aria-pressed={handbook === null} onClick={() => pick(null)}>
             All
           </button>
           {filters.map((f) => (
-            <button type="button" class="chip" key={f} aria-pressed={handbook === f} onClick={() => setHandbook(f)}>
+            <button type="button" class="chip" key={f} aria-pressed={handbook === f} onClick={() => pick(f)}>
               {f}
             </button>
           ))}

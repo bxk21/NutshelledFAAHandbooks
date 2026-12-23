@@ -8,7 +8,7 @@
     ["ACR", "Airman Certification Representative", "A person authorized by the FAA to process applications for pilot certificates."],
     ["ACS", "Airman Certification Standards", "The FAA document that lists what an applicant must know, consider and do to pass a practical test. It is replacing the Practical Test Standards."],
     ["AD", "airworthiness directive", "A mandatory FAA order to correct an unsafe condition in a type of aircraft, engine, propeller or part."],
-    ["ADDS", "Aviation Digital Data Services", "The National Weather Service's aviation weather website, with text and graphical weather products."],
+    ["ADDS", "Aviation Digital Data Services", "The National Weather Service's former aviation weather website, with text and graphical weather products. AviationWeather.gov has replaced it."],
     ["ADIZ", "Air Defense Identification Zone", "Airspace in which aircraft must be identified, located and controlled for national security. Entering it needs a flight plan and two-way radio."],
     ["ADS-B", "Automatic Dependent Surveillance–Broadcast", "A system in which an aircraft works out its own position by satellite and broadcasts it, so controllers and other aircraft can see it without radar."],
     ["AFM", "Airplane Flight Manual", "The FAA-approved document for one specific aircraft, with its operating limitations, procedures, performance and loading information."],
@@ -153,7 +153,7 @@
     ["LLWAS-NE", "Low Level Wind Shear Alert System–Network Expansion", "Wind sensors around an airport that warn of wind shear and microbursts near its runways."],
     ["LOA", "letter of authorization", "A written FAA approval for a particular operation."],
     ["LOC", "loss of control", "An unintended departure from controlled flight, and the leading cause of fatal general aviation accidents."],
-    ["LSA", "light-sport aircraft", "A category of small, simple, low-speed aircraft that can be flown with a sport pilot certificate."],
+    ["LSA", "light-sport aircraft", "A category of small, simple aircraft that can be flown with a sport pilot certificate. The handbooks describe the original limits. The FAA's MOSAIC rule has since replaced them, and 14 CFR 61.316 now says what a sport pilot may fly."],
     ["LTGICCG", "lightning in cloud and cloud to ground", "In a METAR's remarks: lightning seen both within clouds and striking the ground."],
     ["LUAW", "line up and wait", "The controller's instruction to taxi onto the runway and hold in takeoff position. It is not a takeoff clearance."],
     ["MDCRS", "Meteorological Data Collection and Reporting System", "A system that collects automated weather observations from U.S. airliners."],
@@ -293,6 +293,10 @@
       "Standard empty weight (GAMA)",
       "International standard atmosphere (IAS)"
     ]
+  },
+  "contexts": {
+    "about": "Where an acronym has two meanings and the chapter spells out the other one, or none: the meaning, and a pattern (case matters) for the 80 characters around it, with the acronym in ‹›.",
+    "LOC": { "localizer": "GPS|VOR|glideslope|autopilot|approach" }
   },
   "misprints": { "V_N0": "NO" },
   "ignore": {

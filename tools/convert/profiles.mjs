@@ -25,7 +25,8 @@ export const PROFILES = {
       if (k === 'Times-Italic@9') return { type: 'captionText' };
       // Myriad captions are a hidden layer from an older edition, with that
       // edition's numbers (chapter 4 holds a "Figure 2-8."), so they stay out.
-      if (r.font.startsWith('Myriad-')) return { type: 'figure', hidden: true };
+      // The Instrument Flying Handbook has the same in Arial.
+      if (r.font.startsWith('Myriad-') || r.font === 'Arial-ItalicMT' || (r.font === 'Arial-BoldMT' && /^Figure \d+-\d+\.$/.test(r.str.trim()))) return { type: 'figure', hidden: true };
       if (SYMBOL_FONTS.test(r.font) && r.size >= 7 && r.size <= 10.5) {
         const text = SYMBOLS[`${r.font}:${r.str.trim()}`];
         return { type: 'body', style: '', symbol: true, ...(text && { text }) };

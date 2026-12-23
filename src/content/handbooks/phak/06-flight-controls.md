@@ -83,7 +83,7 @@ In an attempt to reduce the effects of adverse yaw, manufacturers have engineere
 With differential ailerons, one aileron is raised a greater distance than the other aileron and is lowered for a given movement of the control wheel or control stick. This produces an increase in drag on the descending wing. The greater drag results from deflecting the up aileron on the descending wing to a greater angle than the down aileron on the rising wing. While adverse yaw is reduced, it is not eliminated completely. *\[Figure 6-6\]*
 
 <figure id="figure-6-6" data-figure-words="Differential aileron deflected down" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/06-flight-controls/figure-6-6.webp" class="figure-zoom"><img src="/figures/phak/06-flight-controls/figure-6-6.webp" alt="Figure 6-6. . Differential ailerons." width="353" height="207" loading="lazy" decoding="async"></a><br><strong>Figure 6-6.</strong> <em>. Differential ailerons.</em></p>
+<p><a href="/figures/phak/06-flight-controls/figure-6-6.webp" class="figure-zoom"><img src="/figures/phak/06-flight-controls/figure-6-6.webp" alt="Figure 6-6. Differential ailerons." width="353" height="207" loading="lazy" decoding="async"></a><br><strong>Figure 6-6.</strong> <em>Differential ailerons.</em></p>
 </figure>
 
 ##### Frise-Type Ailerons

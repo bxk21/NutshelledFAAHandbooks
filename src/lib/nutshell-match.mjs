@@ -27,28 +27,31 @@ export function figureHash(number, caption) {
 }
 
 /**
- * Resolves a Nutshell hash against a parsed page the way the patched Nutshell
- * does. Returns the element the bubble would show, or null.
+ * Resolves Nutshell hashes against a parsed page the way the patched Nutshell
+ * does. Returns a function from a hash to the element the bubble would show,
+ * or null. It reads the page's text once, so the page must not change after.
  * `root` is any DOM-like node with querySelectorAll and textContent.
  */
-export function resolveHash(root, hash) {
-  const query = hash.replace(/^#/, '');
-  const params = Object.fromEntries(query.split('&').filter((t) => t.includes('=')).map((t) => t.split('=')));
-  if (!query.split('&')[0].includes('=')) {
-    const wanted = normalize(query.split('&')[0]);
-    for (const tag of HEADING_TAGS) {
-      const exact = [...root.querySelectorAll(tag)].find((h) => normalize(h.textContent) === wanted);
-      if (exact) return exact;
+export function resolver(root) {
+  const read = (tag) => [...root.querySelectorAll(tag)].map((el) => ({ el, text: normalize(el.textContent) }));
+  let headings;
+  let paragraphs;
+  return (hash) => {
+    const query = hash.replace(/^#/, '');
+    const params = Object.fromEntries(query.split('&').filter((t) => t.includes('=')).map((t) => t.split('=')));
+    if (!query.split('&')[0].includes('=')) {
+      const wanted = normalize(query.split('&')[0]);
+      headings ??= HEADING_TAGS.flatMap(read);
+      return (headings.find((h) => h.text === wanted) ?? headings.find((h) => h.text.includes(wanted)))?.el ?? null;
     }
-    for (const tag of HEADING_TAGS) {
-      const loose = [...root.querySelectorAll(tag)].find((h) => normalize(h.textContent).includes(wanted));
-      if (loose) return loose;
+    if (params.start) {
+      const wanted = normalize(decodeURIComponent(params.start));
+      paragraphs ??= read('p');
+      return (paragraphs.find((p) => p.text.startsWith(wanted)) ?? paragraphs.find((p) => p.text.includes(wanted)))?.el ?? null;
     }
     return null;
-  }
-  if (params.start) {
-    const wanted = normalize(decodeURIComponent(params.start));
-    return [...root.querySelectorAll('p')].find((p) => normalize(p.textContent).includes(wanted)) ?? null;
-  }
-  return null;
+  };
 }
+
+/** What one hash opens in `root`. */
+export const resolveHash = (root, hash) => resolver(root)(hash);

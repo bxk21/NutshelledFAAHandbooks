@@ -1,0 +1,7 @@
+[
+  {
+    "why": "The heading \"Attitude Indicator\" on page 6-7 is set in plain Times, unlike every other heading, so the converter leaves it out.",
+    "find": "As previously discussed, the attitude indicator is the only instrument",
+    "replace": "##### Attitude Indicator (Bank Control)\n\nAs previously discussed, the attitude indicator is the only instrument"
+  }
+]

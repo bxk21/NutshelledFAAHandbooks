@@ -17,6 +17,7 @@ Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not commit
 - table rows that were set as plain text and need a hand fix;
 - repeated headings that were given their parent's name;
 - text that landed neither in the reading flow nor in a figure;
+- small pictures set inside a sentence (a chart symbol, a button), which are kept in the sentence;
 - line-end hyphens that were kept, so each can be checked as a real hyphen;
 - the hand fixes applied.
 
@@ -25,9 +26,23 @@ Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not commit
 1. Add it to `sources/handbooks.json`, with its PDF URL. Leave `sha256` empty for the first `fetch:pdfs`, then paste in the hash it prints.
 2. Convert it, read the review file, and look at every figure.
 3. Build. Fix anything `check-headings` and `npm run check:acronyms` report.
-4. `npm run update -- --accept` records the conversion's measurements, which later editions are compared with ([updates.md](updates.md)).
+4. `npm run update -- --accept <handbook>/<slug>` records the conversion's measurements, which later editions are compared with ([updates.md](updates.md)). Without a name it accepts every part converted here since its page last changed.
 
-The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout: font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it also recovers subscripts that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
+A handbook published as one PDF (the IFH) has `onePdf` in `sources/handbooks.json`: the text of the link to it on the FAA's page. `tools/update/split-book.mjs` finds each chapter's pages from its title page and the PDF's page labels, and a chapter the FAA divides ("Chapter 6, Section I") becomes one part per section.
+
+The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout (PHAK and IFH): font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A figure printed sideways is turned upright. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it also recovers subscripts that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
+
+## What is measured
+
+Each conversion writes `<slug>.measures.json` beside its review file. `tools/convert/quality.mjs` compares it with the accepted one in `sources/conversion-baseline.json`, and the weekly update refuses a part that newly has:
+
+- letters of the running text that did not reach the page, or words left out of both text and figures;
+- a caption without artwork, a gap in the figure numbers, or a figure cropped to a sliver;
+- text in a font the profile does not know;
+- a stacked fraction or a table run into the text;
+- a fifth fewer words, headings or figures than before.
+
+What it cannot see is text in the wrong order. Two columns read as one keep every letter, so skim a new chapter against its PDF.
 
 ## Hand fixes
 
@@ -45,7 +60,12 @@ Nutshell finds a section by its heading text, ignoring case and anything that is
 
 ## Glossary links
 
-`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/<handbook>.json` lists the terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station, datum, variation, work). Read a converted chapter's links once and add to that list when a bubble would mislead.
+`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/<handbook>.json` corrects that where a bubble would mislead:
+
+- `skip` lists terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station).
+- `rules` links a term only in some places. `chapters` lists the chapters where it may link. `when` and `unless` are patterns, ignoring case, for the 80 characters on either side, with the term itself in `‹›`: `"unless": "in ‹front"` keeps "in front of" from opening the weather front. `otherwise` is the address it opens everywhere else.
+
+Read a new chapter's links once. `scripts/links.test.mjs` holds the sentences that were once linked wrongly; add to it with each correction. `npm run check:acronyms` names any term in these files that the glossary no longer has.
 
 ## Why this converter
 
@@ -66,4 +86,5 @@ The custom converter's known gaps:
 
 - A table drawn as a figure (Figure 4-3, the standard atmosphere) stays an image. The words in it are indexed for search, its numbers are not.
 - The few tables and stacked fractions set as text come out scrambled. The converter reports them, and hand fixes turn them into Markdown tables and one-line formulas.
-- The PHAK's appendices are not converted.
+- Lists lettered a, b, c become numbered lists shown with letters.
+- The PHAK's appendices, and the IFH's, are not converted.
