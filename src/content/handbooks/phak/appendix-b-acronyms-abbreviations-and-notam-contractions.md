@@ -83,14 +83,14 @@ This is a list of common acronyms and abbreviations used in the aviation industr
 - **AID**—airport information desk
 - **AIG**—Airbus Industries Group
 - **AIM**—Airman’s Information Manual
-- **AlP**—airport improvement plan
+- **AIP**—airport improvement plan
 - **AIRMET**—Airmen’s Meteorological Information
 - **AIRNET**—Airport Network Simulation Model
-- **AIS**—aeronautical lnformation service
-- **AlT**—automated information transfer
+- **AIS**—aeronautical information service
+- **AIT**—automated information transfer
 - **ALP**—airport layout plan
 - **ALS**—approach light system
-- **ALSFl**—ALS with sequenced flashers I
+- **ALSF1**—ALS with sequenced flashers I
 - **ALSF2**—ALS with sequenced flashers II
 - **ALSIP**—Approach Lighting System Improvement Plan
 - **ALSTG**—altimeter setting
@@ -176,7 +176,7 @@ This is a list of common acronyms and abbreviations used in the aviation industr
 - **AVBL**—available
 - **AVN**—Aviation Standards National Field Office, Oklahoma City
 - **AVON**—AUTOVON service
-- **AWlS**—airport weather information
+- **AWIS**—airport weather information
 - **AWOS**—automatic weather; observing/reporting system
 - **AWP**—Aviation Weather Processor
 - **AWPG**—aviation weather products generator
@@ -534,7 +534,7 @@ This is a list of common acronyms and abbreviations used in the aviation industr
 - **HH**—NDB, 2kw or more
 - **HI-EFAS**—high altitude EFAS
 - **HIRL**—high intensity runway lights
-- **HIWAS**—Hazardous lnflight Weather Advisory Service
+- **HIWAS**—Hazardous Inflight Weather Advisory Service
 - **HLDC**—high level data link control
 - **HLDG**—holding
 - **HOL**—holiday

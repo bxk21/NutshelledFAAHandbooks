@@ -136,7 +136,7 @@ Table 27-1 shows data for Kansas City, MO (MKC). Table 27-2 provides the time pe
 
 **Table 27-1.** *Wind and Temperature Aloft Forecast Decoding Examples*
 
-**FT 3000 6000 9000 12000 18000 24000 30000 34000 39000 MKC 9900 1709+06 2018+00 2130-06 2242-18 2361-30 247242 258848 550252**
+**FT 3000 6000 9000 12000 18000 24000 30000 34000 39000**<br>**MKC 9900 1709+06 2018+00 2130-06 2242-18 2361-30 247242 258848 550252**
 
 | Altitude (ft) | Coded | Wind | Temperature (˚C) |
 | --- | --- | --- | --- |
@@ -1034,7 +1034,7 @@ Low-Level SIGWX Charts are issued four times per day by the NWS AWC (see Table 2
 |   | Issuance Time |   |   |   |
 | --- | --- | --- | --- | --- |
 |   | ~1720Z | ~2310Z | ~0530Z | ~0935Z |
-| **Chart** | **Valid Time** | **Valid Time** | **Valid Time** | **Valid Time** |
+| **Chart** | **Valid Time** |   |   |   |
 | 12-Hour Prog | 00Z | 06Z | 12Z | 18Z |
 | 24-Hour Prog | 12Z | 18Z | 00Z | 06Z |
 
@@ -1313,7 +1313,7 @@ Squall lines are denoted using the standard symbol in Figure 27-25.
 NWP models, run on supercomputers, generate surface and upper air forecasts, known as “Model Guidance,” to meteorologists. The NWS NCO runs several models daily and produces hundreds of surface and upper-air guidance products, valid from model run time (i.e., 00-hour) out to several days or weeks (e.g., 340 hours after model run time) depending on the model. Their “Model Analyses and Guidance” website (see Figure 27-26) contains a User’s Guide as well as a Product Description Document that provides details on the various products.
 
 <figure id="figure-27-26">
-<p><a href="/figures/awh/27-forecasts/figure-27-26.webp" class="figure-zoom"><img src="/figures/awh/27-forecasts/figure-27-26.webp" alt="Figure 27-26. NWS NCO Model Analyses and Guidance Website. A User ’ s Guide, located below the image (lower left), provides descriptions, details, and examples of the various products." width="662" height="406" loading="lazy" decoding="async"></a><br><strong>Figure 27-26.</strong> <em>NWS NCO Model Analyses and Guidance Website. A User ’ s Guide, located below the image (lower left), provides descriptions, details, and examples of the various products.</em></p>
+<p><a href="/figures/awh/27-forecasts/figure-27-26.webp" class="figure-zoom"><img src="/figures/awh/27-forecasts/figure-27-26.webp" alt="Figure 27-26. NWS NCO Model Analyses and Guidance Website. A User’s Guide, located below the image (lower left), provides descriptions, details, and examples of the various products." width="662" height="406" loading="lazy" decoding="async"></a><br><strong>Figure 27-26.</strong> <em>NWS NCO Model Analyses and Guidance Website. A User’s Guide, located below the image (lower left), provides descriptions, details, and examples of the various products.</em></p>
 </figure>
 
 ### 27.11.1 Constant Pressure Level Forecasts
@@ -1560,9 +1560,8 @@ SPC forecasters may define the area as a rectangle or parallelogram (X miles eit
 SAW2
 SPC AWW 271559
 WW 568 TORNADO AR LA MS 271605Z - 280000Z
-AXIS..65 STATUTE MILES EAST AND WEST OF LINE..</pre>
-
-<pre class="coded">45ESE HEZ/NATCHEZ MS/ - 50N TUP/TUPELO MS/
+AXIS..65 STATUTE MILES EAST AND WEST OF LINE..
+45ESE HEZ/NATCHEZ MS/ - 50N TUP/TUPELO MS/
 ..AVIATION COORDS.. 55NM E/W /18WNW MCB - 60E MEM/
 HAIL SURFACE AND ALOFT..3 INCHES. WIND GUSTS..70  KNOTS. MAX TOPS TO 550. MEAN
 STORM MOTION VECTOR 26030.
@@ -1577,8 +1576,8 @@ FOR WOU2.</pre>
 | --- | --- | --- |
 | **1** | `WWUS30 KWNS 271559` | Communication header with issuance date/time |
 | **2** | `SAW2` | NWS product type (SAW) and issuance number (2) |
-| **3** | `SPC AWW 271559` | Issuing office Product type Issuance date/time |
-| **4** | `WW 568 TORNADO AR LA MS 271605Z - 280000Z` | Watch number Watch type States affected Valid date/time period |
+| **3** | `SPC`<br>`AWW`<br>`271559` | Issuing office<br>Product type<br>Issuance date/time |
+| **4** | `WW 568`<br>`TORNADO`<br>`AR LA MS`<br>`271605Z - 280000Z` | Watch number<br>Watch type<br>States affected<br>Valid date/time period |
 | **5** | `AXIS..65 STATUTE MILES EAST AND WEST OF A LINE...` | Watch axis |
 | **6** | `45ESE HEZ/NATCHEZ MS/ - 50N TUP/TUPELO MS/` | Anchor points |
 | **7** | `…AVIATION COORDS..55NM E/W /18WNW MCB - 60E MEM/` | Aviation coordinates |
@@ -1724,9 +1723,8 @@ Wave Soaring Index............................. Not available
 &#8203;
 Remarks...
 &#8203;
-Sunrise/Sunset.................... 06:05:02 / 21:01:07 MDT</pre>
-
-<pre class="coded">Total possible sunshine........... 14 hr. 56 min 5 sec (896 min 5 sec)
+Sunrise/Sunset.................... 06:05:02 / 21:01:07 MDT
+Total possible sunshine........... 14 hr. 56 min 5 sec (896 min 5 sec)
 Altitude of sun at 13:33:04 MDT... 70.27 degrees
 &#8203;
 Upper air data from rawinsonde observation taken on 07/09/2019 at 0600 MDT
@@ -1779,9 +1777,8 @@ FOR THE SAINT LOUIS METROPOLITAN AREA...
     Boundary Layer Wind:             7 AM...120/06 mph.
                                     10 AM...160/12 mph.
 &#8203;
-    NWS Doppler Winds (at 0334 AM):  1000ft...130/15 mph.</pre>
-
-<pre class="coded">                                     2000ft...150/22 mph.
+    NWS Doppler Winds (at 0334 AM):  1000ft...130/15 mph.
+                                     2000ft...150/22 mph.
                                      3000ft...160/20 mph.
 &#8203;
     Surface Lifted Index:            7 AM...+3.

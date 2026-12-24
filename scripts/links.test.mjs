@@ -42,6 +42,11 @@ const TERMS = [
   ['awh', 12, 'Clouds form given sufficient ‹lift› and moisture.', null],
   ['awh', 22, 'A gust increases airspeed, which increases ‹lift›.', '/phak/glossary#Lift'],
   ['awh', 2, 'It is one of two ICAO World ‹Area Forecast› Centers.', null],
+  ['awh', 11, 'A band of weather, concentrated along the ‹leading edge› of the front.', null],
+  ['awh', 20, 'It forms horns near the top and bottom of the airfoil’s ‹leading edge›.', '/phak/glossary#Leadingedge'],
+  ['awh', 25, 'The radiosonde observation from Vandenberg Space ‹Force› Base.', null],
+  ['awh', 18, 'A haze layer has a definite ‹ceiling›.', null],
+  ['awh', 24, 'The ‹ceiling› is the lowest broken or overcast layer.', '/phak/glossary#Ceiling'],
 ];
 
 test('a word opens its glossary entry only where it means what the entry says', () => {
@@ -72,6 +77,22 @@ const ACRONYMS = [
   ['ifh', 5, 'Find it by correcting ‹IAS› for instrument error.', /indicated airspeed/i],
   ['ifh', 4, 'For every degree above ‹ISA›, add 120 feet.', /standard atmosphere/i],
   ['ifh', 8, 'See the ‹RFM› for the limits.', /rotorcraft flight manual/i],
+  ['ifh', 10, 'AIRMET (WA), Severe Weather Outlook (‹AC›), Center Weather Advisory (CWA).', /convective outlook/i],
+  ['ifh', 10, 'Operated in accordance with Advisory Circular (‹AC›) 90-94.', /advisory circular/i],
+  ['phak', 9, 'An Aircraft Registration Application, Aeronautical Center (‹AC›) Form 8050-1.', /aeronautical center/i],
+  ['phak', 9, 'Inoperative equipment can be found in ‹AC› 91-67.', /advisory circular/i],
+  ['awh', 20, 'Refer to ‹AC› 91-74, Pilot Guide: Flight in Icing Conditions.', /advisory circular/i],
+  ['awh', 27, 'Narrative and graphical Convective Outlooks (‹AC›).', /convective outlook/i],
+  ['awh', 27, 'The SAW was formerly known as the Alert Severe Weather Watch Bulletin (‹AWW›).', /alert severe weather watch/i],
+  ['awh', 26, 'The ‹AWW› is issued for select larger airports.', /airport weather warning/i],
+  ['awh', 26, 'A SIGMET for a tropical cyclone (‹TC›).', /tropical cyclone/i],
+  ['awh', 26, 'The information is observed, using “‹OBS›” and/or “FCST.”', /observed/i],
+  ['awh', 27, 'The ‹WS› group remains the prevailing condition.', /wind shear/i],
+  ['awh', 24, 'An ‹IR› image is calibrated to temperature.', /infrared/i],
+  ['awh', 24, 'Coded with dust (DU), sand (‹SA›), and snow (SN).', /sand/i],
+  ['awh', 24, 'The sensor is not operating, the remark VISNO ‹LOC› is coded.', /location/i],
+  ['awh', 24, 'Reportable types are RIME, clear (‹CLR›), or mixed (MX).', /clear icing/i],
+  ['awh', 24, 'A report of clear skies (SKC or ‹CLR›).', /^clear$/i],
 ];
 
 test('an acronym with two meanings opens the one the page is using', () => {

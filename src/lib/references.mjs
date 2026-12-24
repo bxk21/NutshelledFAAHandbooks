@@ -322,7 +322,28 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     return [...out.values()].sort((a, b) => b.count - a.count);
   }
 
-  return { handbook, entries, unknownTerms, chapters, appendices, lists: new Set(parts.filter(isWordList).map((p) => p.slug)), figures, tables, numbered, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
+  /**
+   * Acronyms that open something else than what the text spells out beside them: "infrared (IR)" opening the
+   * military training route of another handbook. A spelling that shares a word with what opens is the same
+   * meaning, worded a little differently. `notDefinitions` lists the bracketed letters that spell nothing out.
+   */
+  function otherMeanings() {
+    const stems = (t) => expansionKey(t).split(' ').map((w) => w.slice(0, 4));
+    const out = new Map();
+    for (const [slug, ps] of prose) {
+      for (const p of ps) {
+        for (const d of definitionsIn(p.text)) {
+          const to = acronymsIn(p.text, slug).find((a) => a.abbr === d.abbr)?.to;
+          const opens = to?.sense?.expansion ?? to?.term.replace(/\s*\([^)]*\)\s*$/, '');
+          if (!opens || to.term === d.abbr || expansionKey(acronyms.notDefinitions?.[d.abbr] ?? '') === expansionKey(d.expansion)) continue;
+          if (!stems(opens).some((w) => stems(d.expansion).includes(w))) out.set(`${d.abbr} ${expansionKey(d.expansion)}`, { abbr: d.abbr, slug, expansion: d.expansion, opens });
+        }
+      }
+    }
+    return [...out.values()];
+  }
+
+  return { handbook, entries, unknownTerms, otherMeanings, chapters, appendices, lists: new Set(parts.filter(isWordList).map((p) => p.slug)), figures, tables, numbered, sections, matchTerms, glossaryHref, acronym, acronymsIn, subscript, related, acronymPage, unexplained, autoAcronyms: () => [...auto.values()].flat() };
 }
 
 /** One handbook's acronym list, plus the entries of the one it extends that its own chapters use. */

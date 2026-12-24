@@ -30,13 +30,15 @@ Each run also writes `tools/convert/out/<handbook>/<slug>.review.md` (not commit
 
 A handbook published as one PDF (the IFH) has `onePdf` in `sources/handbooks.json`: the text of the link to it on the FAA's page. Where the link's text has the edition's letter in it, `*` stands for the letter. `tools/update/split-book.mjs` finds each chapter's pages from its title page and the PDF's page labels, or, in a PDF without labels (the AWH), from the "Chapter 16, Mountain Weather" at the foot of each page, and a chapter the FAA divides ("Chapter 6, Section I") becomes one part per section.
 
+Pages in no chapter (the preface, the contents, an index, the AWH's feedback form) stay off the site. Any other page with text and no chapter is reported by the update. A title page over several chapters that also introduces them, as in Part 3 of the AWH, goes with the first of those chapters.
+
 The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout (PHAK and IFH): font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A figure printed sideways is turned upright. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it also recovers subscripts that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
 
 `faa-word` fits the Aviation Weather Handbook, one column made in Word with numbered headings. `tools/convert/word-page.mjs` reads what is particular to it:
 
 - The number before a heading ("24.4.3.1") gives its level, and stays, so "Section 24.4.3.1" in the text can open it.
-- A table is found from the lines drawn around its cells, and `tools/convert/tables.mjs` writes it as a Markdown table. Markdown has no merged cells, so a cell over several rows is repeated in each, and a heading over several columns goes in front of each column's own. A table that runs over a page is joined, and a symbol in a cell is cut out as a picture.
-- Coded weather reports keep their lines and their bold, in a `<pre class="coded">`.
+- A table is found from the lines drawn around its cells, and `tools/convert/tables.mjs` writes it as a Markdown table. Markdown has no merged cells, so a cell over several rows is repeated in each, and a heading over several columns goes in front of each column's own. A note over several rows and columns is written once. Lines stacked in a cell stay apart: a line that had room for the next word was ended on purpose. A table that runs over a page is joined, and a symbol in a cell is cut out as a picture.
+- Coded weather reports keep their lines and their bold, in a `<pre class="coded">`. One that runs over a page is joined.
 - Small italics between a figure and its caption (what to look at, and who the figure is from) join the caption.
 - A footnote goes right under the paragraph or figure that refers to it. One that nothing refers to is reported.
 - "Error! Reference source not found." is Word's, printed in the FAA's PDF. It is left out.
@@ -45,7 +47,7 @@ The handbook's `profile` names the page classifier in `tools/convert/profiles.mj
 
 An appendix is a part with `"kind": "appendix"` and its letter in `"appendix"`, and its figures, tables and sections are numbered with that letter ("Figure C-1", "Section D.2.3"). The PHAK publishes its appendices as one PDF, which `split-book.mjs` divides by their title pages. The AFH has none. The converter treats an appendix differently from a chapter in a few ways:
 
-- a list set in two columns without lines (an abbreviation and its meaning), or joined by a row of dots (a phrase and its shorthand), becomes a table, and what is drawn at the end of a dotted line becomes a picture in its cell;
+- a list set in two columns without lines (an abbreviation and its meaning), or joined by a row of dots (a phrase and its shorthand), becomes a table, and what is drawn at the end of a dotted line becomes a picture in its cell, described by what it stands for;
 - a title printed over a page of its own becomes a heading;
 - a large picture without a caption is kept, and is described by the heading over it if it holds no text.
 

@@ -38,6 +38,7 @@
     ["V_REF", "landing reference speed", "The speed to be at when crossing the runway threshold, usually 1.3 times the stalling speed in the landing configuration."],
     ["V_S", "stalling speed", "The stalling speed, or the slowest steady speed at which the airplane can still be controlled."]
   ],
+  "notDefinitions": { "about": "MSL opens the glossary's “Altitude (MSL)”, which is the same thing.", "AOA": "and more induced drag", "MSL": "mean sea level" },
   "misprints": { "V_SO": "S0", "VSO": "V_S0", "VREF": "V_REF", "VEF": "V_EF", "VMCA": "V_MCA", "VMCG": "V_MCG", "VYSE": "V_YSE", "VNE": "V_NE", "VFE": "V_FE" },
   "ignore": { "words": { "ordinary words in capitals": ["UP", "IN", "NO", "GO"], "formulas and notation": ["DV", "SE"] } },
   "glossary": {

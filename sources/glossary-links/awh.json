@@ -2,6 +2,7 @@
   "about": "This handbook has no glossary: its words open the PHAK’s, with the PHAK’s own rules (phak.json) and these. See docs/conversion.md.",
   "skip": {
     "Acceleration": "used in passing",
+    "Angle of incidence": "of sunlight on a cloud here, of the wing in the PHAK",
     "Calibrated": "the PHAK means airspeed and instruments",
     "Clearance": "height above terrain here, not an ATC clearance",
     "Course": "mostly “of course” and the path of a storm",
@@ -25,6 +26,15 @@
   "rules": {
     "Area forecast (FA)": {
       "unless": "world ‹"
+    },
+    "Ceiling": {
+      "unless": "definite ‹"
+    },
+    "Force (F)": {
+      "unless": "space ‹"
+    },
+    "Leading edge": {
+      "when": "wings?\\b|airfoil|plane’s"
     },
     "Lift": {
       "when": "airspeed|airfoil|thrust|wings?\\b|aircraft",

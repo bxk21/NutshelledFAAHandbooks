@@ -8,6 +8,36 @@ source: https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf
 pages: "24-1 to 24-58"
 ---
 
+## Types of Aviation Weather Information
+
+This handbook groups aviation weather information into five types:
+
+- Observations,
+- Analysis,
+- Advisories,
+- Forecasts, and
+- Aviation Weather Tools.
+
+**Observations**
+
+Observations are raw weather data collected automatically by sensor(s), manually by trained weather observers, or by a combination of both. The observations can either be in situ (i.e., surface or airborne) or remote (e.g., weather radar, satellite, and lightning).
+
+**Analysis**
+
+Analysis is the representation of an atmospheric variable (e.g., temperature, pressure) derived from a finite set of irregularly distributed observations onto a regular grid. Analyses of weather information are an enhanced depiction and/or interpretation of observed weather data.
+
+**Advisories**
+
+Aviation weather advisories, including warnings and alerts, described in this handbook are primarily produced by the NWS. They inform the pilot and/or operator about aviation weather that may be a safety of flight risk, or that may need mitigation or avoidance depending on the aircraft’s and/or pilot’s certification, current operating limits, or capabilities.
+
+**Forecasts**
+
+Forecasts are the predictions of the development and/or movement of weather phenomena based on meteorological observations and various mathematical models. This handbook describes the many forecasts primarily produced by the NWS that are either specific to aviation or are public products of interest to aviation users.
+
+**Aviation Weather Tools**
+
+Aviation weather tools are web-based applications that incorporate multiple weather products into a web-based interactive display.
+
 ## 24.1 Introduction
 
 The first of five types of aviation weather information discussed in this handbook is observations. Observations are weather data collected automatically by sensor(s), manually by trained weather observers, or by a combination of both, and are the basic information upon which forecasts and advisories are made in support of a wide-range of weather-sensitive activities within the public and private sectors, including aviation.
@@ -517,9 +547,9 @@ METAR/SPECI remarks fall into two categories (see Table 24-6):
 | 8. | Sector Visibility | 21. | Pressure Rising or Falling Rapidly | 34. | 3-Hourly Pressure Tendency\* |
 | 9. | Visibility at Second Location | 22. | Sea Level Pressure | 35. | Sensor Status Indicators |
 | 10. | Lightning | 23. | Aircraft Mishap | 36. | Maintenance Indicator |
-| 11. | Beginning and Ending of Precipitation | 24. | No SPECI Reports Taken | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. |
-| 12. | Beginning and Ending of Thunderstorms | 25. | Snow Increasing Rapidly | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. |
-| 13. | Thunderstorm Location | 26. | Other Significant Information | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. |
+| 11. | Beginning and Ending of Precipitation | 24. | No SPECI Reports Taken | NOTE: Additive data is primarily used by the NWS for climatological purposes.<br>\*These groups should have no direct impact on the aviation community and will not be discussed in this document. |   |
+| 12. | Beginning and Ending of Thunderstorms | 25. | Snow Increasing Rapidly |   |   |
+| 13. | Thunderstorm Location | 26. | Other Significant Information |   |   |
 
 Remarks are made in accordance with the following:
 
@@ -1168,7 +1198,7 @@ The NWS produces many radar products that serve a variety of users. Some of thes
 
 ##### 24.6.1.5.1 Radar Mosaic
 
-A radar mosaic consists of multiple single-site radar images combined to produce a radar image on a regional or national scale. Radar mosaics can be found on the websites of the NWS, AWC, and all NWS WFOs, as well as commercial aviation weather providers. Radar mosaics can be assembled from Composite Reflectivity , Base Reflectivity, and Echo Tops, depending on the website or data provider.
+A radar mosaic consists of multiple single-site radar images combined to produce a radar image on a regional or national scale. Radar mosaics can be found on the websites of the NWS, AWC, and all NWS WFOs, as well as commercial aviation weather providers. Radar mosaics can be assembled from Composite Reflectivity, Base Reflectivity, and Echo Tops, depending on the website or data provider.
 
 ##### 24.6.1.5.2 Composite Reflectivity
 

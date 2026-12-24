@@ -3,5 +3,10 @@
     "why": "the arrow before the altitude is drawn, and what the example means is on its own line",
     "find": " RH RV V18 40 SQ 0700 DPC 120.4 Cleared as filed",
     "replace": " RH RV V18 ↑40 SQ 0700 DPC 120.4\n\nCleared as filed"
+  },
+  {
+    "why": "the drawing in the example is the one for Maintain",
+    "find": "alt=\"chart symbol\"",
+    "replace": "alt=\"symbol for Maintain\""
   }
 ]

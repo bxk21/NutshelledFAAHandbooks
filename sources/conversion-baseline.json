@@ -777,7 +777,7 @@
       ]
     },
     "05-flight-instruments": {
-      "words": 15170,
+      "words": 15169,
       "headings": 93,
       "figures": 60,
       "captionsWithoutArt": [],
@@ -967,7 +967,7 @@
       "unknownFonts": []
     },
     "appendix-a-clearance-shorthand": {
-      "words": 1146,
+      "words": 1256,
       "headings": 0,
       "figures": 0,
       "captionsWithoutArt": [],
@@ -1033,7 +1033,7 @@
       "unknownFonts": []
     },
     "03-overview-of-aviation-weather-information": {
-      "words": 15225,
+      "words": 15199,
       "headings": 55,
       "figures": 0,
       "captionsWithoutArt": [],
@@ -1177,7 +1177,7 @@
       "unknownFonts": []
     },
     "12-vertical-motion-and-clouds": {
-      "words": 2148,
+      "words": 2147,
       "headings": 10,
       "figures": 6,
       "captionsWithoutArt": [],
@@ -1371,8 +1371,8 @@
       "unknownFonts": []
     },
     "24-observations": {
-      "words": 16490,
-      "headings": 143,
+      "words": 16566,
+      "headings": 144,
       "figures": 34,
       "captionsWithoutArt": [],
       "emptyCaptions": [],
@@ -1408,7 +1408,7 @@
       "unknownFonts": []
     },
     "26-advisories": {
-      "words": 9413,
+      "words": 9392,
       "headings": 70,
       "figures": 11,
       "captionsWithoutArt": [],
@@ -1424,7 +1424,7 @@
       "unknownFonts": []
     },
     "27-forecasts": {
-      "words": 19454,
+      "words": 19433,
       "headings": 126,
       "figures": 34,
       "captionsWithoutArt": [],
@@ -1515,7 +1515,7 @@
       "unknownFonts": []
     },
     "appendix-d-stop-for-operations-in-a-noncontiguous-state": {
-      "words": 5080,
+      "words": 5035,
       "headings": 53,
       "figures": 0,
       "captionsWithoutArt": [],

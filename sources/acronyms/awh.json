@@ -10,6 +10,8 @@
     ["AAG", "Alaska Aviation Guidance", "A National Weather Service page with a short forecast for many Alaska airports."],
     ["AAWU", "Alaska Aviation Weather Unit", "The National Weather Service office in Anchorage that writes aviation forecasts and warnings for Alaska."],
     ["ABV", "above", "In reports and forecasts, higher than the altitude that follows."],
+    ["AC", "advisory circular", "An FAA publication that explains one acceptable way to meet a regulation. It is guidance, not a rule in itself."],
+    ["AC", "Convective Outlook", "A forecast from the Storm Prediction Center of where thunderstorms, severe ones above all, are expected over the next eight days."],
     ["ACFJ", "Australia, Canada, France, and Japan consortium", "One of the centers that take turns issuing space weather advisories for the whole world."],
     ["ACFT", "aircraft", "Used in weather reports, as in ACFT MSHP, an aircraft mishap."],
     ["ACSL", "altocumulus standing lenticular", "A smooth, lens-shaped cloud that stays in place over or downwind of mountains. It marks a mountain wave and possible strong turbulence."],
@@ -32,6 +34,7 @@
     ["AWOS-AV", "AWOS-A with a visibility sensor", "An automated weather station that reports only the altimeter setting and visibility."],
     ["AWRP", "Aviation Weather Research Program", "The FAA program that develops new aviation weather products."],
     ["AWW", "Airport Weather Warning", "A warning from the local forecast office of weather that threatens people and equipment on the ground at an airport."],
+    ["AWW", "Alert Severe Weather Watch Bulletin", "The old name of the Aviation Watch Notification Message, now called the SAW, which gives the area of a severe thunderstorm or tornado watch."],
     ["BC", "patches", "In a weather report, scattered patches, as in BCFG, patches of fog."],
     ["BCFG", "patchy fog", "Patches of fog covering parts of the airport, with better visibility between them."],
     ["BL", "blowing", "In a weather report, raised by the wind to 6 feet or more above the ground, as in BLSN, blowing snow."],
@@ -47,6 +50,7 @@
     ["CC", "cloud to cloud", "Lightning that passes from one cloud to another."],
     ["CCSL", "cirrocumulus standing lenticular", "A high, lens-shaped cloud that stays in place in a mountain wave."],
     ["CERAP", "Central Radar Approach", "An air traffic control facility that does the work of both an en route center and an approach control, as in San Juan."],
+    ["CH", "certificate holder", "The airline or other company the FAA has certificated to operate the flights."],
     ["CH_4", "methane", "A gas that makes up a tiny part of the air. It absorbs some of the heat the Earth gives off."],
     ["CHINO", "ceiling at a second location not available", "In METAR remarks, says that a second ceiling sensor, at the runway named, is not working."],
     ["CIP", "Current Icing Product", "A map of where icing is likely now and how severe it is, worked out from satellites, radar, pilot reports and computer models."],
@@ -55,6 +59,7 @@
     ["CLDS", "clouds", "Used in advisories, as in mountains obscured by clouds."],
     ["CLR", "clear", "In a METAR from an automated station, no clouds detected at or below 12,000 feet above the ground. There may be higher ones."],
     ["C-MAN", "Coastal-Marine Automated Network", "Weather stations on lighthouses, piers and offshore platforms."],
+    ["CLR", "clear icing", "In a pilot report of icing, clear ice: glossy, hard to see, and heavier than rime."],
     ["CME", "coronal mass ejection", "A huge burst of charged gas thrown out by the Sun. If it reaches the Earth it can disturb radio, GPS and power systems."],
     ["CMO", "certificate management office", "The FAA office that oversees an airline and approves its programs."],
     ["CONS", "continuous", "Going on without a break, used of turbulence and other conditions."],
@@ -133,6 +138,7 @@
     ["HSH", "high latitudes, southern hemisphere", "In space weather advisories, from 60° to 90° south."],
     ["HVY", "heavy", "The strongest level of precipitation in weather reports."],
     ["HZ", "haze", "In a weather report, fine dry particles in the air that make distant things look dull and faded."],
+    ["IR", "infrared", "Heat given off as light the eye cannot see. Satellites measure it to tell how warm the ground and the tops of clouds are, by day and by night."],
     ["I_2", "iodine", "A substance found in the air in extremely small amounts."],
     ["IATA", "International Air Transport Association", "The airlines’ trade association. It gives airports their three-letter codes."],
     ["IC", "ice crystals", "In present weather, tiny ice crystals that float in very cold air, also called diamond dust."],
@@ -157,6 +163,7 @@
     ["LLWAS", "Low-Level Wind Shear Alert System", "Wind sensors around an airport that warn the tower of wind shear and microbursts."],
     ["LLWS", "low-level wind shear", "A sudden change in wind speed or direction within 2,000 feet of the ground, dangerous during takeoff and landing."],
     ["LN", "line", "Storms arranged in a line."],
+    ["LOC", "location", "In METAR remarks, stands for the place of a second sensor that is not working, such as a runway."],
     ["LRNS", "long-range navigation systems", "Equipment such as GPS that finds the aircraft’s position far from ground stations."],
     ["LTD", "limited", "In a terminal forecast, says that changes will be made only for certain things."],
     ["LTG", "lightning", "In METAR remarks, followed by how often, what type and where."],
@@ -199,6 +206,7 @@
     ["NTDA", "NEXRAD Turbulence Detection Algorithm", "A computer program that finds turbulence inside storms from weather radar."],
     ["NWP", "numerical weather prediction", "Forecasting by computer models that calculate how the atmosphere will change."],
     ["NXT", "next", "Used in advisories, as in NXT ADVISORY, the time of the next one."],
+    ["OBS", "observed", "In warnings and reports, seen or measured, not forecast."],
     ["O_2", "oxygen", "The gas we need to breathe. It makes up about 21 percent of the air."],
     ["O_3", "ozone", "A form of oxygen. High up it shields the Earth from the Sun’s ultraviolet light."],
     ["OBSC", "obscured", "Hidden by cloud, haze or something else."],
@@ -228,6 +236,7 @@
     ["RPLC", "replaces", "In space weather advisories, NR RPLC gives the number of the earlier advisory this one replaces."],
     ["RTMA", "Real-Time Mesoscale Analysis", "A computer estimate of present temperature, wind and pressure between weather stations. It can stand in for an airport’s missing temperature or altimeter setting."],
     ["RVRNO", "runway visual range not available", "In METAR remarks, says that the airport should report runway visual range but cannot now."],
+    ["SA", "sand", "In METARs and forecasts, sand in the air."],
     ["SAB", "Satellite Analysis Branch", "The NOAA office that studies satellite pictures around the clock, for volcanic ash among other things."],
     ["SAS", "Safety Assurance System", "The FAA’s system for overseeing airlines and other certificate holders. An airline’s STOP airports are recorded in it."],
     ["SATCOM", "satellite communications", "Voice and data radio sent by way of satellites."],
@@ -268,6 +277,7 @@
     ["SWX", "space weather", "Disturbances from the Sun that can affect radio, satellite navigation and radiation on board."],
     ["SWXC", "space weather advisory center", "The center that issued a space weather advisory."],
     ["TB", "turbulence", "In a pilot report, the field for turbulence."],
+    ["TC", "tropical cyclone", "A storm that forms over warm tropical water and turns around a center of low pressure: a tropical depression, a tropical storm or a hurricane."],
     ["TCA", "tropical cyclone advisory", "A message for airlines and forecasters that gives where a tropical cyclone is, how strong it is and where it is going."],
     ["TCAC", "Tropical Cyclone Advisory Center", "A center that warns international aviation about tropical cyclones in its part of the world."],
     ["TDZ", "touchdown zone", "The first 3,000 feet of a runway from the landing end, where the aircraft should touch down."],
@@ -320,6 +330,8 @@
     ["WMO", "World Meteorological Organization", "The United Nations agency that agrees on how countries observe and exchange the weather."],
     ["WND", "wind", "The movement of air over the ground."],
     ["WPC", "Weather Prediction Center", "The National Weather Service center that draws the national surface analysis and forecast charts."],
+    ["WS", "SIGMET", "The code that identifies a SIGMET that is not about thunderstorms."],
+    ["WS", "wind shear", "In a terminal forecast, a change of wind within 2,000 feet of the ground, away from thunderstorms. The figures after it give the height, and the wind there."],
     ["WSHFT", "wind shift", "In METAR remarks, a change of at least 45° in the wind’s direction in less than 15 minutes, followed by when it began."],
     ["WTSPT", "waterspout", "A tornado or weaker whirlwind over water."],
     ["WW", "severe weather watch", "Says that severe thunderstorms or tornadoes are possible in an area over the next hours."],
@@ -330,9 +342,23 @@
     ["YYGG", "day and hour", "In a terminal forecast, the day of the month and the hour in UTC, two digits each."]
   ],
   "contexts": {
+    "AC": {
+      "Convective Outlook": "[Cc]onvective [Oo]utlook"
+    },
+    "AWW": {
+      "Airport Weather Warning": "‹AWW› for their",
+      "Alert Severe Weather Watch Bulletin": "‹AWW›, the SAW"
+    },
+    "CLR": {
+      "clear icing": "RIME"
+    },
     "IC": {
       "in-cloud lightning": "In-Cloud|[Ll]ightning"
     }
+  },
+  "notDefinitions": {
+    "about": "“Volcanic ash (VC)” in chapter 24 is the FAA’s misprint for VA; VC is “in the vicinity” in the rest of it.",
+    "VC": "volcanic ash"
   },
   "ignore": {
     "patterns": [

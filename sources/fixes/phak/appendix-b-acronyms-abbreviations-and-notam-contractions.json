@@ -1,0 +1,32 @@
+[
+  {
+    "why": "a lowercase l printed for a capital I",
+    "find": "**AlP**",
+    "replace": "**AIP**"
+  },
+  {
+    "why": "a lowercase l printed for a capital I",
+    "find": "aeronautical lnformation",
+    "replace": "aeronautical information"
+  },
+  {
+    "why": "a lowercase l printed for a capital I",
+    "find": "**AlT**",
+    "replace": "**AIT**"
+  },
+  {
+    "why": "a lowercase l printed for the figure 1, as ALSF2 under it shows",
+    "find": "**ALSFl**",
+    "replace": "**ALSF1**"
+  },
+  {
+    "why": "a lowercase l printed for a capital I",
+    "find": "**AWlS**",
+    "replace": "**AWIS**"
+  },
+  {
+    "why": "a lowercase l printed for a capital I",
+    "find": "Hazardous lnflight",
+    "replace": "Hazardous Inflight"
+  }
+]

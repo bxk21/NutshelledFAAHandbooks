@@ -145,19 +145,7 @@ A surface chart (also called surface map or sea level pressure chart) is an anal
 
 Figure 25-7 is one example of several surface analysis products available on the WPC’s website.
 
-<figure id="figure-25-7">
-<p><a href="/figures/awh/25-analysis/figure-25-7.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-7.webp" alt="Figure 25-7. Example of a Surface Chart with Surface Observations" width="529" height="381" loading="lazy" decoding="async"></a><br><strong>Figure 25-7.</strong> <em>Example of a Surface Chart with Surface Observations</em></p>
-</figure>
-
 Some of the WPC’s surface analysis charts are combined with radar or satellite imagery (see Figure 25-8 and Figure 25-9) as well as having different background features (e.g., terrain).
-
-<figure id="figure-25-8">
-<p><a href="/figures/awh/25-analysis/figure-25-8.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-8.webp" alt="Figure 25-8. Surface Analysis with Radar Composite Example" width="608" height="431" loading="lazy" decoding="async"></a><br><strong>Figure 25-8.</strong> <em>Surface Analysis with Radar Composite Example</em></p>
-</figure>
-
-<figure id="figure-25-9">
-<p><a href="/figures/awh/25-analysis/figure-25-9.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-9.webp" alt="Figure 25-9. Surface Analysis with Satellite Composite Example" width="608" height="429" loading="lazy" decoding="async"></a><br><strong>Figure 25-9.</strong> <em>Surface Analysis with Satellite Composite Example</em></p>
-</figure>
 
 #### 25.2.3.1 Issuance
 
@@ -172,6 +160,18 @@ Figure 25-6 shows analysis symbols used on NWS surface analysis charts.
 </figure>
 
 #### 25.2.3.3 Examples
+
+<figure id="figure-25-7">
+<p><a href="/figures/awh/25-analysis/figure-25-7.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-7.webp" alt="Figure 25-7. Example of a Surface Chart with Surface Observations" width="529" height="381" loading="lazy" decoding="async"></a><br><strong>Figure 25-7.</strong> <em>Example of a Surface Chart with Surface Observations</em></p>
+</figure>
+
+<figure id="figure-25-8">
+<p><a href="/figures/awh/25-analysis/figure-25-8.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-8.webp" alt="Figure 25-8. Surface Analysis with Radar Composite Example" width="608" height="431" loading="lazy" decoding="async"></a><br><strong>Figure 25-8.</strong> <em>Surface Analysis with Radar Composite Example</em></p>
+</figure>
+
+<figure id="figure-25-9">
+<p><a href="/figures/awh/25-analysis/figure-25-9.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-9.webp" alt="Figure 25-9. Surface Analysis with Satellite Composite Example" width="608" height="429" loading="lazy" decoding="async"></a><br><strong>Figure 25-9.</strong> <em>Surface Analysis with Satellite Composite Example</em></p>
+</figure>
 
 #### 25.2.3.4 Station Plot Models
 
@@ -417,15 +417,15 @@ The skew-T diagram provided on the NWS NCO “Model Analyses and Guidance” web
 
 Two examples are provided below: a multiple freezing level example (see Figure 25-23) and a cloud top example (see Figure 25-24).
 
-<figure id="figure-25-23">
-<p><a href="/figures/awh/25-analysis/figure-25-23.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-23.webp" alt="Figure 25-23. Skew-T Diagram—Multiple Freezing Level Example. Note how the temperature profile (bold red line) crosses the 0-degree temperature line (also known as an isotherm) five times (near 900 mb, 860 mb, 775 mb, 725 mb, and 675 mb)." width="662" height="300" loading="lazy" decoding="async"></a><br><strong>Figure 25-23.</strong> <em>Skew-T Diagram—Multiple Freezing Level Example. Note how the temperature profile (bold red line) crosses the 0-degree temperature line (also known as an isotherm) five times (near 900 mb, 860 mb, 775 mb, 725 mb, and 675 mb).</em></p>
-</figure>
-
 <figure id="figure-25-24">
 <p><a href="/figures/awh/25-analysis/figure-25-24.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-24.webp" alt="Figure 25-24. Skew-T Diagram—Cloud Top Example. At about 950 mb, the temperature profile (bold red line) and dewpoint profile (bold green line) almost touch each other. This is the profile of a cloud top. The temperature and dewpoint quickly diverge, representing a change from the cool, moist air (and associated stratus cloud) to the dry and warmer air (cloud free) above." width="662" height="215" loading="lazy" decoding="async"></a><br><strong>Figure 25-24.</strong> <em>Skew-T Diagram—Cloud Top Example. At about 950 mb, the temperature profile (bold red line) and dewpoint profile (bold green line) almost touch each other. This is the profile of a cloud top. The temperature and dewpoint quickly diverge, representing a change from the cool, moist air (and associated stratus cloud) to the dry and warmer air (cloud free) above.</em></p>
 </figure>
 
 ##### 25.3.2.3.1 Multiple Freezing Level Example
+
+<figure id="figure-25-23">
+<p><a href="/figures/awh/25-analysis/figure-25-23.webp" class="figure-zoom"><img src="/figures/awh/25-analysis/figure-25-23.webp" alt="Figure 25-23. Skew-T Diagram—Multiple Freezing Level Example. Note how the temperature profile (bold red line) crosses the 0-degree temperature line (also known as an isotherm) five times (near 900 mb, 860 mb, 775 mb, 725 mb, and 675 mb)." width="662" height="300" loading="lazy" decoding="async"></a><br><strong>Figure 25-23.</strong> <em>Skew-T Diagram—Multiple Freezing Level Example. Note how the temperature profile (bold red line) crosses the 0-degree temperature line (also known as an isotherm) five times (near 900 mb, 860 mb, 775 mb, 725 mb, and 675 mb).</em></p>
+</figure>
 
 ##### 25.3.2.3.2 Cloud Top Example
 

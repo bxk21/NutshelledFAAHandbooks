@@ -3,6 +3,7 @@
   "entries": [
     ["A&P", "airframe and powerplant", "The FAA mechanic certificate ratings for working on an aircraft's structure (airframe) and its engine and propeller (powerplant)."],
     ["AC", "advisory circular", "An FAA publication that explains one acceptable way to meet a regulation. It is guidance, not a rule in itself."],
+    ["AC", "Aeronautical Center", "The FAA’s center in Oklahoma City, which keeps the registry of aircraft and pilots. Its forms are numbered AC."],
     ["AC", "alternating current", "Electric current that reverses direction many times a second. Alternators produce it, and it is converted to direct current to charge the battery."],
     ["ACARS", "Aircraft Communications Addressing and Reporting System", "A digital link that sends short messages between an airliner and its ground stations."],
     ["ACR", "Airman Certification Representative", "A person authorized by the FAA to process applications for pilot certificates."],
@@ -296,8 +297,10 @@
   },
   "contexts": {
     "about": "Where an acronym has two meanings and the chapter spells out the other one, or none: the meaning, and a pattern (case matters) for the 80 characters around it, with the acronym in ‹›.",
+    "AC": { "Aeronautical Center": "‹AC›\\)? Form", "advisory circular": "‹AC› \\d" },
     "LOC": { "localizer": "GPS|VOR|glideslope|autopilot|approach" }
   },
+  "notDefinitions": { "TAS": "traveling at 120 knots" },
   "misprints": { "V_N0": "NO" },
   "ignore": {
     "about": "Capitals that are not acronyms to explain: identifiers, state codes, model numbers and instrument markings. Patterns are regular expressions matched against the whole token.",

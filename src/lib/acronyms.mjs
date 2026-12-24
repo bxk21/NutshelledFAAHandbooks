@@ -74,7 +74,7 @@ const singular = (w) => w.replace(/(?<=[a-z]{3})s$/, '');
 /** Key under which two spellings of one expansion are the same meaning. */
 export const expansionKey = (text) => words(text.toLowerCase().replace(/[-–]/g, ' ')).filter((w) => !['of', 'the', 'and', 'for', 'to', 'in'].includes(w)).map(singular).join(' ');
 
-const plain = (md) => md.replace(/<sub>.*?<\/sub>/g, '').replace(/<[^>]+>/g, '').replace(/[*]+/g, '').replace(/\\(.)/g, '$1');
+const plain = (md) => md.replace(/<br>/g, ' ').replace(/<sub>.*?<\/sub>/g, '').replace(/<[^>]+>/g, '').replace(/[*]+/g, '').replace(/\\(.)/g, '$1');
 
 /**
  * Prose paragraphs of a converted part, each with the headings it sits under.

@@ -4,7 +4,8 @@
 // appear on it without anyone editing a list.
 //   node scripts/build-acronyms.mjs           write the pages
 //   node scripts/build-acronyms.mjs --check   also exit 1 when a chapter uses an acronym nothing explains,
-//                                             or sources/glossary-links/ names a term the glossary lacks
+//                                             opens another meaning than the one it spells out, or
+//                                             sources/glossary-links/ names a term the glossary lacks
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadReferences } from '../src/lib/references.mjs';
 
@@ -45,14 +46,16 @@ for (const [id, book] of Object.entries(handbooks)) {
   writeFileSync(new URL(`src/content/handbooks/${id}/acronyms.md`, root), lines.join('\n'));
 
   const unknown = refs.unexplained();
-  missing += unknown.length + refs.unknownTerms.length;
+  const wrong = refs.otherMeanings();
+  missing += unknown.length + wrong.length + refs.unknownTerms.length;
   for (const t of refs.unknownTerms) console.log(`  sources/glossary-links/${id}.json names "${t}", which is not in the glossary`);
   console.log(`acronyms: ${id}: ${page.own.length} explained here, ${page.glossary.length} by the glossary, ${unknown.length} unexplained`);
   const spelledOnly = refs.autoAcronyms().map((a) => `${a.abbr} = ${a.expansion}`);
   if (spelledOnly.length) console.log(`  spelled out by the text but not explained: ${spelledOnly.join('; ')}`);
+  for (const w of wrong) console.log(`  opens another meaning: ${w.abbr} (${w.slug}) is spelled out as "${w.expansion}" and opens "${w.opens}"`);
   for (const u of unknown) console.log(`  unexplained: ${u.abbr} ×${u.count} (${u.slug}) …${u.context}…`);
 }
 if (process.argv.includes('--check') && missing) {
-  console.error('Add each acronym to "entries" or "ignore" in sources/acronyms/, and correct each term.');
+  console.error('Add each acronym to "entries", "ignore" or "notDefinitions" in sources/acronyms/, and correct each term.');
   process.exit(1);
 }

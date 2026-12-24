@@ -33,6 +33,8 @@ The workflow opens an issue titled "Handbook update needs attention", or adds to
 | words, headings or figures fell by more than a fifth | compare with the PDF; a real cut can be accepted |
 | a chapter or appendix is no longer listed | decide whether to remove it; the site keeps it until then |
 | an acronym nothing explains | an entry in `sources/acronyms/` (the update itself still goes out) |
+| an acronym opens another meaning than the text spells out | the same, or `notDefinitions` there |
+| a page of the PDF is in no chapter | `tools/update/split-book.mjs`, if the page belongs on the site |
 | the FAA's page could not be read | `tools/update/faa-page.mjs` |
 
 ## Doing it by hand

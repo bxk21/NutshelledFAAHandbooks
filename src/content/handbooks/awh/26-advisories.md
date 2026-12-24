@@ -445,7 +445,7 @@ AIRMETs are issued following the schedule listed in Table 26-4. AIRMETs are issu
 | Product Type | Issuance Time | Issuance Frequency |
 | --- | --- | --- |
 | **AIRMETs over the CONUS** | 0245, 0845, 1445, 2045 UTC | Every 6 hours |
-| **AIRMETs over Alaska** | 0115, 1315, 2115 UTC (Standard Time) 0415, 1215, 2015 UTC (Daylight Saving Time) | Every 8 hours |
+| **AIRMETs over Alaska** | 0115, 1315, 2115 UTC (Standard Time)<br>0415, 1215, 2015 UTC (Daylight Saving Time) | Every 8 hours |
 | **AIRMETs over Hawaii** | 0400, 1000, 1600, 2200 UTC | Every 6 hours |
 
 AIRMETs are valid for six hours except for those in Alaska, which are valid for eight hours. The valid period of an AIRMET message cannot exceed the valid time of the AIRMET bulletin. However, note that each AIRMET contains remarks concerning the continuance of the phenomenon during the six hours following the AIRMET ending time. Also, AIRMET bulletins can contain a separate outlook when conditions meeting AIRMET criteria are expected to occur during the six-hour period (eight-hour for Alaska) after the valid time of the AIRMET bulletin.
@@ -482,9 +482,8 @@ MTS OBSC BY CLDS/ISOL PCPN. NC.
 CNTRL SE AK JC
 MTS OCNL OBSC IN CLDS. NC.
 .
-SRN SE AK JD</pre>
-
-<pre class="coded">PAWG-PAKT LN W OCNL CIGS BLW 010/VIS BLW 3SM BR. IMPR.
+SRN SE AK JD
+PAWG-PAKT LN W OCNL CIGS BLW 010/VIS BLW 3SM BR. IMPR.
 .
 SRN SE AK JD
 MTS OCNL OBSC IN CLDS. NC.
@@ -799,15 +798,15 @@ The Space Weather Advisory is not a replacement for the SWPC’s other products 
 
 | Format | Explanation | Examples |
 | --- | --- | --- |
-| Communication header | Product’s coded identification for the issuing centers. KWNP is the SWPC, LFPW and YMMC are the ACFJ, EFKL and EGRR are the PECASUS, and ZBBB and UUAG are the CRC.<br>FNXX01 is for GNSS, FNXX02 is for HF COM, FNXX03 is for Radiation, and FNXX04 is for SATCOM. | `FNXX01 KWNP FNXX01 LFPW FNXX01 YMMC FNXX01 EFKL FNXX02 EGRR FNXX03 UUAG FNXX04 ZBBB` |
+| Communication header | Product’s coded identification for the issuing centers. KWNP is the SWPC, LFPW and YMMC are the ACFJ, EFKL and EGRR are the PECASUS, and ZBBB and UUAG are the CRC.<br>FNXX01 is for GNSS, FNXX02 is for HF COM, FNXX03 is for Radiation, and FNXX04 is for SATCOM. | `FNXX01 KWNP`<br>`FNXX01 LFPW`<br>`FNXX01 YMMC`<br>`FNXX01 EFKL`<br>`FNXX02 EGRR`<br>`FNXX03 UUAG`<br>`FNXX04 ZBBB` |
 | SWX ADVISORY | Space Weather (SWX) Advisory. | `SWX ADVISORY` |
-| STATUS: | Status indicator (optional) for test or exercise. | `TEST EXER` |
+| STATUS: | Status indicator (optional) for test or exercise. | `TEST`<br>`EXER` |
 | DTG: | Date and time of origin, in YYYYMMDD/HHMMZ. | `20190418/0100Z` |
-| SWXC: | Name of the Space Weather Advisory Center (SWXC). | `ACFJ PECASUS SWPC CRC` |
+| SWXC: | Name of the Space Weather Advisory Center (SWXC). | `ACFJ`<br>`PECASUS`<br>`SWPC`<br>`CRC` |
 | ADVISORY NR: | Advisory number (NR). | `2019/9` |
 | NR RPLC: | Advisory number being replaced by this advisory (optional). | `2019/8` |
-| SWX EFFECT: | Space weather effect. | `HF COM MOD HF COM SEV SATCOM MOD SATCOM SEV GNSS MOD GNSS SEV RADIATION MOD RADIATION SEV` |
-| OBS (or FCST) SWX: | Observed (OBS) or expected (FCST) space weather effect date/time, location, and altitudes (altitudes are only used in the radiation advisory). | `18/0100Z EQN W18000-W12000 18/0100Z HNH HSH E180-W180 ABV FL370 18/0100Z DAYLIGHT SIDE 18/0100Z NO SWX EXP` |
+| SWX EFFECT: | Space weather effect. | `HF COM MOD`<br>`HF COM SEV`<br>`SATCOM MOD`<br>`SATCOM SEV`<br>`GNSS MOD`<br>`GNSS SEV`<br>`RADIATION MOD`<br>`RADIATION SEV` |
+| OBS (or FCST) SWX: | Observed (OBS) or expected (FCST) space weather effect date/time, location, and altitudes (altitudes are only used in the radiation advisory). | `18/0100Z EQN W18000-W12000 18/0100Z HNH HSH E180-W180 ABV FL370`<br>`18/0100Z DAYLIGHT SIDE`<br>`18/0100Z NO SWX EXP` |
 | FCST SWX +6 HR: | 6-hour forecast. Date/time, location, and altitudes. | Same as above |
 | FCST SWX +12 HR: | 12-hour forecast. Date/time, location, and altitudes. | Same as above |
 | FCST SWX +18 HR: | 18-hour forecast. Date/time, location, and altitudes. | Same as above |

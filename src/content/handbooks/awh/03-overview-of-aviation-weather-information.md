@@ -412,7 +412,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | CWA | T, G | Active area of thunderstorms. Issued as a supplement to a Convective SIGMET or when Convective SIGMET criteria have not been met. |
 | AWW | T | Intended for ground operations at select airports. Criteria may vary depending on user needs. For example, it can be issued for cloud to ground lightning within 5 miles of the airport. |
 | **Forecasts** |   |   |
-| TAF | T, G | Thunderstorm included using various descriptors. For example: - TS: thunderstorm without precipitation (means dry thunderstorms). - TSRA: thunderstorm with precipitation (in this case, rain). - VCTS: thunderstorms in the vicinity (i.e., within 5–10 SM of the center of the airport). |
+| TAF | T, G | Thunderstorm included using various descriptors. For example:<br>- TS: thunderstorm without precipitation (means dry thunderstorms).<br>- TSRA: thunderstorm with precipitation (in this case, rain).<br>- VCTS: thunderstorms in the vicinity (i.e., within 5–10 SM of the center of the airport). |
 | Aviation Surface Forecast | G | Derived from the GFA and includes forecasts of areas of thunderstorms at specified valid times. |
 | Alaska Area Forecast | T | A description of significant clouds and weather including thunderstorms and CB clouds. |
 | Hawaii Area Forecast | T | A description of significant clouds and weather including thunderstorms and CB clouds. |
@@ -572,7 +572,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | **Advisories** |   |   |
 | AIRMET | T, G | Issued when weather phenomena such as fog/mist occurs or is expected to occur that could restrict visibility (less than 3 SM). |
 | **Forecasts** |   |   |
-| TAF | T, G | A visibility threshold must be met for fog to be included in the TAF (visibility of less than 5/8 SM). The fog code is “FG,” with the following additional terms: - Freezing fog (FZFG). - Shallow fog (MIFG). - Patchy Fog (BCFG). - Partial Fog (PRFG). - Fog in the vicinity (VCFG). Vicinity (VC) is defined as the area 5 to 10 SM from the center of the airport. - BR is included for visibilities from 5/8 to 6 SM. |
+| TAF | T, G | A visibility threshold must be met for fog to be included in the TAF (visibility of less than 5/8 SM). The fog code is “FG,” with the following additional terms:<br>- Freezing fog (FZFG).<br>- Shallow fog (MIFG).<br>- Patchy Fog (BCFG).<br>- Partial Fog (PRFG).<br>- Fog in the vicinity (VCFG). Vicinity (VC) is defined as the area 5 to 10 SM from the center of the airport.<br>- BR is included for visibilities from 5/8 to 6 SM. |
 | Aviation Surface Forecast | G | Derived from NOAA’s GFA and includes forecasts of areas of thunderstorms at specified valid times includes obscurations such as fog/mist. |
 | Alaska Area Forecast | T | Visibilities of 6 SM or less and obstruction(s) to visibility are included. |
 | Hawaii Area Forecast | T | Visibilities of 6 SM or less with obstruction(s) to visibility are included. |
@@ -595,7 +595,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | **Observations** |   |   |
 | PIREP/AIREP | T, G, V | Icing intensity, type, and altitude reported. Noted as an Urgent PIREP or Special AIREP when severe. |
 | **Analysis** |   |   |
-| CIP | G | Computer model’s 0-hour forecast (referred to on the product as an analysis) depicting five icing analysis products: - Icing Probability. - Icing Severity. - Icing Severity – Probability \> 25%. - Icing Severity – Probability \> 50%. - Icing Severity plus SLD. |
+| CIP | G | Computer model’s 0-hour forecast (referred to on the product as an analysis) depicting five icing analysis products:<br>- Icing Probability.<br>- Icing Severity.<br>- Icing Severity – Probability \> 25%.<br>- Icing Severity – Probability \> 50%.<br>- Icing Severity plus SLD. |
 | **Advisories** |   |   |
 | Convective SIGMET | T, G | Possible severe icing is implied within the convective SIGMET area. |
 | SIGMET | T, G | Non-convective SIGMETs are issued for severe icing. |
@@ -607,7 +607,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | Gulf of America and Caribbean Area Forecast | T | A description of moderate or severe icing conditions. |
 | Medium-Level SIGWX | G | Areas moderate or severe icing are depicted. |
 | WAFS | G | Global icing forecasts provided in a grid point format. |
-| FIP | G | Five icing forecast graphics derived from computer model data for the following: - Icing Probability. - Icing Severity. - Icing Severity – Probability \> 25%. - Icing Severity – Probability \> 50%. - Icing Severity plus SLD. |
+| FIP | G | Five icing forecast graphics derived from computer model data for the following:<br>- Icing Probability.<br>- Icing Severity.<br>- Icing Severity – Probability \> 25%.<br>- Icing Severity – Probability \> 50%.<br>- Icing Severity plus SLD. |
 | MIS | T | A discussion of meteorological events (including inflight icing information) causing or expecting to impact the flow of air traffic across an ARTCC. |
 | **Tools** |   |   |
 | GFA Tool | G | Interactive website that includes in-flight icing (PIREPs, FIPs, AIRMETs, SIGMETs, and CWAs). |
@@ -626,7 +626,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | **Analysis** |   |   |
 | Freezing Level Analysis | G | Depicts the height (MSL) of the lowest freezing level. |
 | **Advisories** |   |   |
-| AIRMET | T, G | Contains one or more of the following: - Areas of multiple freezing levels. - Range of freezing levels over the area. - Lowest freezing levels at intervals of 4,000 ft MSL. |
+| AIRMET | T, G | Contains one or more of the following:<br>- Areas of multiple freezing levels.<br>- Range of freezing levels over the area.<br>- Lowest freezing levels at intervals of 4,000 ft MSL. |
 | **Forecasts** |   |   |
 | Alaska Area Forecast | T | A description of significant clouds and weather that includes freezing levels. |
 | Gulf and Caribbean Area Forecast | T | A description of significant clouds and weather that includes freezing levels. |
@@ -658,7 +658,7 @@ The following set of tables identify specific weather elements (e.g., thundersto
 | CWA | T, G | May be issued for moderate or greater turbulence not covered by an existing AIRMET or SIGMET. |
 | **Forecasts** |   |   |
 | TAF | T, G | Low-level mechanical turbulence could be inferred when strong and gusty surface winds are forecast. |
-| Alaska Area Forecast | T | Expected turbulence conditions are included along with the following information: - AIRMET information for turbulence or LLWS. - Turbulence not meeting SIGMET/AIRMET criteria during the six to 12- hour period. - “NIL SIG” is noted if no significant turbulence in forecast. |
+| Alaska Area Forecast | T | Expected turbulence conditions are included along with the following information:<br>- AIRMET information for turbulence or LLWS.<br>- Turbulence not meeting SIGMET/AIRMET criteria during the six to 12- hour period.<br>- “NIL SIG” is noted if no significant turbulence in forecast. |
 | Gulf of America and Caribbean Area Forecast | T | Moderate or greater turbulence is noted at the end of forecast bulletin. |
 | Low-Level SIGWX | G | Moderate or greater turbulence is depicted. |
 | Medium-Level SIGWX | G | Areas of non-convective clouds with moderate or severe turbulence are depicted. |
@@ -998,7 +998,7 @@ MVFR is a Weather Flight Category. While the “R” in the acronym means “rul
 
 *Type: text (T), graphic (G), image (I), voice (V)*
 
-| Temperature Aloft Information Contained In: | Type | Summary Note: Temperatures are in degrees Celsius (°C) |
+| Temperature Aloft Information Contained In: | Type | Summary<br>Note: Temperatures are in degrees Celsius (°C) |
 | --- | --- | --- |
 | **Observations** |   |   |
 | METAR, SPECI (ASOS, AWOS, ATIS) | T, G, V | Surface temperature is included. |

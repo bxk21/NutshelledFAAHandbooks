@@ -12,14 +12,14 @@ The following shorthand system is recommended by the Federal Aviation Administra
 
 The following symbols and contractions represent words and phrases frequently used in clearances. Most are used regularly by ATC personnel. By practicing this shorthand, omitting the parenthetical words, you will be able to copy long clearances as fast as they are read.
 
-Example: CAF <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-12.webp" alt="chart symbol" width="22" height="12"> RH RV V18 ↑40 SQ 0700 DPC 120.4
+Example: CAF <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-12.webp" alt="symbol for Maintain" width="22" height="12"> RH RV V18 ↑40 SQ 0700 DPC 120.4
 
 Cleared as filed, maintain runway heading for radar vector to Victor 18, climb to 4,000, squawk 0700, departure control frequency is 120.4.
 
 | Words and Phrases | Shorthand |
 | --- | --- |
 | Above | ABV |
-| Above (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-1.webp" alt="70" width="15" height="13"> |
+| Above (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-1.webp" alt="symbol for Above (Altitude, Hundreds of Feet): 70" width="15" height="13"> |
 | Adjust speed to 250 knots | 250 K |
 | Advise | ADZ |
 | After (Passing) | \< |
@@ -31,10 +31,10 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Approach | AP |
 | Approach Control | APC |
 | Area Navigation | RNAV |
-| Arriving | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-2.webp" alt="symbol" width="5" height="16"> |
+| Arriving | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-2.webp" alt="symbol for Arriving" width="5" height="16"> |
 | At | @ |
-| At or Above | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-3.webp" alt="symbol" width="16" height="16"> |
-| At or Below | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-4.webp" alt="symbol" width="15" height="17"> |
+| At or Above | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-3.webp" alt="symbol for At or Above" width="16" height="16"> |
+| At or Below | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-4.webp" alt="symbol for At or Below" width="15" height="17"> |
 | (ATC) Advises | CA |
 | (ATC) Clears or Cleared | C |
 | (ATC) Requests | CR |
@@ -42,7 +42,7 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Bearing | BR |
 | Before (Reaching, Passing) | \> |
 | Below | BLO |
-| Below (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-5.webp" alt="70" width="15" height="13"> |
+| Below (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-5.webp" alt="symbol for Below (Altitude, Hundreds of Feet): 70" width="15" height="13"> |
 | Center | CTR |
 | Clearance Void if Not Off By (Time) | v\< |
 | Cleared as Filed | CAF |
@@ -54,17 +54,17 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Cleared to Hold and Instructions Issued | H |
 | Cleared to Land | L |
 | Cleared to the Outer Marker | O |
-| Climb to (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-6.webp" alt="70" width="21" height="17"> |
+| Climb to (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-6.webp" alt="symbol for Climb to (Altitude, Hundreds of Feet): 70" width="21" height="17"> |
 | Contact Approach | CT |
 | Contact (Denver) Approach Control | (den |
 | Contact (Denver) Center | (DEN |
 | Course | CRS |
 | Cross | X |
-| Cruise | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-7.webp" alt="symbol" width="15" height="5"> |
+| Cruise | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-7.webp" alt="symbol for Cruise" width="15" height="5"> |
 | Delay Indefinite | DLI |
-| Depart (Direction, if Specified) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-8.webp" alt="T ( )" width="41" height="13"> |
+| Depart (Direction, if Specified) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-8.webp" alt="symbol for Depart (Direction, if Specified): T ( )" width="41" height="13"> |
 | Departure Control | DPC |
-| Descend To (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-9.webp" alt="70" width="21" height="16"> |
+| Descend To (Altitude, Hundreds of Feet) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-9.webp" alt="symbol for Descend To (Altitude, Hundreds of Feet): 70" width="21" height="16"> |
 | Direct | DR |
 | Direction (Bound) |   |
 | Eastbound | EB |
@@ -73,9 +73,9 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Southbound | SB |
 | Inbound | IB |
 | Outbound | OB |
-| DME Fix (Mile) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-10.webp" alt="symbol" width="21" height="20"> |
+| DME Fix (Mile) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-10.webp" alt="symbol for DME Fix (Mile)" width="21" height="20"> |
 | Each | EA |
-| Enter Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-11.webp" alt="symbol" width="23" height="20"> |
+| Enter Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-340-11.webp" alt="symbol for Enter Control Area" width="23" height="20"> |
 | Estimated Time of Arrival | ETA |
 | Expect | EX |
 | Expect-Further-Clearance | EFC |
@@ -91,25 +91,25 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | GPS Approach | GPS |
 | Heading | HDG |
 | Hold (Direction) | H-W |
-| Holding Pattern | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-1.webp" alt="symbol" width="25" height="12"> |
+| Holding Pattern | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-1.webp" alt="symbol for Holding Pattern" width="25" height="12"> |
 | ILS Approach | ILS |
 | Increase Speed 30 Knots | +30 K |
 | Initial Approach | I |
 | Instrument Departure Procedure | DP |
 | Intersection | XN |
-| Join or Intercept Airway/Jet Route/Track or Course | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-2.webp" alt="symbol" width="9" height="12"> |
-| Left Turn After Takeoff | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-3.webp" alt="symbol" width="9" height="18"> |
+| Join or Intercept Airway/Jet Route/Track or Course | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-2.webp" alt="symbol for Join or Intercept Airway/Jet Route/Track or Course" width="9" height="12"> |
+| Left Turn After Takeoff | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-3.webp" alt="symbol for Left Turn After Takeoff" width="9" height="18"> |
 | Locator Outer Marker | LOM |
 | Magnetic | M |
-| Maintain | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-4.webp" alt="symbol" width="21" height="12"> |
-| Maintain VFR Conditions On Top | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-5.webp" alt="VFR" width="29" height="12"> |
+| Maintain | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-4.webp" alt="symbol for Maintain" width="21" height="12"> |
+| Maintain VFR Conditions On Top | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-5.webp" alt="symbol for Maintain VFR Conditions On Top: VFR" width="29" height="12"> |
 | Middle Compass Locator | ML |
 | Middle Marker | MM |
 | Missed Approach | MA |
 | Nondirectional Beacon Approach | NDB |
-| Out of (Leave) Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-6.webp" alt="symbol" width="25" height="20"> |
+| Out of (Leave) Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-6.webp" alt="symbol for Out of (Leave) Control Area" width="25" height="20"> |
 | Outer Marker | OM |
-| Over (Station) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-7.webp" alt="OKC" width="31" height="13"> |
+| Over (Station) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-7.webp" alt="symbol for Over (Station): OKC" width="31" height="13"> |
 | On Course | OC |
 | Precision Approach Radar | PAR |
 | Procedure Turn | PT |
@@ -128,14 +128,14 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Report Reaching | RR |
 | Report Starting Procedure Turn | RSPT |
 | Reverse Course | RC |
-| Right Turn After Takeoff | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-8.webp" alt="symbol" width="10" height="18"> |
+| Right Turn After Takeoff | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-8.webp" alt="symbol for Right Turn After Takeoff" width="10" height="18"> |
 | Runway Heading | RH |
 | Runway (Number) | RY18 |
 | Squawk | SQ |
 | Standby | STBY |
 | Straight-in Approach | SI |
 | Surveillance Radar Approach | ASR |
-| Takeoff (Direction) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-9.webp" alt="T N" width="37" height="10"> |
+| Takeoff (Direction) | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-9.webp" alt="symbol for Takeoff (Direction): T N" width="37" height="10"> |
 | Tower | Z |
 | Turn Left | TL |
 | Turn Right | TR |
@@ -146,7 +146,7 @@ Cleared as filed, maintain runway heading for radar vector to Victor 18, climb t
 | Via | VIA |
 | Victor (Airway Number) | V14 |
 | Visual Approach | VA |
-| VOR | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-10.webp" alt="symbol" width="22" height="22"> |
+| VOR | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-10.webp" alt="symbol for VOR" width="22" height="22"> |
 | VOR Approach | VR |
-| VORTAC | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-11.webp" alt="symbol" width="22" height="22"> |
-| While in Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-12.webp" alt="symbol" width="23" height="20"> |
+| VORTAC | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-11.webp" alt="symbol for VORTAC" width="22" height="22"> |
+| While in Control Area | <img class="symbol" src="/figures/ifh/appendix-a-clearance-shorthand/symbol-341-12.webp" alt="symbol for While in Control Area" width="23" height="20"> |

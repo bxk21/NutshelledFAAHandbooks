@@ -87,6 +87,11 @@
     ["WGS-84", "World Geodetic System of 1984", "The model of the Earth’s shape that GPS uses for positions and altitudes."],
     ["WW", "severe weather watch", "A bulletin that marks out an area where severe thunderstorms or tornadoes are possible."]
   ],
+  "contexts": {
+    "AC": {
+      "convective outlook": "Severe Weather Outlook"
+    }
+  },
   "misprints": {
     "VSO": "V_S0",
     "VFE": "V_FE"

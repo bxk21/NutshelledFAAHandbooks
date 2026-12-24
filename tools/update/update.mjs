@@ -39,25 +39,28 @@ const PDFS = join(root, 'sources/pdf');
 const downloads = new Map();
 const download = (url) => downloads.get(url) ?? downloads.set(url, fetchFile(url)).get(url);
 
-/** What the FAA publishes for a handbook today. `onePdf`: the text of the link to a book that is a single PDF. */
+/** What the FAA publishes for a handbook today, and what in it needs a person. `onePdf`: the text of the link to a book that is a single PDF. */
 async function published(book) {
+  const problems = [];
   if (!book.onePdf) {
     const { edition, parts } = await currentHandbook(book.page);
-    return { edition, parts: (await Promise.all(parts.map((p) => (p.kind === 'appendices' ? piecesOf(p.pdf, book.parts.filter((o) => o.kind === 'appendix')) : [p])))).flat() };
+    return { edition, parts: (await Promise.all(parts.map((p) => (p.kind === 'appendices' ? piecesOf(p.pdf, book.parts.filter((o) => o.kind === 'appendix'), problems) : [p])))).flat(), problems };
   }
   const { pdf, edition } = bookOnPage((await fetchFile(book.page)).toString('utf8'), book.onePdf);
-  return { edition, parts: await piecesOf(pdf, book.parts) };
+  return { edition, parts: await piecesOf(pdf, book.parts, problems), problems };
 }
 
-/** The parts inside one PDF. `known`: the ones the site has from it. */
-async function piecesOf(pdf, known) {
+/** The parts inside one PDF. `known`: the ones the site has from it. Pages that fit in none are added to `problems`. */
+async function piecesOf(pdf, known, problems) {
   const bytes = await download(pdf);
   // Unchanged, so its parts are where they were.
   if (known.length && known.every((p) => p.sha256 === sha256(bytes))) return known.map((p) => ({ ...p, pdf }));
   await mkdir(PDFS, { recursive: true });
   const file = join(PDFS, basename(new URL(pdf).pathname));
   await writeFile(file, bytes);
-  return (await splitBook(file)).map((p) => ({ ...p, pdf }));
+  const book = await splitBook(file);
+  problems.push(...book.problems);
+  return book.parts.map((p) => ({ ...p, pdf }));
 }
 
 const handbooks = await json(HANDBOOKS);
@@ -139,7 +142,7 @@ for (const [id, book] of Object.entries(handbooks)) {
     continue;
   }
   const { candidates, problems } = planChanges(book, live);
-  attention.push(...problems.map((p) => `${book.shortTitle}: ${p}`));
+  attention.push(...[...live.problems, ...problems].map((p) => `${book.shortTitle}: ${p}`));
   if (live.edition && live.edition !== book.edition) console.log(`${id}: edition ${book.edition} → ${live.edition}`);
 
   editions[id] = live.edition;

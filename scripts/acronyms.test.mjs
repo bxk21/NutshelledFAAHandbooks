@@ -33,3 +33,10 @@ test('an acronym the text spells out gets an entry even when nobody wrote one', 
   const refs = buildReferences({ handbook: 'x', parts: [{ slug: 'a', chapter: 1, title: 'A', markdown: '## Introduction\n\nThe new landing guidance unit (LGU) helps.\n' }] });
   assert.deepEqual(refs.acronymPage().own.map((a) => a.heading), ['LGU (landing guidance unit)']);
 });
+
+test('an acronym that opens something else than the text spells out is reported', () => {
+  const read = (more) => buildReferences({ handbook: 'x', parts: [{ slug: 'a', chapter: 1, title: 'A', markdown: '## Introduction\n\nIt shows infrared (IR) light and pilot weather reports (PIREP).\n' }],
+    acronyms: { entries: [['IR', 'IFR military training route', 'A route.', true], ['PIREP', 'pilot report', 'A report.', true]], ...more } }).otherMeanings();
+  assert.deepEqual(read(), [{ abbr: 'IR', slug: 'a', expansion: 'infrared', opens: 'IFR military training route' }]);
+  assert.deepEqual(read({ notDefinitions: { IR: 'infrared' } }), []);
+});

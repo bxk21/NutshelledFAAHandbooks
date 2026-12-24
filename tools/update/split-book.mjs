@@ -2,7 +2,8 @@
 // opens with a title page set in Agency FB: "Chapter 6, Section I", then the
 // title in large type and sometimes a subtitle. The page labels ("6-12", "G-4")
 // say where the glossary is and where the last chapter ends. A book without
-// labels is split by what is printed at the foot of its pages.
+// labels is split by what is printed at the foot of its pages. A page with text
+// that ends up in no part is reported, so nothing is left off the site unseen.
 import { openPdf, readPage } from '../convert/pdf-layout.mjs';
 
 const ROMAN = { I: 1, II: 2, III: 3 };
@@ -25,18 +26,63 @@ export function partsFrom(openings, labels) {
   });
 }
 
-/** The parts of a book whose every page says at its foot "Chapter 16, Mountain Weather 16-4". Exported for the tests. */
-export function partsFromFooters(footers) {
+/**
+ * The parts of a book whose every page says at its foot "Chapter 16, Mountain Weather 16-4". Exported for the tests.
+ * `pages`: for each page its running text, and whether it opens with a title.
+ * @returns {{ parts: object[], problems: string[] }}
+ */
+export function partsFromFooters(footers, pages = []) {
   const parts = [];
+  const problems = [];
+  let loose = []; // pages with text and no chapter, since the last page that had one
+  const report = () => {
+    // What comes before the first chapter is the preface and the contents.
+    if (parts.length) problems.push(...loose.map((n) => `page ${n} of the PDF is in no chapter and is not on the site: “${pages[n - 1].text.trim().slice(0, 60)}…”`));
+    loose = [];
+  };
   for (const [i, footer] of footers.entries()) {
     const [, word, at, title] = footer.match(/^(Chapter|Appendix) (\d+|[A-Z]), (.+?) (?:\d+|[A-Z])-\d+$/) ?? [];
-    if (!word) continue; // the cover of a part
+    if (!word) {
+      if (pages[i]?.text.trim() && !FORM.test(pages[i].text)) loose.push(i + 1);
+      continue;
+    }
     const part = word === 'Chapter' ? { kind: 'chapter', chapter: Number(at) } : { kind: 'appendix', appendix: at };
-    const last = parts.at(-1);
-    if (last?.kind === part.kind && last.chapter === part.chapter && last.appendix === part.appendix) last.pages[1] = i + 1;
-    else parts.push({ ...part, title, pages: [i + 1, i + 1] });
+    const same = (p) => p.kind === part.kind && p.chapter === part.chapter && p.appendix === part.appendix;
+    if (parts.length && same(parts.at(-1))) {
+      parts.at(-1).pages[1] = i + 1;
+      loose = [];
+    } else if (parts.some(same)) {
+      problems.push(`page ${i + 1} of the PDF says “${footer}”, but ${word.toLowerCase()} ${at} ended before it.`);
+    } else {
+      // The title page of "Part 3" may introduce the chapters after it: it goes with the first of them.
+      const introduced = loose.at(-1) === i && pages[i - 1].title;
+      if (introduced) loose.pop();
+      report();
+      parts.push({ ...part, title, pages: [introduced ? i : i + 1, i + 1] });
+    }
   }
-  return parts;
+  report();
+  return { parts, problems };
+}
+
+/** The numbered pages of a book with page labels that no part holds, the index ("I-4") aside. Exported for the tests. */
+export function pagesOutside(parts, labels) {
+  const out = labels.filter((label, i) => /^(\d+|[A-HJ-Z])-\d+$/.test(label) && !parts.some((p) => i + 1 >= p.pages[0] && i + 1 <= p.pages[1]));
+  return out.length ? [`pages ${out.join(', ')} of the PDF are in no chapter and are not on the site.`] : [];
+}
+
+const FORM = /^\s*Aviation Weather Handbook Feedback Form/; // the last page, to be mailed
+
+/** The running text of each page, and whether the page opens with a title. */
+async function textOf(doc) {
+  const pages = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const { items } = await (await doc.getPage(n)).getTextContent();
+    const size = (t) => Math.hypot(t.transform[2], t.transform[3]);
+    const above = items.filter((t) => t.str !== undefined && t.transform[5] >= 50);
+    pages.push({ title: above.some((t) => t.str.trim() && size(t) >= 28), text: above.filter((t) => size(t) < 28).map((t) => t.str + (t.hasEOL ? ' ' : '')).join('').replace(/\s+/g, ' ') });
+  }
+  return pages;
 }
 
 async function footersOf(doc) {
@@ -50,13 +96,13 @@ async function footersOf(doc) {
   return footers;
 }
 
+/** @returns {Promise<{ parts: object[], problems: string[] }>} */
 export async function splitBook(file) {
   const doc = await openPdf(file);
   let labels = await doc.getPageLabels();
   if (!labels) {
     const footers = await footersOf(doc);
-    const parts = partsFromFooters(footers);
-    if (parts.length) return parts;
+    if (partsFromFooters(footers).parts.length) return partsFromFooters(footers, await textOf(doc));
     // The PHAK's appendices print only the page number: "A-1".
     if (!footers.some((f) => /^[A-Z]-1$/.test(f))) throw new Error('the PDF has no page labels or footers to split it by');
     labels = footers;
@@ -75,5 +121,6 @@ export async function splitBook(file) {
     else if (appendix) openings.push({ page: n, appendix, title: title === `Appendix ${appendix}` ? text(false) : title });
     else if (title === 'Glossary') openings.push({ page: n });
   }
-  return partsFrom(openings, labels);
+  const parts = partsFrom(openings, labels);
+  return { parts, problems: pagesOutside(parts, labels) };
 }

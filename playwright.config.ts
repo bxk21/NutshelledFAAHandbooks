@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
+  expect: { timeout: 15_000 }, // the search index can take a while to load on a busy machine
   reporter: [['list']],
   use: { baseURL: 'http://localhost:4329' },
   webServer: {

@@ -201,3 +201,9 @@ function footnotes(runs) {
   }
   return out;
 }
+
+/** Whether line `l` of code goes on with the report the line `prev` belongs to: just under it, or at the top of the next page. */
+export function sameReport(prev, l) {
+  if (!prev) return false;
+  return prev.page === l.page && prev.col === l.col ? prev.y - l.y < 30 : prev.page === l.page - 1;
+}

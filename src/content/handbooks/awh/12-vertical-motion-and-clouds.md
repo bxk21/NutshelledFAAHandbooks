@@ -52,7 +52,7 @@ At 5,000 ft, both the temperature and dewpoint of the air parcel are 6°C, indic
 
 | Parcel | Unsaturated: Temperature Change | Unsaturated: Dewpoint Change | Unsaturated: Relative Humidity | Saturated: Temperature Change | Saturated: Dewpoint Change | Saturated: Relative Humidity |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Ascending (rising)** | -3°C/1,000 ft | -0.5°C/1,000 ft | Increases | -1.2°C to -3°C/1,000 ft | Identical to temperature change | 100% |
+| **Ascending (rising)** | -3°C/1,000 ft | -0.5°C/1,000 ft | Increases | -1.2°C to<br>-3°C/1,000 ft | Identical to temperature change | 100% |
 | **Descending (subsiding)** | +3°C/1,000 ft | +0.5°C/1,000 ft | Decreases |   |   |   |
 
 ## 12.4 Common Sources of Vertical Motion

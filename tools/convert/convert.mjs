@@ -11,15 +11,16 @@ import { basename, join } from 'node:path';
 import { createCanvas } from '@napi-rs/canvas';
 import sharp from 'sharp';
 import { rightColumn } from './columns.mjs';
+import { aloneUnderHeading } from './figures.mjs';
 import { joinHyphens, joinWords } from './hyphens.mjs';
 import { LEADER, LIST_MARKER, listRow } from './lists.mjs';
-import { escapeMd } from './markdown.mjs';
+import { closeUp, escapeMd } from './markdown.mjs';
 import { gapsInLine, openPdf, readPage } from './pdf-layout.mjs';
 import { normalize } from '../../src/lib/nutshell-match.mjs';
 import { LABEL, isWordList } from '../../src/lib/parts.mjs';
 import { PROFILES } from './profiles.mjs';
-import { fullGrid, joinGrids, tableMarkdown } from './tables.mjs';
-import { readWordPage } from './word-page.mjs';
+import { endsEarly, fullGrid, joinGrids, tableMarkdown } from './tables.mjs';
+import { readWordPage, sameReport } from './word-page.mjs';
 
 const CREDIT_RE = /©|copyright|courtesy|photo(graph)? by|image by|source:/i;
 const RENDER_SCALE = 3; // 216 dpi: enough to pinch-zoom figure labels on a phone
@@ -141,7 +142,7 @@ columnWidth = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
 const blocks = buildBlocks(items);
 vocabulary = new Set(blocks.filter((b) => b.segments).flatMap((b) => blockText(b).toLowerCase().match(/[a-z]+/g) ?? []));
 const placed = placeFigures(blocks);
-const converted = joinHyphens(part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed));
+const converted = closeUp(joinHyphens(part.kind === 'glossary' ? glossaryMarkdown(placed) : chapterMarkdown(placed)));
 // Every letter of the running text must reach the page, whatever became of its
 // layout, except the "a." of a lettered list, which the page numbers itself.
 const markers = blocks.filter((b) => b.type === 'item' && /^[a-z]/.test(b.marker)).length;
@@ -456,7 +457,8 @@ async function leaderSymbols(symbols, page, n, text, boxes, height, split) {
     if (dots < 0) return null;
     const run = l.runs[dots];
     const tail = run.str.match(/(?:\.\s?){5,}(.*)$/)[1].trim(); // "T" in "...... T→( )"
-    return { y: l.y, run, tail, runs: l.runs.slice(dots + 1), end: run.x + run.w - tail.length * run.size * 0.65 };
+    const phrase = [...l.runs.slice(0, dots).map((r) => r.str), run.str.slice(0, run.str.search(/(\.\s?){5,}/))].join('').replace(/\s+/g, ' ').trim();
+    return { y: l.y, run, tail, phrase, runs: l.runs.slice(dots + 1), end: run.x + run.w - tail.length * run.size * 0.65 };
   })).filter(Boolean);
   // Each drawing belongs to the line its middle is nearest to.
   const drawings = [];
@@ -479,8 +481,9 @@ async function leaderSymbols(symbols, page, n, text, boxes, height, split) {
     const file = `symbol-${n}-${symbols.length + 1}.webp`;
     const fig = { box: { x0: Math.max(l.end + 0.5, box.x0 - 1), y0: box.y0 - 1, x1: box.x1 + 1, y1: box.y1 + 1 } };
     const size = await renderFigure(page, fig, height, join(figDir, file));
-    const alt = [l.tail, ...l.runs.map((r) => r.str.trim())].join(' ').trim();
-    symbols.push({ box: fig.box, x: l.end, y: l.y, w: fig.box.x1 - l.end, size: 10, font: '', str: '', role: { type: 'body', style: 'html' }, html: `<img class="symbol" src="/figures/${handbookId}/${slug}/${file}" alt="${escapeHtml(alt || 'symbol')}" width="${size.width}" height="${size.height}">` });
+    // What it means tells the arrows apart for someone who cannot see them; the letters in it follow.
+    const alt = [`symbol for ${l.phrase}`, [l.tail, ...l.runs.map((r) => r.str.trim())].join(' ').trim()].filter(Boolean).join(': ');
+    symbols.push({ box: fig.box, x: l.end, y: l.y, w: fig.box.x1 - l.end, size: 10, font: '', str: '', role: { type: 'body', style: 'html' }, html: `<img class="symbol" src="/figures/${handbookId}/${slug}/${file}" alt="${escapeHtml(alt)}" width="${size.width}" height="${size.height}">` });
     review.symbols.push(`p${n}: ${file}, at the end of a dotted line`);
   }
 }
@@ -669,7 +672,7 @@ function buildBlocks(flowItems) {
     } else if (profile.word && isCodeLine(l)) {
       if (l.tabular) review.tableRows.splice(review.tableRows.indexOf(rowText(l)), 1);
       const row = { x: l.x0, segments: l.segments, runs: l.runs };
-      if (last?.type === 'code' && blocks.at(-1) === last && sameColumn && gap < 30) last.lines.push(...(gap > 17 ? [null] : []), row);
+      if (last?.type === 'code' && blocks.at(-1) === last && sameReport(prev, l)) last.lines.push(...(gap > 17 ? [null] : []), row);
       else blocks.push({ type: 'code', lines: [row], segments: [] });
     } else if (profile.word && l.tabular && /^code/.test(l.segments[0].style)) {
       // "05008KT    Wind 50° at 8 kt": a code and what it means.
@@ -806,7 +809,7 @@ async function readTable(page, t, boxes, height, n) {
       for (const [i, l] of lines.entries()) {
         const item = LIST_MARKER.test(l.segments[0].text.trim()) && l.segments.length > 1;
         const gap = i ? lines[i - 1].y - l.y : 0;
-        if (!i || item || gap > l.runs[0].size * 1.45) paras.push({ segments: [...l.segments] });
+        if (!i || item || gap > l.runs[0].size * 1.45 || endsEarly(lines[i - 1], l, t.xs[c.col], t.xs[c.col + c.span])) paras.push({ segments: [...l.segments] });
         else appendLine(paras.at(-1), l.segments);
       }
       const picture = await cellPicture(page, t, row, c, boxes, height, n);
@@ -843,15 +846,15 @@ function placeFigures(blocks) {
     // "Figure 4-3", or one of a list: "Figures 10-6, 10-7, and 10-8".
     const ref = new RegExp(`Figures? (?:${LABEL}(?:,? and |, |–| through | to ))*${fig.figure.number}(?![\\d-])`);
     const at = !fig.figure.number ? -1 : out.findIndex((b) => (b.type === 'para' || b.type === 'item') && ref.test(blockText(b)));
-    if (at >= 0) {
+    if (at >= 0 && !aloneUnderHeading(blocks, fig)) {
       // After any figure already placed here, so 10-6 comes before 10-7.
       const order = (b) => parseInt(b.figure.number?.split('-')[1] ?? 0, 10);
       let to = at + 1;
       while (out[to]?.type === 'figure' && order(out[to]) < order(fig)) to++;
       out.splice(to, 0, fig);
     } else {
-      // Unreferenced: keep its layout position, after the block that preceded it.
-      if (fig.figure.number) review.unreferenced.push(fig.figure.number);
+      // Keep its layout position, after the block that preceded it.
+      if (fig.figure.number && at < 0) review.unreferenced.push(fig.figure.number);
       const before = blocks.slice(0, blocks.indexOf(fig)).reverse().find((b) => out.includes(b));
       out.splice(before ? out.indexOf(before) + 1 : 0, 0, fig);
     }

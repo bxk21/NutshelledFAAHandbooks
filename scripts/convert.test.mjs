@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rightColumn } from '../tools/convert/columns.mjs';
+import { aloneUnderHeading } from '../tools/convert/figures.mjs';
 import { joinHyphens, joinWords } from '../tools/convert/hyphens.mjs';
 import { listRow } from '../tools/convert/lists.mjs';
-import { escapeMd } from '../tools/convert/markdown.mjs';
+import { closeUp, escapeMd } from '../tools/convert/markdown.mjs';
 import { gapsInLine, joinFractions } from '../tools/convert/pdf-layout.mjs';
 
 const line = (x, y, w, str = 'words', type = 'body') => ({ x, y, w, size: 10, str, role: { type } });
@@ -83,4 +84,19 @@ test('an abbreviation and its meaning, set apart, make a row, and a second line 
   assert.equal(listRow(listLine('body', [180, 'and more']), undefined, { x: 180 }, true).more[0].text, 'and more');
   assert.equal(listRow(listLine('body', [72, 'A paragraph.']), undefined, { x: 180 }, true), null);
   assert.equal(listRow(listLine('body', [72, '•'], [120, 'An item']), undefined, null, true), null);
+});
+
+test('a gap a change of font leaves before a comma or in a possessive is closed', () => {
+  assert.equal(closeUp('Earth ’ s gravity, *Reflectivity* , Base'), 'Earth’s gravity, *Reflectivity*, Base');
+  assert.equal(closeUp('<pre>A , B</pre> `C , D`'), '<pre>A , B</pre> `C , D`');
+});
+
+test('a figure that is all its heading has stays under it', () => {
+  const [figure, para, table] = ['figure', 'para', 'table'].map((type) => ({ type }));
+  const heading = (level) => ({ type: 'heading', level });
+  assert.equal(aloneUnderHeading([para, heading(5), figure, heading(5)], figure), true);
+  assert.equal(aloneUnderHeading([para, heading(5), figure], figure), true);
+  assert.equal(aloneUnderHeading([heading(4), figure, heading(5)], figure), false, 'it has sections');
+  assert.equal(aloneUnderHeading([heading(4), figure, table], figure), false);
+  assert.equal(aloneUnderHeading([heading(4), para, figure, heading(4)], figure), false);
 });

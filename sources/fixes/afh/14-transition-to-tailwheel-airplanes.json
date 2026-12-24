@@ -1,0 +1,7 @@
+[
+  {
+    "why": "one word, broken over two lines",
+    "find": "is a side-slip or",
+    "replace": "is a sideslip or"
+  }
+]

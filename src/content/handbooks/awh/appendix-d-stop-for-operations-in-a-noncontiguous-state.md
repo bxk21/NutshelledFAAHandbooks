@@ -36,23 +36,23 @@ Table D-1 lists weather products that supplement NWS or EWINS TAFs.
 
 | Weather Product |   | Location in Handbook (Section) | Website |
 | --- | --- | --- | --- |
-| AIRMET | AIRMET | 26.3 | https://www.weather.gov/aawu/airmets https://www.weather.gov/aawu |
-| Alaska Aviation Guidance (AAG) | Alaska Aviation Guidance (AAG) | 27.16.1 | https://www.weather.gov/arh/aag |
+| AIRMET |   | 26.3 | https://www.weather.gov/aawu/airmets https://www.weather.gov/aawu |
+| Alaska Aviation Guidance (AAG) |   | 27.16.1 | https://www.weather.gov/arh/aag |
 | Alaska Graphical Forecasts | AAWU Flying Weather | 27.7.1 | https://www.weather.gov/aawu/#map |
 | Alaska Graphical Forecasts | Alaska Surface Forecast | 27.7.2 | https://www.weather.gov/aawu/#map |
 | Alaska Graphical Forecasts | Alaska Icing Forecast | 27.7.3 | https://www.weather.gov/aawu/#map |
 | Alaska Graphical Forecasts | Alaska Turbulence Forecast | 27.7.4 | https://www.weather.gov/aawu/#map |
 | Alaska Graphical Forecasts | Alaska Convective Outlook | 27.7.5 | https://www.weather.gov/aawu/#map |
-| Alaska Significant Weather Forecasts | Alaska Significant Weather Forecasts | 27.9.4 | https://www.weather.gov/aawu/4panelsigwx |
-| Area Forecast (FA)<sup>1</sup> | Area Forecast (FA)<sup>1</sup> | 27.6 | https://www.weather.gov/aawu/areaforecasts |
-| Center Weather Advisory (CWA) | Center Weather Advisory (CWA) | 26.4 | https://aviationweather.gov/gfa/#cwa |
-| FAA Aviation Weather Cameras | FAA Aviation Weather Cameras | 24.9 | https://weathercams.faa.gov |
-| Graphical Forecasts for Aviation (GFA) | Graphical Forecasts for Aviation (GFA) | 28.2 | https://aviationweather.gov/gfa |
-| Localized Aviation Model-Output Statistic (MOS) Product (LAMP) | Localized Aviation Model-Output Statistic (MOS) Product (LAMP) | 27.16 | https://vlab.noaa.gov/web/mdl/lamp |
-| Pilot Weather Reports (PIREP) | Pilot Weather Reports (PIREP) | 24.5.1 | https://aviationweather.gov/data/pirep |
-| Real-Time Mesoscale Analysis (RTMA) | Real-Time Mesoscale Analysis (RTMA) | 25.7 | https://nomads.ncep.noaa.gov/pub/data/nccf/com/rtma/prod/airport_temps |
-| Runway Visual Range (RVR) | Runway Visual Range (RVR) | 24.4.3.7 | https://rvr.data.faa.gov/cgi-bin/rvr-status.pl is the status monitor site |
-| SIGMET | SIGMET | 26.2 | https://www.weather.gov/aawu/sigmets https://aviationweather.gov/gfa/#sigmet |
+| Alaska Significant Weather Forecasts |   | 27.9.4 | https://www.weather.gov/aawu/4panelsigwx |
+| Area Forecast (FA)<sup>1</sup> |   | 27.6 | https://www.weather.gov/aawu/areaforecasts |
+| Center Weather Advisory (CWA) |   | 26.4 | https://aviationweather.gov/gfa/#cwa |
+| FAA Aviation Weather Cameras |   | 24.9 | https://weathercams.faa.gov |
+| Graphical Forecasts for Aviation (GFA) |   | 28.2 | https://aviationweather.gov/gfa |
+| Localized Aviation Model-Output Statistic (MOS) Product (LAMP) |   | 27.16 | https://vlab.noaa.gov/web/mdl/lamp |
+| Pilot Weather Reports (PIREP) |   | 24.5.1 | https://aviationweather.gov/data/pirep |
+| Real-Time Mesoscale Analysis (RTMA) |   | 25.7 | https://nomads.ncep.noaa.gov/pub/data/nccf/com/rtma/prod/airport_temps |
+| Runway Visual Range (RVR) |   | 24.4.3.7 | https://rvr.data.faa.gov/cgi-bin/rvr-status.pl is the status monitor site |
+| SIGMET |   | 26.2 | https://www.weather.gov/aawu/sigmets https://aviationweather.gov/gfa/#sigmet |
 | Surface Observations<sup>2</sup> | METAR | 24.4.1 | https://www.weather.gov/aawu/obs https://www.weather.gov/aawu |
 | Surface Observations<sup>2</sup> | SPECI | 24.4.2 | https://www.weather.gov/aawu/obs https://www.weather.gov/aawu |
 | Surface Observations<sup>2</sup> | ASOS | 24.3.1 | https://www.weather.gov/aawu/obs https://www.weather.gov/aawu |

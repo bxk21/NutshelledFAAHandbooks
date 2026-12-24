@@ -20,12 +20,13 @@ Glossary and acronym entries link the terms they use, and end with "Read more": 
 
 ## Adding one
 
-`npm run check:acronyms` lists acronyms nothing explains. Add each to `sources/acronyms/<handbook>.json`:
+`npm run check:acronyms` lists acronyms nothing explains, and those that open something else than what the text spells out beside them, such as "infrared (IR)" opening another handbook's military training route. Add each to `sources/acronyms/<handbook>.json`:
 
 - `entries`: `[acronym, what it stands for, one or two sentences]`. For two meanings, add two entries, the usual one first. Write a subscript with an underscore: `V_NE`.
 - `contexts`: for an acronym the numbered rules above get wrong in places. `"LOC": { "localizer": "GPS|VOR" }` opens the localizer entry where the 80 characters on either side fit the pattern. Case matters, and the acronym itself is in `‹›`.
 - an entry with an empty explanation opens the glossary entry of that name.
 - `ignore`: place names, form numbers, chart codes and other capitals that are not acronyms.
+- `notDefinitions`: bracketed letters the check takes for an abbreviation of the words before them, and that are not: `"TAS": "traveling at 120 knots"`.
 - `glossary.notAbbreviations`: glossary headings whose parenthesis is not an abbreviation of the term.
 - `misprints`: subscripts the FAA misprinted (V<sub>N0</sub> for V<sub>NO</sub>), or set as plain capitals (VSO for V<sub>S0</sub>).
 - `extends`: another handbook whose entries and `ignore` list apply too. Only the entries this handbook's chapters use are repeated on its acronym page.

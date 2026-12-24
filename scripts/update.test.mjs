@@ -44,6 +44,9 @@ test('a conversion is refused when a figure, text or symbol goes missing', () =>
   assert.equal(regressions({ ...good, captionsWithoutArt: ['5-1'] }, good).length, 1);
   assert.equal(regressions({ ...good, emptyCaptions: ['8-3'] }, good).length, 1);
   assert.equal(regressions({ ...good, slivers: ['10-1'] }, good).length, 1);
+  assert.equal(regressions({ ...good, lostNotes: ['3'] }, good).length, 1);
+  assert.equal(regressions({ ...good, figureNumberGaps: ['3-4'] }, good).length, 1);
+  assert.equal(regressions({ ...good, tableRows: ['Gas 21 percent'] }, good).length, 1);
   assert.equal(regressions({ ...good, words: 500 }, good).length, 1);
   assert.equal(regressions({ ...good, leftoverRuns: 30 }, good).length, 1);
   assert.equal(regressions({ ...good, garbledFormulas: ['x = = 2'] }, good).length, 1);

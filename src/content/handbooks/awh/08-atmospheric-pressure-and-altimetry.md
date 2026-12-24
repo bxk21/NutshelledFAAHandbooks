@@ -25,7 +25,7 @@ Since molecules move in all directions, they even exert air pressure upwards as 
 Atmospheric pressure is the force per unit area exerted by the weight of the atmosphere. Since air is not solid, it cannot be weighed with conventional scales. Yet, three centuries ago, Evangelista Torricelli proved he could weigh the atmosphere by balancing it against a column of mercury. He actually measured pressure, converting it directly to weight.
 
 <figure id="figure-8-1">
-<p><a href="/figures/awh/08-atmospheric-pressure-and-altimetry/figure-8-1.webp" class="figure-zoom"><img src="/figures/awh/08-atmospheric-pressure-and-altimetry/figure-8-1.webp" alt="Figure 8-1. Air Has Weight. Air is composed of matter and thus, has weight due to the pull of Earth ’ s gravity." width="338" height="342" loading="lazy" decoding="async"></a><br><strong>Figure 8-1.</strong> <em>Air Has Weight. Air is composed of matter and thus, has weight due to the pull of Earth ’ s gravity.</em></p>
+<p><a href="/figures/awh/08-atmospheric-pressure-and-altimetry/figure-8-1.webp" class="figure-zoom"><img src="/figures/awh/08-atmospheric-pressure-and-altimetry/figure-8-1.webp" alt="Figure 8-1. Air Has Weight. Air is composed of matter and thus, has weight due to the pull of Earth’s gravity." width="338" height="342" loading="lazy" decoding="async"></a><br><strong>Figure 8-1.</strong> <em>Air Has Weight. Air is composed of matter and thus, has weight due to the pull of Earth’s gravity.</em></p>
 </figure>
 
 ### 8.2.1 Barometer
