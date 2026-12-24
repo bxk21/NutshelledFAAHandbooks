@@ -91,6 +91,7 @@ test('a book without page labels is split by its footers', () => {
   assert.deepEqual(partsFromFooters(['', 'Chapter 4, The Earth’s Atmosphere 4-1', 'Chapter 4, The Earth’s Atmosphere 4-2', '', 'Chapter 5, Heat and Temperature 5-1', 'Appendix A, Cloud Types A-1']), [
     { kind: 'chapter', chapter: 4, title: 'The Earth’s Atmosphere', pages: [2, 3] },
     { kind: 'chapter', chapter: 5, title: 'Heat and Temperature', pages: [5, 5] },
+    { kind: 'appendix', appendix: 'A', title: 'Cloud Types', pages: [6, 6] },
   ]);
 });
 

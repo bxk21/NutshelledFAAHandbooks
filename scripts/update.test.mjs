@@ -9,8 +9,8 @@ import { partsFrom } from '../tools/update/split-book.mjs';
 const PAGE = 'https://www.faa.gov/handbooks/phak';
 
 test('reads the parts, the edition and the PDF off the FAA’s pages', () => {
-  const html = '<h1>FAA-H-8083-25D</h1><a href="/handbooks/phak/ch-1">Chapter 1: Introduction To Flying</a><a href="/handbooks/phak/gl">Glossary</a><a href="/other">Chapter 9: Not This Book</a>';
-  assert.deepEqual(partsOnPage(html, PAGE).map((p) => [p.kind, p.chapter, p.title]), [['chapter', 1, 'Introduction To Flying'], ['glossary', undefined, 'Glossary']]);
+  const html = '<h1>FAA-H-8083-25D</h1><a href="/handbooks/phak/ch-1">Chapter 1: Introduction To Flying</a><a href="/handbooks/phak/gl">Glossary</a><a href="/handbooks/phak/app">Appendices</a><a href="/other">Chapter 9: Not This Book</a>';
+  assert.deepEqual(partsOnPage(html, PAGE).map((p) => [p.kind, p.chapter, p.title]), [['chapter', 1, 'Introduction To Flying'], ['glossary', undefined, 'Glossary'], ['appendices', undefined, 'Appendices']]);
   assert.equal(editionOnPage(html), 'FAA-H-8083-25D');
   assert.equal(pdfOnPage('<a href="/f/ch1.pdf">x</a>', PAGE), 'https://www.faa.gov/f/ch1.pdf');
   assert.throws(() => pdfOnPage('<a href="/a.pdf"></a><a href="/b.pdf"></a>', PAGE), /links 2 PDFs/);
@@ -30,7 +30,7 @@ test('a retitled chapter keeps its address, a new one gets its own, a missing on
   const live = { edition: 'X', parts: [{ kind: 'chapter', chapter: 1, title: 'Introduction', pdf: 'a' }, { kind: 'chapter', chapter: 3, title: 'Pilot’s New Things', pdf: 'b' }] };
   const { candidates, problems } = planChanges(book, live);
   assert.deepEqual(candidates.map((c) => c.slug), ['01-intro', '03-pilots-new-things']);
-  assert.deepEqual(problems, ['Old is no longer listed on the FAA\'s page; it is still on the site.']);
+  assert.deepEqual(problems, ['Chapter 2: Old is no longer listed on the FAA\'s page; it is still on the site.']);
 });
 
 const good = { words: 1000, headings: 10, figures: 5, captionsWithoutArt: [], emptyCaptions: [], figureNumberGaps: [], leftoverRuns: 1, unknownFonts: [], garbledFormulas: [], tableRows: [] };
@@ -83,6 +83,23 @@ test('a one-PDF handbook divides at its chapter openings, and a divided chapter 
   assert.deepEqual(planChanges(book, { edition: 'X', parts: parts.slice(1, 3) }).candidates.map((c) => [c.slug, c.pages]), [['02-one', [4, 5]], ['02-two', [6, 7]]]);
 });
 
+test('appendices are split by their letters, and matched by them with the ones on the site', () => {
+  // The PDF holds the appendices alone, or they stand between the last chapter and the glossary.
+  const labels = ['9-1', 'A-1', 'A-2', '', 'B-1', 'G-1'];
+  const parts = partsFrom([{ page: 1, chapter: 9, title: 'Last' }, { page: 2, appendix: 'A', title: 'Clearance Shorthand' }, { page: 5, appendix: 'B', title: 'Lesson Guide' }, { page: 6 }], labels);
+  assert.deepEqual(parts.map((p) => [p.kind, p.appendix, p.pages]), [['chapter', undefined, [1, 1]], ['appendix', 'A', [2, 3]], ['appendix', 'B', [5, 5]], ['glossary', undefined, [6, 6]]]);
+  const book = { parts: [{ slug: 'appendix-b-old-name', kind: 'appendix', appendix: 'B', title: 'Old Name' }, { slug: 'appendix-c-gone', kind: 'appendix', appendix: 'C', title: 'Gone' }] };
+  const { candidates, problems } = planChanges(book, { edition: 'X', parts: parts.slice(1, 3) });
+  assert.deepEqual(candidates.map((c) => [c.slug, c.appendix]), [['appendix-a-clearance-shorthand', 'A'], ['appendix-b-old-name', 'B']]);
+  assert.deepEqual(problems, ['Appendix C: Gone is no longer listed on the FAA\'s page; it is still on the site.']);
+});
+
+test('an appendix that is one chart passes without words or headings, once accepted', () => {
+  const chart = { ...good, words: 0, headings: 0, figures: 1 };
+  assert.equal(regressions(chart, undefined).length, 2);
+  assert.deepEqual(regressions(chart, chart), []);
+});
+
 test('a one-PDF handbook is found by the text of its link', () => {
   const html = '<a href="/f/FAA-H-8083-15B.pdf">Instrument Flying Handbook</a><a href="/f/errata.pdf">Errata</a>';
   const { pdf, edition } = bookOnPage(html, 'Instrument Flying Handbook');
@@ -107,9 +124,13 @@ test('one part the site fails with does not hold back the others', async () => {
 });
 
 test('new parts go into handbooks.json in reading order, without touching the original', () => {
-  const books = { h: { edition: 'A', parts: [{ slug: '01-a', chapter: 1, sha256: 'old' }, { slug: 'glossary' }] } };
-  const after = withParts(books, [{ id: 'h', part: { slug: '02-b', chapter: 2 }, edition: 'B' }, { id: 'h', part: { slug: '01-a', chapter: 1, sha256: 'new' }, edition: 'B' }]);
-  assert.deepEqual(after.h.parts.map((p) => p.slug), ['01-a', '02-b', 'glossary']);
+  const books = { h: { edition: 'A', parts: [{ slug: '01-a', kind: 'chapter', chapter: 1, sha256: 'old' }, { slug: 'glossary', kind: 'glossary' }] } };
+  const add = (part) => ({ id: 'h', part, edition: 'B' });
+  const after = withParts(books, [
+    add({ slug: 'appendix-b', kind: 'appendix', appendix: 'B' }), add({ slug: 'appendix-a', kind: 'appendix', appendix: 'A' }),
+    add({ slug: '02-b', kind: 'chapter', chapter: 2 }), add({ slug: '01-a', kind: 'chapter', chapter: 1, sha256: 'new' }),
+  ]);
+  assert.deepEqual(after.h.parts.map((p) => p.slug), ['01-a', '02-b', 'appendix-a', 'appendix-b', 'glossary']);
   assert.deepEqual([after.h.parts[0].sha256, after.h.edition, books.h.parts[0].sha256, books.h.edition], ['new', 'B', 'old', 'A']);
 });
 

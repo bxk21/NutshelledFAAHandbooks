@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseHTML } from 'linkedom';
-import { figureHash, normalize, resolveHash, sectionHash } from '../src/lib/nutshell-match.mjs';
+import { figureHash, normalize, resolveHash, sectionHash, tableHash } from '../src/lib/nutshell-match.mjs';
 import { checkLink, duplicateHeadings } from './check-headings.mjs';
 import { buildReferences } from '../src/lib/references.mjs';
 import rehypeFaaLinks from '../src/lib/rehype-faa-links.mjs';
@@ -149,6 +149,37 @@ test('a chapter or figure of another FAA document does not open this handbook’
   )), []);
   // The document named in the sentence before is not the one meant.
   assert.equal(transform(page('Read the AIM. Then see Figure 4-2.')).length, 1);
+});
+
+test('appendices, and what is numbered with their letters, open', () => {
+  const table = '**Table C-1.** *Kinds of sign*';
+  const refs = buildReferences({
+    handbook: 'phak', glossary: GLOSSARY,
+    acronyms: ACRONYMS,
+    parts: [
+      ...PARTS,
+      { slug: 'appendix-a', kind: 'appendix', appendix: 'A', title: 'Clearance Shorthand', markdown: 'Any shorthand will do.\n\n| Phrase | Shorthand |\n| --- | --- |\n| Above | ABV |\n' },
+      { slug: 'appendix-b', kind: 'appendix', appendix: 'B', title: 'Acronyms and Abbreviations', markdown: '- **XYZ**—nothing\n' },
+      { slug: 'appendix-c', kind: 'appendix', appendix: 'C', title: 'Airport Signs', markdown: `## C.1 Signs\n\nThey tell.\n\n${table}\n\n| A | B |\n| --- | --- |\n| x | y |\n\n${figure('C-2', 'A sign.')}\n` },
+    ],
+  });
+  const open = (words, slug = '04-principles-of-flight') => {
+    const tree = page(words);
+    rehypeFaaLinks({ references: refs })(tree, { path: `src/content/handbooks/phak/${slug}.md` });
+    return links(tree);
+  };
+  assert.deepEqual(open('See Appendix C of this publication, or Appendix A, Clearance Shorthand, for more.'), [
+    [`/phak/appendix-c${sectionHash('C.1 Signs')}`, ':Appendix C'],
+    [`/phak/appendix-a${sectionHash('Appendix A: Clearance Shorthand')}`, ':Appendix A, Clearance Shorthand'],
+  ]);
+  assert.deepEqual(open('See Figure C-2, Table C-1 and Section C.1.'), [
+    [`/phak/appendix-c${figureHash('C-2', 'A sign.')}`, ':Figure C-2'],
+    [`/phak/appendix-c${tableHash('Table C-1. Kinds of sign', 2)}`, ':Table C-1'],
+    [`/phak/appendix-c${sectionHash('C.1 Signs')}`, ':Section C.1'],
+  ]);
+  assert.deepEqual(open('See Appendix A to part 91, Appendix D, and Appendix C, Other Things.'), []);
+  assert.deepEqual(open('Lift and drag.', 'appendix-b'), [], 'a list of abbreviations explains itself');
+  assert.deepEqual(refs.unexplained(), [], 'so does a table of shorthand');
 });
 
 test('a term with a rule links only where the rule lets it, or where the rule says', () => {

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import handbooks from '../../../sources/handbooks.json';
+import { partName } from '../../lib/parts.mjs';
 
 export async function getStaticPaths() {
   const entries = await getCollection('handbooks');
@@ -14,8 +15,11 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const book = handbooks[entry.data.handbook as keyof typeof handbooks];
-const letters = entry.data.kind === 'chapter' ? [] : headings.filter((h) => h.depth === 2);
-const heading = entry.data.kind !== 'chapter' ? `${book.shortTitle} ${entry.data.title}` : `Chapter ${entry.data.chapter}: ${entry.data.title}`;
+// The glossary, the acronyms and an appendix that lists abbreviations go from A to Z.
+const tops = headings.filter((h) => h.depth === 2);
+const isList = ['glossary', 'acronyms'].includes(entry.data.kind);
+const letters = isList || (tops.length > 5 && tops.every((h) => /^[A-Z]$/.test(h.text))) ? tops : [];
+const heading = isList ? `${book.shortTitle} ${entry.data.title}` : partName(entry.data);
 ---
 <Base title={heading} description={`${book.title}, ${entry.data.edition}`} handbook={entry.data.handbook}>
   <article data-pagefind-body data-pagefind-filter={`handbook:${book.shortTitle}`}>

@@ -17,7 +17,8 @@ export function partsOnPage(html, pageUrl) {
     const chapter = text.match(/^Chapter (\d+):?\s*(.+)$/i);
     const part = chapter
       ? { kind: 'chapter', chapter: Number(chapter[1]), title: chapter[2] }
-      : /^Glossary$/i.test(text) ? { kind: 'glossary', title: 'Glossary' } : null;
+      : /^Glossary$/i.test(text) ? { kind: 'glossary', title: 'Glossary' }
+        : /^Appendices$/i.test(text) ? { kind: 'appendices', title: 'Appendices' } : null; // one PDF; update.mjs splits it
     if (!part || parts.some((p) => p.kind === part.kind && p.chapter === part.chapter)) continue;
     parts.push({ ...part, page: new URL(href, SITE).href });
   }

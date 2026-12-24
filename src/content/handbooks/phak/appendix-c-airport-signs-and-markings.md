@@ -1,0 +1,21 @@
+---
+title: "Airport Signs and Markings"
+handbook: phak
+appendix: C
+kind: appendix
+edition: FAA-H-8083-25C
+source: https://www.faa.gov/sites/faa.gov/files/20_phak_appendices.pdf
+pages: "C-1 to C-4"
+---
+
+<figure id="figure-C-1" data-figure-words="Airport Signs Type Sign Action Purpose Runway Safety Area Boundary Taxiway/Runway Hold Position Identifies exit Holding for RWY TWY Runway/Runway Intersection ILS Critical intersecting runways LAHSO operations Approach Taxiway Direction APCH Defines and designation the from Entry Outbound Destination paved areas where aircraft directions takeoff prohibited Inbound Location which located MIL arriving Ending Marker Indicates does not continue Distance Remaining Array Provides length conjunction with foot increments multiple taxiways" data-pagefind-index-attrs="data-figure-words">
+<p><a href="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-1.webp" class="figure-zoom"><img src="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-1.webp" alt="Figure C-1. Samples and explanations of standard airport signs." width="725" height="436" loading="lazy" decoding="async"></a><br><strong>Figure C-1.</strong> <em>Samples and explanations of standard airport signs.</em></p>
+</figure>
+
+<figure id="figure-C-2" data-figure-words="APCH ILS" data-pagefind-index-attrs="data-figure-words">
+<p><a href="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-2.webp" class="figure-zoom"><img src="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-2.webp" alt="Figure C-2. A sample runway with various possible markings and signs." width="836" height="756" loading="lazy" decoding="async"></a><br><strong>Figure C-2.</strong> <em>A sample runway with various possible markings and signs.</em><br><a href="/figures/phak/appendix-c-airport-signs-and-markings/box-23-1.webp" class="figure-zoom"><img src="/figures/phak/appendix-c-airport-signs-and-markings/box-23-1.webp" alt="1 Taxiway location sign 2 Runway holding position sign at takeoff end 2a Runway holding position sign at other than takeoff end 15 3 Runway holding position marking 3a Holding position marking for runway approach area 33-15 4 Elevated runway guard lights 5 Surface painted runway hold position sign Enhanced centerline marking (located 150' prior to 6 runway hold position marking) 7 Holding position sign for a runway approach area 33-15 Runway safety area boundary sign (located on the 8 backside of holding position sign) 9 Taxiway direction sign 10 Surface painted destination sign 11 Holding position sign for ILS critical area 12 Surface painted ILS critical area boundary marking ILS critical area boundary sign (located on backside of 13 ILS hold sign) 14 Blast pad Runway holding position sign and marking for Land and 15 Hold Short Operations (LAHSO) 16 16 Runway hold position sign for intersecting runways A2 1 17 Outbound destination sign 1 15-33 A2 15-33 15-33 4 2a A A 1 9 18-36 2a 6 6 4 4 3 9 6 3 A2 2a 36-18 1 A 1 A" data-pagefind-index-attrs="alt" width="834" height="756" loading="lazy" decoding="async"></a></p>
+</figure>
+
+<figure id="figure-C-3" data-figure-words="Airport Markings Type Marking Action Purpose Holding Position Denotes entrance runway from NON-USEABLE taxiway approach hold LAHSO ILS Critical Area Boundary protected for signal Taxiway/Taxiway Taxi direction location apron where aircraft short another Edge Solid Double Yellow Lines Defines usable full strength Adjoining Non-Movement pavement NOT intended use Delineates movement under control ATC Surface Painted USEABLE Enhanced Centerline Provides visual cue help identify These are installed feet prior the designation/direction intersecting Dashed Identifies which such along ramp located" data-pagefind-index-attrs="data-figure-words">
+<p><a href="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-3.webp" class="figure-zoom"><img src="/figures/phak/appendix-c-airport-signs-and-markings/figure-C-3.webp" alt="Figure C-3. Samples and explanations of standard airport markings." width="725" height="560" loading="lazy" decoding="async"></a><br><strong>Figure C-3.</strong> <em>Samples and explanations of standard airport markings.</em></p>
+</figure>

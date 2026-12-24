@@ -1,0 +1,7 @@
+[
+  {
+    "why": "a list set as bare lines, whose first entry takes two",
+    "find": "Title 14 of the Code of Federal Regulations (14 CFR) parts 61, 71, 91, 95, and 97 *Instrument Flying Handbook* Practical test standards Administrative requirements Equipment requirements Applicant’s requirements",
+    "replace": "- Title 14 of the Code of Federal Regulations (14 CFR) parts 61, 71, 91, 95, and 97\n- *Instrument Flying Handbook*\n- Practical test standards\n- Administrative requirements\n- Equipment requirements\n- Applicant’s requirements"
+  }
+]

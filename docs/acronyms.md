@@ -1,6 +1,6 @@
 # Acronyms and links between entries
 
-Every acronym in the chapters opens its explanation the first time each second-level section uses it. `src/lib/acronyms.mjs` finds them and `src/lib/references.mjs` decides what each one means:
+Every acronym in the chapters and appendices opens its explanation the first time each second-level section uses it. `src/lib/acronyms.mjs` finds them and `src/lib/references.mjs` decides what each one means:
 
 1. the meaning whose pattern under `contexts` fits the words around it;
 2. otherwise the meaning this chapter spells out ("glideslope (GS)" in chapter 14, "groundspeed (GS)" in chapter 16);
@@ -12,11 +12,11 @@ Every acronym in the chapters opens its explanation the first time each second-l
 
 If the glossary defines that meaning, the link opens the glossary. If not, it opens the handbook's acronym page, which `scripts/build-acronyms.mjs` generates before every build. The explanations on that page are this site's words, not the FAA's, and the page says so.
 
-Sample weather reports and other coded lines are left alone, as is anything set as code.
+Sample weather reports and other coded lines are left alone, as is anything set as code. So are the appendices that list abbreviations, and the table of clearance shorthand in the IFH: each entry explains itself, and its letters often mean something else in the chapters.
 
 ## Where an entry leads
 
-Glossary and acronym entries link the terms they use, and end with "Read more": up to three chapter sections, chosen by a heading that names the term, then by how often the section uses it. A word used in many sections gets only the ones that name it. Figures and chapters named in the text open too, in any chapter.
+Glossary and acronym entries link the terms they use, and end with "Read more": up to three chapter sections, chosen by a heading that names the term, then by how often the section uses it. A word used in many sections gets only the ones that name it. Figures, chapters and appendices named in the text open too, in any chapter.
 
 ## Adding one
 

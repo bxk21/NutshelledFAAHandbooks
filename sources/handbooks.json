@@ -161,6 +161,45 @@
         "retrieved": "2026-12-22"
       },
       {
+        "slug": "appendix-a-performance-data-for-cessna-model-172r-and-challenger-605",
+        "kind": "appendix",
+        "appendix": "A",
+        "title": "Performance Data for Cessna Model 172R and Challenger 605",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/20_phak_appendices.pdf",
+        "pages": [
+          1,
+          8
+        ],
+        "sha256": "115d5d22b72572c5ac488e838fd1c8d5e94dca13ee5db60665a5c35cf9f717fe",
+        "retrieved": "2026-12-23"
+      },
+      {
+        "slug": "appendix-b-acronyms-abbreviations-and-notam-contractions",
+        "kind": "appendix",
+        "appendix": "B",
+        "title": "Acronyms, Abbreviations, and NOTAM Contractions",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/20_phak_appendices.pdf",
+        "pages": [
+          9,
+          20
+        ],
+        "sha256": "115d5d22b72572c5ac488e838fd1c8d5e94dca13ee5db60665a5c35cf9f717fe",
+        "retrieved": "2026-12-23"
+      },
+      {
+        "slug": "appendix-c-airport-signs-and-markings",
+        "kind": "appendix",
+        "appendix": "C",
+        "title": "Airport Signs and Markings",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/20_phak_appendices.pdf",
+        "pages": [
+          21,
+          24
+        ],
+        "sha256": "115d5d22b72572c5ac488e838fd1c8d5e94dca13ee5db60665a5c35cf9f717fe",
+        "retrieved": "2026-12-23"
+      },
+      {
         "slug": "glossary",
         "kind": "glossary",
         "title": "Glossary",
@@ -526,6 +565,32 @@
         "pages": [
           326,
           339
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-a-clearance-shorthand",
+        "kind": "appendix",
+        "appendix": "A",
+        "title": "Clearance Shorthand",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          340,
+          341
+        ],
+        "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-b-instrument-training-lesson-guide",
+        "kind": "appendix",
+        "appendix": "B",
+        "title": "Instrument Training Lesson Guide",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+        "pages": [
+          342,
+          345
         ],
         "sha256": "15cbf13fef6bf9810ad38d1f5bbff318133554a6ca118c4474bc1760ad9059d5",
         "retrieved": "2026-12-22"
@@ -912,6 +977,97 @@
         "pages": [
           470,
           472
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-a-cloud-types",
+        "kind": "appendix",
+        "appendix": "A",
+        "title": "Cloud Types",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          473,
+          484
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-b-standard-conversion-chart",
+        "kind": "appendix",
+        "appendix": "B",
+        "title": "Standard Conversion Chart",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          485,
+          485
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-c-density-altitude-calculation",
+        "kind": "appendix",
+        "appendix": "C",
+        "title": "Density Altitude Calculation",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          486,
+          486
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-d-stop-for-operations-in-a-noncontiguous-state",
+        "kind": "appendix",
+        "appendix": "D",
+        "title": "STOP for Operations in a Noncontiguous State",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          487,
+          499
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-e-abbreviations-acronyms-and-initialisms",
+        "kind": "appendix",
+        "appendix": "E",
+        "title": "Abbreviations, Acronyms, and Initialisms",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          500,
+          509
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-f-units-of-measurement",
+        "kind": "appendix",
+        "appendix": "F",
+        "title": "Units of Measurement",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          510,
+          511
+        ],
+        "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "slug": "appendix-g-websites",
+        "kind": "appendix",
+        "appendix": "G",
+        "title": "Websites",
+        "pdf": "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf",
+        "pages": [
+          512,
+          513
         ],
         "sha256": "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3",
         "retrieved": "2026-12-22"

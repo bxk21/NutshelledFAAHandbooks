@@ -176,7 +176,7 @@ The focus of interaction between Flight Standards Service and the aviation commu
 
 ##### Flight Standards District Office (FSDO)
 
-The FAA has approximately 80 FSDOs. *\[Figure 1-13\]* These offices provide information and services for the aviation community. FSDO phone numbers are listed in the telephone directory under Government Offices, DOT, FAA. Another convenient method of finding a local office is to use the FSDO locator available at: www.faa.gov/about/office\_org/field\_offices/fsdo.
+The FAA has approximately 80 FSDOs. *\[Figure 1-13\]* These offices provide information and services for the aviation community. FSDO phone numbers are listed in the telephone directory under Government Offices, DOT, FAA. Another convenient method of finding a local office is to use the FSDO locator available at: www.faa.gov/about/office_org/field_offices/fsdo.
 
 <figure id="figure-1-13">
 <p><a href="/figures/phak/01-introduction-to-flying/figure-1-13.webp" class="figure-zoom"><img src="/figures/phak/01-introduction-to-flying/figure-1-13.webp" alt="Figure 1-13. Atlanta Flight Standards District Office (FSDO)." width="357" height="228" loading="lazy" decoding="async"></a><br><strong>Figure 1-13.</strong> <em>Atlanta Flight Standards District Office (FSDO).</em></p>
@@ -228,7 +228,7 @@ Handbooks are developed to provide specific information about a particular topic
 
 #### Advisory Circulars (ACs)
 
-An AC is an informational document that the FAA wants to distribute to the aviation community. This can be in the form of a text book used in a classroom or a one page document. Some ACs are free while others cost money. They are to be used for information only and are not regulations. The FAA website www.faa.gov/regulations\_policies/advisory\_circulars/ provides a database that is a searchable repository of all aviation safety ACs. All ACs, current and historical, are provided and can be viewed as a portable document format (PDF) copy.
+An AC is an informational document that the FAA wants to distribute to the aviation community. This can be in the form of a text book used in a classroom or a one page document. Some ACs are free while others cost money. They are to be used for information only and are not regulations. The FAA website www.faa.gov/regulations_policies/advisory_circulars/ provides a database that is a searchable repository of all aviation safety ACs. All ACs, current and historical, are provided and can be viewed as a portable document format (PDF) copy.
 
 ACs provide a single, uniform, agency-wide system that the FAA uses to deliver advisory material to FAA customers, industry, the aviation community, and the public. An AC may be needed to:
 
@@ -580,7 +580,7 @@ The course of instruction a student pilot follows depends on the type of certifi
 - Private Pilot, see subpart E
 - Sport Pilot, see subpart J
 
-The knowledge-based portion of training is obtained through FAA handbooks such as this one, textbooks, and other sources of training and testing materials which are available in print form from the Superintendent of Documents, GPO, and online at the Regulatory Support Division: www.faa.gov/about/office\_org/headquarters\_offices/avs/offices/afs/afs600.
+The knowledge-based portion of training is obtained through FAA handbooks such as this one, textbooks, and other sources of training and testing materials which are available in print form from the Superintendent of Documents, GPO, and online at the Regulatory Support Division: www.faa.gov/about/office_org/headquarters_offices/avs/offices/afs/afs600.
 
 The CFI may also use commercial publications as a source of study materials, especially for aircraft categories where government materials are limited. A student pilot should follow the flight instructor’s advice on what and when to study. Planning a definite study program and following it as closely as possible will help in scoring well on the knowledge test. Haphazard or disorganized study habits usually result in an unsatisfactory score.
 
@@ -599,7 +599,7 @@ Once the student pilot has shown proficiency in the required knowledge areas, fl
 
 The knowledge test is the computer portion of the tests taken to obtain pilot certification. The test contains questions of the objective, multiple-choice type. This testing method conserves the applicant's time, eliminates any element of individual judgment in determining grades, and saves time in scoring.
 
-FAA Airman Knowledge Test Guides for every type of pilot certificate address most questions you may have regarding the knowledge test process. The guides are available on-line (free of charge) at http://www.faa.gov/training\_testing/testing/test\_guides/.
+FAA Airman Knowledge Test Guides for every type of pilot certificate address most questions you may have regarding the knowledge test process. The guides are available on-line (free of charge) at http://www.faa.gov/training_testing/testing/test_guides/.
 
 #### When To Take the Knowledge Test
 

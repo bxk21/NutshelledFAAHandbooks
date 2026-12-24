@@ -41,15 +41,23 @@ const download = (url) => downloads.get(url) ?? downloads.set(url, fetchFile(url
 
 /** What the FAA publishes for a handbook today. `onePdf`: the text of the link to a book that is a single PDF. */
 async function published(book) {
-  if (!book.onePdf) return currentHandbook(book.page);
+  if (!book.onePdf) {
+    const { edition, parts } = await currentHandbook(book.page);
+    return { edition, parts: (await Promise.all(parts.map((p) => (p.kind === 'appendices' ? piecesOf(p.pdf, book.parts.filter((o) => o.kind === 'appendix')) : [p])))).flat() };
+  }
   const { pdf, edition } = bookOnPage((await fetchFile(book.page)).toString('utf8'), book.onePdf);
+  return { edition, parts: await piecesOf(pdf, book.parts) };
+}
+
+/** The parts inside one PDF. `known`: the ones the site has from it. */
+async function piecesOf(pdf, known) {
   const bytes = await download(pdf);
-  // Unchanged, so its chapters are where they were.
-  if (book.parts.length && book.parts.every((p) => p.sha256 === sha256(bytes))) return { edition, parts: book.parts.map((p) => ({ ...p, pdf })) };
+  // Unchanged, so its parts are where they were.
+  if (known.length && known.every((p) => p.sha256 === sha256(bytes))) return known.map((p) => ({ ...p, pdf }));
   await mkdir(PDFS, { recursive: true });
   const file = join(PDFS, basename(new URL(pdf).pathname));
   await writeFile(file, bytes);
-  return { edition, parts: (await splitBook(file)).map((p) => ({ ...p, pdf })) };
+  return (await splitBook(file)).map((p) => ({ ...p, pdf }));
 }
 
 const handbooks = await json(HANDBOOKS);
@@ -157,7 +165,7 @@ for (const [id, book] of Object.entries(handbooks)) {
     if (checkOnly) { updated.push(`${what}: changed on faa.gov`); continue; }
 
     await writeFile(join(PDFS, basename(new URL(c.pdf).pathname)), bytes);
-    const part = { slug: c.slug, kind: c.kind, ...(c.chapter && { chapter: c.chapter }), ...(c.section && { section: c.section }), title: c.title, pdf: c.pdf, ...(c.pages && { pages: c.pages }), sha256: sha, retrieved: new Date().toISOString().slice(0, 10) };
+    const part = { slug: c.slug, kind: c.kind, ...(c.chapter && { chapter: c.chapter }), ...(c.section && { section: c.section }), ...(c.appendix && { appendix: c.appendix }), title: c.title, pdf: c.pdf, ...(c.pages && { pages: c.pages }), sha256: sha, retrieved: new Date().toISOString().slice(0, 10) };
     // The converter reads handbooks.json, so the new entry goes in before it runs.
     const entry = { id, slug: c.slug, what, part, edition: live.edition };
     await save(HANDBOOKS, withParts(handbooks, [entry]));

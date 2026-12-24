@@ -40,6 +40,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
+  overflow-wrap: break-word; /* a long web address, on a phone */
   margin: 0;
   background: var(--bg);
   color: var(--text);

@@ -41,6 +41,16 @@ The handbook's `profile` names the page classifier in `tools/convert/profiles.mj
 - A footnote goes right under the paragraph or figure that refers to it. One that nothing refers to is reported.
 - "Error! Reference source not found." is Word's, printed in the FAA's PDF. It is left out.
 
+## Appendices
+
+An appendix is a part with `"kind": "appendix"` and its letter in `"appendix"`, and its figures, tables and sections are numbered with that letter ("Figure C-1", "Section D.2.3"). The PHAK publishes its appendices as one PDF, which `split-book.mjs` divides by their title pages. The AFH has none. The converter treats an appendix differently from a chapter in a few ways:
+
+- a list set in two columns without lines (an abbreviation and its meaning), or joined by a row of dots (a phrase and its shorthand), becomes a table, and what is drawn at the end of a dotted line becomes a picture in its cell;
+- a title printed over a page of its own becomes a heading;
+- a large picture without a caption is kept, and is described by the heading over it if it holds no text.
+
+An appendix that only lists abbreviations is left without links, since each entry explains itself.
+
 ## What is measured
 
 Each conversion writes `<slug>.measures.json` beside its review file. `tools/convert/quality.mjs` compares it with the accepted one in `sources/conversion-baseline.json`, and the weekly update refuses a part that newly has:
@@ -102,4 +112,3 @@ The custom converter's known gaps:
 - A table drawn as a figure (Figure 4-3, the standard atmosphere) stays an image. The words in it are indexed for search, its numbers are not.
 - The few tables and stacked fractions set as text come out scrambled. The converter reports them, and hand fixes turn them into Markdown tables and one-line formulas.
 - Lists lettered a, b, c become numbered lists shown with letters.
-- The appendices of the PHAK, the IFH and the AWH are not converted.

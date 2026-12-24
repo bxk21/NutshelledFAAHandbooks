@@ -1,5 +1,7 @@
 // Deciding which of the parts that converted cleanly can go on the site together.
 
+import { bookOrder } from '../../src/lib/parts.mjs';
+
 /**
  * The parts that pass together. `passes(parts)` puts exactly those parts on the
  * site and checks it. When all of them fail, halves are tried, so one bad part
@@ -20,8 +22,7 @@ export function withParts(handbooks, parts) {
   const books = structuredClone(handbooks);
   for (const { id, part, edition } of parts) {
     const book = books[id];
-    book.parts = [...book.parts.filter((p) => p.slug !== part.slug), part]
-      .sort((a, b) => (a.chapter ?? 99) - (b.chapter ?? 99) || (a.section ?? 0) - (b.section ?? 0));
+    book.parts = [...book.parts.filter((p) => p.slug !== part.slug), part].sort(bookOrder);
     if (edition) book.edition = edition;
   }
   return books;

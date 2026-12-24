@@ -10,12 +10,17 @@
 // here so they follow when the glossary or a chapter changes.
 import { isCoded } from './acronyms.mjs';
 import { normalize, sectionHash } from './nutshell-match.mjs';
+import { LABEL, NUMBER_RE, SECTION } from './parts.mjs';
 import { loadReferences } from './references.mjs';
 
-const FIGURES_RE = /\bFigures? \d+-\d+[A-Z]?\b(?:(?:,? and |,? or |, | through | to )\d+-\d+[A-Z]?\b)*/g;
-const TABLES_RE = /\bTables? \d+-\d+\b(?:(?:,? and |,? or |, | through | to )\d+-\d+\b)*/g;
-const SECTIONS_RE = /\bSections? \d+(?:\.\d+)+(?:(?:,? and |,? or |, | through | to )\d+(?:\.\d+)+)*/g;
+/** "Figure 10-6", or a list: "Figures 10-6, 10-7 and 10-8". */
+const listOf = (word, number) => new RegExp(String.raw`\b${word}s? ${number}\b(?:(?:,? and |,? or |, | through | to )${number}\b)*`, 'g');
+const FIGURES_RE = listOf('Figure', `${LABEL}[A-Z]?`);
+const TABLES_RE = listOf('Table', LABEL);
+const SECTIONS_RE = listOf('Section', SECTION);
 const CHAPTER_RE = /\bChapter (\d+)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
+const TABLE_CAPTION_RE = new RegExp(`^Table ${LABEL}\\.`);
+const APPENDIX_RE = /\bAppendix ([A-Z])\b(?!-)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 
 const link = (href, text) => ({
   type: 'element',
@@ -94,9 +99,9 @@ function crossReferences(value, slug, refs) {
     }
   };
   const at = (to) => to && `${to.slug === slug ? '' : `/${refs.handbook}/${to.slug}`}${to.hash}`;
-  link(FIGURES_RE, /\d+-\d+[A-Z]?/g, (n) => at(refs.figures.get(n) ?? refs.figures.get(n.replace(/[A-Z]$/, ''))));
-  link(TABLES_RE, /\d+-\d+/g, (n) => at(refs.tables.get(n)));
-  link(SECTIONS_RE, /\d+(?:\.\d+)+/g, (n) => {
+  link(FIGURES_RE, new RegExp(`${LABEL}[A-Z]?`, 'g'), (n) => at(refs.figures.get(n) ?? refs.figures.get(n.replace(/[A-Z]$/, ''))));
+  link(TABLES_RE, new RegExp(LABEL, 'g'), (n) => at(refs.tables.get(n)));
+  link(SECTIONS_RE, new RegExp(SECTION, 'g'), (n) => {
     const to = refs.numbered.get(n);
     return to && (to.slug === slug ? to.href.slice(to.href.indexOf('#')) : to.href);
   });
@@ -111,6 +116,15 @@ function crossReferences(value, slug, refs) {
     const intro = refs.sections.find((s) => s.slug === chapter.slug);
     if (intro) hits.push({ index: m.index, length: text.length, text, href: intro.href });
   }
+  for (const m of value.matchAll(APPENDIX_RE)) {
+    const appendix = refs.appendices.get(m[1]);
+    // "Appendix D to part 91" is the regulation's.
+    if (!appendix || appendix.slug === slug || elsewhere(value, m) || /^,? (?:to|of) (?!this )/.test(value.slice(m.index + 10))) continue;
+    const named = m[2] && normalize(m[2]).startsWith(normalize(appendix.title));
+    if (m[2] && !named) continue;
+    const text = named ? value.slice(m.index, m.index + m[0].length - (m[2].length - appendix.title.length)) : `Appendix ${m[1]}`;
+    hits.push({ index: m.index, length: text.length, text, href: appendix.href });
+  }
   return hits;
 }
 
@@ -119,7 +133,7 @@ function readMore(sections) {
   const children = [{ type: 'text', value: 'Read more: ' }];
   sections.forEach((s, i) => {
     if (i) children.push({ type: 'text', value: '; ' });
-    children.push(link(s.href, s.text), { type: 'text', value: ` (Ch. ${s.chapter})` });
+    children.push(link(s.href, s.text), { type: 'text', value: s.appendix ? ` (App. ${s.appendix})` : ` (Ch. ${s.chapter})` });
   });
   return { type: 'element', tagName: 'p', properties: { className: ['read-more'], 'data-pagefind-ignore': '' }, children };
 }
@@ -132,6 +146,7 @@ export default function rehypeFaaLinks(options = {}) {
     const refs = options.references ?? loadReferences(handbook);
     // In these two parts every h3 is an entry, and each entry is read on its own.
     const isEntries = slug === 'glossary' || slug === 'acronyms';
+    const isList = refs.lists?.has(slug); // abbreviations that explain themselves
 
     let self = null; // the entry being read, which must not link to itself
     let sectionHeading = '';
@@ -150,7 +165,7 @@ export default function rehypeFaaLinks(options = {}) {
         node.properties = { ...node.properties, 'data-pagefind-weight': '8' };
         if (isEntries) closeEntry();
         const text = textOf(node).trim();
-        sectionHeading = normalize(text.replace(/^\d+(\.\d+)+ /, ''));
+        sectionHeading = normalize(text.replace(NUMBER_RE, ''));
         if (isEntries || /^h[12]$/.test(node.tagName)) used = new Set();
         if (isEntries && node.tagName === 'h3') {
           const [, base, inner] = text.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [null, text, ''];
@@ -165,7 +180,8 @@ export default function rehypeFaaLinks(options = {}) {
         continue;
       }
       out.push(node);
-      if (/^Table \d+-\d+\./.test(textOf(node))) continue; // a table's caption
+      if (isList) continue;
+      if (TABLE_CAPTION_RE.test(textOf(node))) continue; // a table's caption
       if (node.type !== 'element' || !['p', 'ul', 'ol', 'blockquote'].includes(node.tagName)) continue;
 
       const here = (href) => (href.startsWith(`/${handbook}/${slug}#`) ? href.slice(href.indexOf('#')) : href);

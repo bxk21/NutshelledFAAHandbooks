@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import handbooks from '../../sources/handbooks.json';
+import { bookOrder, partName } from '../lib/parts.mjs';
 
-const entries = (await getCollection('handbooks')).sort((a, b) => (a.data.chapter ?? 99) - (b.data.chapter ?? 99));
+const entries = (await getCollection('handbooks')).sort((a, b) => bookOrder(a.data, b.data) || a.id.localeCompare(b.id));
 ---
 <Base title="Home">
   <article>
@@ -21,7 +22,7 @@ const entries = (await getCollection('handbooks')).sort((a, b) => (a.data.chapte
             .filter((e) => e.data.handbook === id)
             .map((e) => (
               <li>
-                <a href={`/${e.id}`}>{e.data.kind === 'chapter' ? `Chapter ${e.data.chapter}: ${e.data.title}` : e.data.title}</a>
+                <a href={`/${e.id}`}>{partName(e.data)}</a>
               </li>
             ))}
         </ul>

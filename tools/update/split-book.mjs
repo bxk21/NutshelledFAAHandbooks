@@ -16,8 +16,9 @@ export function partsFrom(openings, labels) {
     return to;
   };
   return openings.map((o, i) => {
-    const sameChapter = openings[i + 1]?.chapter === o.chapter && o.chapter !== undefined;
+    const sameChapter = o.chapter !== undefined && openings[i + 1]?.chapter === o.chapter;
     const pages = [o.page, sameChapter ? openings[i + 1].page - 1 : endOf(o.page)];
+    if (o.appendix) return { kind: 'appendix', appendix: o.appendix, title: o.title, pages };
     if (o.chapter === undefined) return { kind: 'glossary', title: 'Glossary', pages };
     const title = o.section ? `${o.title}, Section ${o.section}${o.subtitle ? `: ${o.subtitle}` : ''}` : o.title;
     return { kind: 'chapter', chapter: o.chapter, ...(o.section && { section: ROMAN[o.section] }), title, pages };
@@ -28,11 +29,12 @@ export function partsFrom(openings, labels) {
 export function partsFromFooters(footers) {
   const parts = [];
   for (const [i, footer] of footers.entries()) {
-    const [, chapter, title] = footer.match(/^Chapter (\d+), (.+?) \d+-\d+$/) ?? [];
-    if (!chapter) continue; // the cover of a part, or an appendix
+    const [, word, at, title] = footer.match(/^(Chapter|Appendix) (\d+|[A-Z]), (.+?) (?:\d+|[A-Z])-\d+$/) ?? [];
+    if (!word) continue; // the cover of a part
+    const part = word === 'Chapter' ? { kind: 'chapter', chapter: Number(at) } : { kind: 'appendix', appendix: at };
     const last = parts.at(-1);
-    if (last?.chapter === Number(chapter)) last.pages[1] = i + 1;
-    else parts.push({ kind: 'chapter', chapter: Number(chapter), title, pages: [i + 1, i + 1] });
+    if (last?.kind === part.kind && last.chapter === part.chapter && last.appendix === part.appendix) last.pages[1] = i + 1;
+    else parts.push({ ...part, title, pages: [i + 1, i + 1] });
   }
   return parts;
 }
@@ -50,21 +52,27 @@ async function footersOf(doc) {
 
 export async function splitBook(file) {
   const doc = await openPdf(file);
-  const labels = await doc.getPageLabels();
+  let labels = await doc.getPageLabels();
   if (!labels) {
-    const parts = partsFromFooters(await footersOf(doc));
-    if (!parts.length) throw new Error('the PDF has no page labels or footers to split it by');
-    return parts;
+    const footers = await footersOf(doc);
+    const parts = partsFromFooters(footers);
+    if (parts.length) return parts;
+    // The PHAK's appendices print only the page number: "A-1".
+    if (!footers.some((f) => /^[A-Z]-1$/.test(f))) throw new Error('the PDF has no page labels or footers to split it by');
+    labels = footers;
   }
   const openings = [];
   for (let n = 1; n <= doc.numPages; n++) {
-    if (!/^(\d+|G)-\d+$/.test(labels[n - 1])) continue;
+    if (!/^(\d+|[A-Z])-\d+$/.test(labels[n - 1])) continue;
     const { runs } = await readPage(await doc.getPage(n));
     const text = (big) => runs.filter((r) => r.font.startsWith('AgencyFB') && (big ? r.size > 30 : r.size <= 30)).sort((a, b) => b.y - a.y || a.x - b.x).map((r) => r.str.trim()).join(' ').replace(/\s+/g, ' ');
     const title = text(true);
     if (!title) continue;
     const [, chapter, section, subtitle] = text(false).match(/^Chapter (\d+)(?:, Section (I+))?\s*(.*)$/) ?? [];
+    const appendix = `${text(false)}\n${title}`.match(/^Appendix ([A-Z])\b/m)?.[1];
     if (chapter) openings.push({ page: n, chapter: Number(chapter), section, title, subtitle });
+    // The Instrument Flying Handbook sets the letter in large type and the title in small, the PHAK the other way round.
+    else if (appendix) openings.push({ page: n, appendix, title: title === `Appendix ${appendix}` ? text(false) : title });
     else if (title === 'Glossary') openings.push({ page: n });
   }
   return partsFrom(openings, labels);

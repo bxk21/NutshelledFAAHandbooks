@@ -6,7 +6,7 @@ The FAA replaces handbook PDFs in place and now and then publishes a new edition
 
 `.github/workflows/update-handbooks.yml` runs every Monday, or on demand from the repository's Actions tab. It runs `npm run update`, which for each handbook in `sources/handbooks.json`:
 
-1. reads the FAA's handbook page for the edition and today's list of chapters, and each chapter's page for its PDF (or, for a handbook published as one PDF, finds the chapters inside it);
+1. reads the FAA's handbook page for the edition and today's list of chapters and appendices, and each one's page for its PDF (or, for a handbook or a set of appendices published as one PDF, finds the parts inside it);
 2. downloads every PDF and compares its SHA-256 with the recorded one, since the FAA also changes a file without changing its address;
 3. converts each new or changed part, with the hand fixes in `sources/fixes/` applied;
 4. compares the result with the accepted measurements in `sources/conversion-baseline.json`;
@@ -31,7 +31,7 @@ The workflow opens an issue titled "Handbook update needs attention", or adds to
 | letters or words that did not reach the page | the converter, or the font in `tools/convert/profiles.mjs` |
 | the site fails with a part that converted | the message names the test or the link; often a repeated heading, which a hand fix qualifies |
 | words, headings or figures fell by more than a fifth | compare with the PDF; a real cut can be accepted |
-| a chapter is no longer listed | decide whether to remove it; the site keeps it until then |
+| a chapter or appendix is no longer listed | decide whether to remove it; the site keeps it until then |
 | an acronym nothing explains | an entry in `sources/acronyms/` (the update itself still goes out) |
 | the FAA's page could not be read | `tools/update/faa-page.mjs` |
 
@@ -45,4 +45,4 @@ npm run update -- --accept   # after reading the diff: record the conversions ma
 npm run update -- --accept ifh/10-ifr-flight   # or only this part
 ```
 
-A chapter is matched by its number, so a retitled chapter keeps its address and every link to it.
+A chapter is matched by its number and an appendix by its letter, so one with a new title keeps its address and every link to it.

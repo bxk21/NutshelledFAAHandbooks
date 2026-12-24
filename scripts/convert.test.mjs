@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rightColumn } from '../tools/convert/columns.mjs';
 import { joinHyphens, joinWords } from '../tools/convert/hyphens.mjs';
+import { listRow } from '../tools/convert/lists.mjs';
+import { escapeMd } from '../tools/convert/markdown.mjs';
 import { gapsInLine, joinFractions } from '../tools/convert/pdf-layout.mjs';
 
 const line = (x, y, w, str = 'words', type = 'body') => ({ x, y, w, size: 10, str, role: { type } });
@@ -48,4 +50,37 @@ test('words broken over two lines are whole again', () => {
   assert.equal(joinHyphens('<figure>cross- check</figure>'), '<figure>cross- check</figure>');
   const words = new Set(['compressor', 'low', 'wing', 'ex']);
   assert.equal(joinWords('com- pressor, atmo- spheric, low- wing', words), 'compressor, atmospheric, low- wing');
+});
+
+test('a web address keeps its underscores without backslashes', () => {
+  assert.equal(escapeMd('[see https://www.faa.gov/air_traffic/adsb_reports.] a_b*'), '\\[see https://www.faa.gov/air_traffic/adsb_reports.] a\\_b\\*');
+});
+
+// A line of a list: its pieces of text, each [x, text], ten units a letter.
+const listLine = (type, ...runs) => ({
+  role: { type }, x0: runs[0][0], tabular: runs.length > 1,
+  runs: runs.map(([x, str]) => ({ x, w: str.length * 10, str })), segments: runs.map(([, text]) => ({ text, style: '' })),
+});
+const cellsOf = (row) => row?.cells.map((c) => c.segments.map((s) => s.text).join(''));
+
+test('a phrase and, after a row of dots, its shorthand make a row', () => {
+  const dots = listLine('body', [72, 'Above ........ ABV']);
+  assert.deepEqual(cellsOf(listRow(dots, undefined, null, false)), ['Above', 'ABV']);
+  const heading = listRow(listLine('heading', [72, 'Words'], [250, 'Shorthand']), dots, null, false);
+  assert.deepEqual([cellsOf(heading), heading.cells[0].bold], [['Words', 'Shorthand'], true]);
+  // A line that names the rows under it, but only once the list has begun.
+  const group = listLine('body', [72, 'Contact']);
+  assert.deepEqual(cellsOf(listRow(group, dots, {}, false)), ['Contact', '']);
+  assert.equal(listRow(group, dots, null, false), null);
+  assert.equal(listRow(group, group, {}, false), null);
+});
+
+test('an abbreviation and its meaning, set apart, make a row, and a second line goes on with the meaning', () => {
+  const row = listRow(listLine('body', [72, 'AAG'], [180, 'Alaska Aviation Guidance']), undefined, null, true);
+  assert.deepEqual([cellsOf(row), row.x], [['AAG', 'Alaska Aviation Guidance'], 180]);
+  // Once the list is open, its second column is known, however long the abbreviation.
+  assert.deepEqual(cellsOf(listRow(listLine('body', [72, 'SKYSPOTTER'], [180, 'A program']), undefined, { x: 180 }, true)), ['SKYSPOTTER', 'A program']);
+  assert.equal(listRow(listLine('body', [180, 'and more']), undefined, { x: 180 }, true).more[0].text, 'and more');
+  assert.equal(listRow(listLine('body', [72, 'A paragraph.']), undefined, { x: 180 }, true), null);
+  assert.equal(listRow(listLine('body', [72, '•'], [120, 'An item']), undefined, null, true), null);
 });

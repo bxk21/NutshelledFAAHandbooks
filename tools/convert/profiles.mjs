@@ -21,7 +21,7 @@ export const PROFILES = {
       // Exact sizes: labels inside drawings are often a scaled 11.8 or 10.2.
       const level = { 'Helvetica-Bold@12': 2, 'Helvetica-Bold@10': 3, 'Arial-BoldMT@10': 3, 'Times-BoldItalic@11': 4 }[`${r.font}@${r.size}`];
       if (level) return { type: 'heading', level };
-      if (r.font === 'Helvetica-Bold' && r.size === 8 && /^Figure\s+\d+-\d+\.?$/.test(r.str.trim())) return { type: 'captionLabel' };
+      if (r.font === 'Helvetica-Bold' && r.size === 8 && /^Figure\s+(\d+|[A-Z])-\d+\.?$/.test(r.str.trim())) return { type: 'captionLabel' };
       if (k === 'Times-Italic@9') return { type: 'captionText' };
       // Myriad captions are a hidden layer from an older edition, with that
       // edition's numbers (chapter 4 holds a "Figure 2-8."), so they stay out.

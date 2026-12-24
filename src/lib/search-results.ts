@@ -13,6 +13,7 @@
 //    open bubbles stays high and "close all" shows with nothing open.
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import type { PagefindResultData, PagefindSubResult } from './pagefind';
+import { NUMBER_RE } from './parts.mjs';
 
 export interface Hit {
   key: string;
@@ -33,7 +34,7 @@ const score = (sub: PagefindSubResult) => (sub.weighted_locations ?? []).reduce(
 /** "Ground effect", "Ground effects" and "V-speeds (V speeds)" are all about "ground effect" or "V speeds". */
 function isAbout(title: string, term: string) {
   const plain = (t: string) => normalize(t).replace(/s$/, '');
-  title = title.replace(/^\d+(\.\d+)+ /, ''); // "24.3.1 ASOS"
+  title = title.replace(NUMBER_RE, ''); // "24.3.1 ASOS"
   const [, before, inside] = title.match(/^(.*?)\s*\(([^)]*)\)$/) ?? ['', title, ''];
   return [title, before, inside].some((t) => t && plain(t) === plain(term));
 }

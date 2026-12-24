@@ -24,8 +24,9 @@ export function regressions(now, accepted) {
   if (now.lettersLost > (was.lettersLost ?? 0)) problems.push(`${now.lettersLost} letters of the running text did not reach the page (accepted: ${was.lettersLost ?? 0})`);
   // A few stray runs (page furniture, hidden layers) are normal; a jump is lost content.
   if (now.leftoverRuns > was.leftoverRuns + 5) problems.push(`${now.leftoverRuns} pieces of text left out (accepted: ${was.leftoverRuns})`);
-  if (!now.words) problems.push('no text converted');
-  if (!now.headings) problems.push('no headings found');
+  // An appendix may be one chart, or a list without a heading; once accepted, that is how it is.
+  if (!now.words && accepted?.words !== 0) problems.push('no text converted');
+  if (!now.headings && accepted?.headings !== 0) problems.push('no headings found');
   if (accepted) {
     for (const key of ['words', 'headings', 'figures']) {
       if (now[key] < was[key] * 0.8) problems.push(`${key} fell from ${was[key]} to ${now[key]}`);

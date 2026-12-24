@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 const CHAPTER = '/phak/04-principles-of-flight';
 
+// Sideways scrolling is measured against clientWidth: a phone's innerWidth grows with a page that is too wide.
+
 test('a saved theme applies before first paint and the toggle saves the other', async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
@@ -59,18 +61,36 @@ test('chapters named in the text link to them', async ({ page }) => {
 
 test('every chapter is listed on the home page', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(19);
+  await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(22);
   await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(20);
-  await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(15);
-  await expect(page.locator('main a[href^="/awh/"]')).toHaveCount(29);
+  await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(17);
+  await expect(page.locator('main a[href^="/awh/"]')).toHaveCount(36);
 });
+
+test('an appendix named in a chapter opens in place, and has its own page', async ({ page }) => {
+  await page.goto('/phak/14-airport-operations');
+  const link = page.locator('#content a.nutshell-expandable', { hasText: /^:?Appendix C$/ }).first();
+  await link.click();
+  await expect(page.locator('#content .nutshell-bubble').first().locator('img[src*="figure-C-1"]')).toBeVisible();
+  await page.goto('/phak/appendix-c-airport-signs-and-markings');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Appendix C: Airport Signs and Markings');
+  // The key to the numbers in Figure C-2 is on the second of its two pages.
+  await expect(page.locator('#figure-C-2 img')).toHaveCount(2);
+});
+
+for (const path of ['phak/appendix-a-performance-data-for-cessna-model-172r-and-challenger-605', 'phak/appendix-b-acronyms-abbreviations-and-notam-contractions', 'ifh/appendix-a-clearance-shorthand', 'ifh/appendix-b-instrument-training-lesson-guide']) {
+  test(`${path} stays inside the page`, async ({ page }) => {
+    await page.goto(`/${path}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+}
 
 test.describe('on a phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'phone layout');
 
   test('the page does not scroll sideways', async ({ page }) => {
     await page.goto(CHAPTER);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 
   test('expandables, the search box and the chips are at least 44px tall to a finger', async ({ page }) => {

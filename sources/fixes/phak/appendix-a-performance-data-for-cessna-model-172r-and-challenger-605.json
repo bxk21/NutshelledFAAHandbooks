@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the PDF repeats the title of the page before; the chart itself is titled \"Challenger 605 Specific Range\"",
+    "find": "## Challenger 605 Time and Fuel Versus Distance (2)",
+    "replace": "## Challenger 605 Specific Range"
+  }
+]
