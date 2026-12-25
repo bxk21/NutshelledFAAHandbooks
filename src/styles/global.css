@@ -63,8 +63,8 @@ a { color: var(--accent); }
 .site-footer { border: 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; margin-top: 3rem; }
 .site-name { font-weight: 700; text-decoration: none; color: var(--text); }
 .site-header nav { display: flex; gap: 1rem; flex: 1; }
-.site-header a, .theme-toggle { min-height: var(--tap); display: inline-flex; align-items: center; }
-.theme-toggle {
+.site-header a, .header-button { min-height: var(--tap); display: inline-flex; align-items: center; }
+.header-button {
   font: inherit;
   background: none;
   color: var(--text);
@@ -72,6 +72,13 @@ a { color: var(--accent); }
   border-radius: 999px;
   padding: 0 1rem;
   cursor: pointer;
+}
+@media (max-width: 40rem) {
+  /* Options beside the site's name, the theme beside the links: two rows, not three. */
+  .site-header { column-gap: 0.5rem; }
+  .header-button { padding: 0 0.75rem; }
+  #options-button { margin-left: auto; }
+  .site-header nav, #theme-toggle { order: 1; }
 }
 
 main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
@@ -150,6 +157,8 @@ pre.coded { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border);
   align-items: center;
   border: 1px solid var(--border);
 }
+/* Hidden is only transparent: it would catch taps meant for the header. */
+#nutshell-close-all:not([show='yes']) { pointer-events: none; }
 @media (max-width: 40rem) {
   .nutshell-bubble-overflow-section { padding-left: 0.6em; padding-right: 0.6em; }
   .nutshell-bubble-overflow-section .nutshell-bubble { width: calc(100% + 1.2em - 4px); right: calc(0.6em - 2px); }
@@ -211,6 +220,44 @@ pre.coded { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border);
 .result-hit .excerpt { font-family: Charter, Georgia, serif; color: var(--muted); }
 .result-hit mark { background: var(--mark); color: inherit; }
 .open-in-chapter { display: inline-flex; min-height: var(--tap); align-items: center; font-size: 0.9rem; }
+
+/* ---- Options, and the note shown when a chapter opens part-way ---- */
+#options {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+#options::backdrop { background: rgb(0 0 0 / 0.5); }
+#options-title { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: 700; }
+.option { display: flex; align-items: center; gap: 0.75rem; min-height: var(--tap); font-weight: 600; cursor: pointer; }
+.option input { width: 1.4rem; height: 1.4rem; margin: 0; flex: none; accent-color: var(--accent); }
+.option-note { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+#offline-progress { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+#offline-progress[hidden] { display: none; }
+#offline-progress progress { flex: 1; accent-color: var(--accent); }
+#options form { text-align: right; }
+
+.resumed {
+  position: fixed;
+  inset: auto 0.75rem calc(var(--search-height, 7rem) + 0.75rem);
+  z-index: 30;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  font: 0.9rem/1.4 system-ui, sans-serif;
+}
 
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 10; padding: 0.5rem 0.75rem; background: var(--bg); }

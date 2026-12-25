@@ -28,6 +28,15 @@ test('a saved theme applies before first paint and the toggle saves the other', 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
+test('the header takes one row, or two on a phone', async ({ page, isMobile }) => {
+  await page.goto(CHAPTER);
+  const tops = await page.locator('.site-header > *').evaluateAll((all) => all.map((el) => {
+    const box = el.getBoundingClientRect();
+    return Math.round((box.top + box.bottom) / 2);
+  }));
+  expect(new Set(tops).size).toBe(isMobile ? 2 : 1);
+});
+
 test('figures stay on a light card in dark mode and are dimmed, not inverted', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(CHAPTER);

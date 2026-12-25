@@ -14,8 +14,12 @@ const entries = (await getCollection('handbooks')).sort((a, b) => bookOrder(a.da
       definition without leaving the page, tap an acronym to see what it stands for, or tap a figure
       reference to see the figure. Search from the bar at the bottom of the screen.
     </p>
+    <nav id="continue" aria-label="Continue reading" hidden>
+      <p><strong>Continue reading</strong></p>
+      <ul></ul>
+    </nav>
     {Object.entries(handbooks).map(([id, book]) => (
-      <section>
+      <section data-book={book.shortTitle}>
         <p><strong>{book.title}</strong> ({book.edition})</p>
         <ul>
           {entries
@@ -30,3 +34,9 @@ const entries = (await getCollection('handbooks')).sort((a, b) => bookOrder(a.da
     ))}
   </article>
 </Base>
+
+<script>
+  import { listRecent } from '../lib/resume';
+  // Also runs when Back shows this page again, with a new place to list.
+  addEventListener('pageshow', listRecent);
+</script>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Options from '../components/Options.astro';
 import Search from '../components/Search.tsx';
 import handbooks from '../../sources/handbooks.json';
 
@@ -45,7 +46,8 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
         {handbook && <a href={`/${glossary}/glossary`}>Glossary</a>}
         {handbook && <a href={`/${handbook}/acronyms`}>Acronyms</a>}
       </nav>
-      <button class="theme-toggle" type="button" id="theme-toggle">Theme</button>
+      <button class="header-button" type="button" id="options-button">Options</button>
+      <button class="header-button" type="button" id="theme-toggle">Theme</button>
     </header>
     <main id="content">
       <slot />
@@ -58,12 +60,16 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
     </footer>
     <div id="search-results" hidden data-pagefind-ignore></div>
     <Search client:load filters={filters} />
+    <Options />
     <script is:inline>
       (() => {
         const root = document.documentElement;
         const button = document.getElementById('theme-toggle');
         const effective = () => root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const label = () => { button.textContent = effective() === 'dark' ? 'Light theme' : 'Dark theme'; };
+        const label = () => {
+          button.textContent = effective() === 'dark' ? 'Light' : 'Dark';
+          button.setAttribute('aria-label', `${button.textContent} theme`);
+        };
         label();
         button.addEventListener('click', () => {
           root.dataset.theme = effective() === 'dark' ? 'light' : 'dark';
@@ -80,6 +86,7 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
       // Links are written the way Nutshell finds a section (#GroundEffect), not
       // as the heading's id, so one opened in a new tab needs help to land there.
       import { resolveHash } from '../lib/nutshell-match.mjs';
+      import { resume } from '../lib/resume';
       const land = () => {
         const { hash } = location;
         const content = document.getElementById('content');
@@ -87,6 +94,7 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
         resolveHash(content, hash)?.scrollIntoView();
       };
       land();
+      resume();
       addEventListener('hashchange', land);
     </script>
   </body>

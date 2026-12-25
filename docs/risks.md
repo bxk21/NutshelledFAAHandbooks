@@ -32,5 +32,4 @@ Opening a glossary term from a chapter downloads and sanitizes the whole glossar
 
 ## Not answered yet
 
-- Offline use (a service worker) was deferred.
 - Real phones: layout and tap targets were tested in Playwright's Pixel 7 emulation, not on a device.

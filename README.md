@@ -2,7 +2,7 @@
 
 The FAA handbooks (Pilot's Handbook of Aeronautical Knowledge, Airplane Flying Handbook, and others) as a fast, searchable static site. Glossary terms, cross-references and search results expand in place using [Nutshell](https://ncase.me/nutshell/).
 
-Built for touchscreens first, with light and dark themes, and hosted free as a static site.
+Built for touchscreens first, with light and dark themes, and hosted free as a static site. It remembers where you stopped reading, and can save everything for offline use.
 
 ## What is in it
 
@@ -28,14 +28,14 @@ Needs Node 22.12 or later (`.nvmrc` pins 24).
 ```sh
 npm install
 npm run dev            # http://localhost:4321; search is not available in dev
-npm run build          # site, heading check and search index, into dist/
+npm run build          # site, heading check, search index and offline file list, into dist/
 npm run preview        # serve dist/, search included
 npm test               # unit tests: links, headings, acronyms, updates
 npm run test:e2e       # browser tests, desktop and phone (run `npm run build` first; `npx playwright install chromium` once)
 npm run screenshots    # phone and desktop screenshots, light and dark, into test-results/
 ```
 
-Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). How new FAA editions are taken in automatically: [docs/updates.md](docs/updates.md). How acronyms are found and explained: [docs/acronyms.md](docs/acronyms.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
+Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). How new FAA editions are taken in automatically: [docs/updates.md](docs/updates.md). How acronyms are found and explained: [docs/acronyms.md](docs/acronyms.md). How places are remembered and the site is saved for offline use: [docs/offline.md](docs/offline.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
 
 ### How it fits together
 

@@ -9,7 +9,7 @@
     "predev": "node scripts/build-vendor.mjs && node scripts/build-acronyms.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/build-vendor.mjs && node scripts/build-acronyms.mjs",
-    "build": "astro build --force && node scripts/check-headings.mjs dist && pagefind --site dist",
+    "build": "astro build --force && node scripts/check-headings.mjs dist && pagefind --site dist && node scripts/build-offline.mjs dist",
     "preview": "astro preview",
     "check": "astro check",
     "check:headings": "node scripts/check-headings.mjs dist",

@@ -1,0 +1,113 @@
+---
+// The reader's choices, opened from the header of every page. Its title is not
+// a heading: Nutshell looks headings up by their words, across the whole page.
+---
+<dialog id="options" aria-labelledby="options-title" data-pagefind-ignore>
+  <p id="options-title">Options</p>
+  <label class="option">
+    <input type="checkbox" id="option-resume" checked aria-describedby="option-resume-note" />
+    Remember where I was
+  </label>
+  <p class="option-note" id="option-resume-note">
+    A chapter opens where you stopped reading it, and the home page lists the last ones you read. This is kept in
+    this browser only. Turning it off forgets it.
+  </p>
+  <label class="option">
+    <input type="checkbox" id="option-offline" aria-describedby="option-offline-note" />
+    Save everything for offline use
+  </label>
+  <p class="option-note" id="option-offline-note">
+    Downloads every chapter, every figure and the search<span id="offline-size"></span>, and later only what has
+    changed. Turning it off deletes the copy. A browser can delete it too, so look here before you rely on it.
+    Safari does after a week in which you do not use the site: on an iPhone or iPad, add the site to the home
+    screen first and turn this on there.
+  </p>
+  <div id="offline-progress" hidden>
+    <progress id="offline-bar" aria-label="Saved so far"></progress>
+    <span id="offline-amount"></span>
+  </div>
+  <p class="option-note" id="offline-status" role="status"></p>
+  <form method="dialog"><button class="chip">Close</button></form>
+</dialog>
+
+<script>
+  import * as offline from '../lib/offline';
+  import * as resume from '../lib/resume';
+
+  const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const dialog = get<HTMLDialogElement>('options');
+  const remember = get<HTMLInputElement>('option-resume');
+  const save = get<HTMLInputElement>('option-offline');
+  const size = get('offline-size');
+  const status = get('offline-status');
+  const progress = get('offline-progress');
+  const bar = get<HTMLProgressElement>('offline-bar');
+  const amount = get('offline-amount');
+  const megabytes = (bytes: number) => Math.round(bytes / 1e6);
+
+  const report = ({ message, done, total }: offline.Progress) => {
+    // Set only when it changes, or a screen reader would repeat it for every file.
+    if (status.textContent !== message) status.textContent = message;
+    progress.hidden = total === undefined;
+    if (done === undefined || total === undefined) return;
+    bar.max = total;
+    bar.value = done;
+    amount.textContent = `${megabytes(done)} of ${megabytes(total)} MB`;
+  };
+  const showSettings = () => {
+    remember.checked = resume.isOn();
+    save.checked = offline.isOn();
+  };
+
+  showSettings();
+  if (!offline.isSupported()) {
+    save.disabled = true;
+    report({ message: 'This browser cannot save the site.' });
+  }
+
+  get('options-button').addEventListener('click', async () => {
+    dialog.showModal();
+    if (size.textContent || save.disabled) return;
+    try {
+      size.textContent = ` (${megabytes(await offline.downloadSize())} MB)`;
+    } catch {
+      if (import.meta.env.DEV) report({ message: 'Available after `npm run build`, which lists the files to save.' });
+    }
+  });
+  // A tap outside the panel closes it.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  remember.addEventListener('change', () => resume.turn(remember.checked));
+  save.addEventListener('change', async () => {
+    if (save.checked) {
+      await offline.turnOn(report);
+      save.checked = offline.isOn();
+    } else {
+      report({ message: 'Deleting the saved copy.' });
+      await offline.turnOff();
+      if (!offline.isOn()) report({ message: 'Deleted.' });
+    }
+  });
+
+  // Another tab changed a setting.
+  addEventListener('storage', (e) => {
+    showSettings();
+    if (e.key !== 'offline' || offline.isOn()) return;
+    offline.halt();
+    report({ message: '' });
+  });
+
+  // After the page itself has loaded, and again when Back brings it from memory.
+  const sync = () => void offline.sync(report);
+  if (document.readyState === 'complete') sync();
+  else addEventListener('load', sync);
+  addEventListener('online', sync);
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      showSettings();
+      sync();
+    }
+  });
+</script>
