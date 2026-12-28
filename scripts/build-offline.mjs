@@ -7,8 +7,9 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // The browser fetches sw.js itself; the rest is never asked for: Pagefind's own
-// search boxes, which this site does not use, and the page for wrong addresses.
-const SKIP = [/^\/sw\.js$/, /^\/offline\.json$/, /^\/404\.html$/, /^\/pagefind\/pagefind-(.*ui|highlight)\./];
+// search boxes, which this site does not use, the page for wrong addresses and
+// the redirects Cloudflare reads.
+const SKIP = [/^\/sw\.js$/, /^\/offline\.json$/, /^\/404\.html$/, /^\/_redirects$/, /^\/pagefind\/pagefind-(.*ui|highlight)\./];
 
 /** `{ site, pages, figures }`, each a list of [address, hash, bytes]. */
 export async function listSite(dist) {

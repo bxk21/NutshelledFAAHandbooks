@@ -1,0 +1,12 @@
+[
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "1.3 VSO.",
+    "replace": "1.3 V<sub>SO</sub>."
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "<em>L/DMAX.</em>",
+    "replace": "<em>L/D<sub>MAX</sub>.</em>"
+  }
+]

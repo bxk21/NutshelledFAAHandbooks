@@ -26,6 +26,7 @@
     ["AO2", "automated station with a precipitation discriminator", "In a METAR's remarks: the report came from an automated station that can tell rain from snow."],
     ["C_D", "coefficient of drag", "A number for how much drag a shape makes at a given angle of attack, whatever its size or speed."],
     ["CO_2", "carbon dioxide", "The gas the body breathes out. Losing too much of it by breathing too fast causes hyperventilation symptoms."],
+    ["C_L-MAX", "maximum coefficient of lift", "The most lift a wing can make for its size and airspeed. It is reached just before the wing stalls."],
     ["L/D_MAX", "maximum lift/drag ratio", "The angle of attack or airspeed at which the wing makes the most lift for the least drag. It gives the best glide."],
     ["M_MO", "maximum operating Mach number", "The highest Mach number at which the airplane may be flown. It matters at high altitude, where the Mach limit is reached before the airspeed limit."],
     ["V_MO", "maximum operating limit speed", "The highest airspeed at which the airplane may be flown on purpose in any phase of flight."],

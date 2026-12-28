@@ -28,7 +28,9 @@ What the site does instead (`src/lib/search-results.ts`):
 
 ### What a cleared cache costs
 
-Opening a glossary term from a chapter downloads and sanitizes the whole glossary page: 84 KB over the wire, 374 KB once sanitized, about half a second on a desktop the first time, and nothing after that. Nutshell caches by full URL including the `#section`, so every glossary term would download the glossary again. The vendored copy caches by the page URL without the `#`, so any number of terms share one download.
+Opening a glossary term from a chapter downloads and sanitizes the whole glossary page: 132 KB over the wire, 676 KB once sanitized, about a third of a second on a desktop the first time, and nothing after that. Nutshell caches by full URL including the `#section`, so every glossary term would download the glossary again. The vendored copy caches by the page URL without the `#`, so any number of terms share one download, whichever handbook they are opened from.
+
+The glossary page itself holds 1,141 headings and 2,800 links. Nutshell read the text of each heading and the color of each link right after changing the one before, which made the browser work out the whole page again every time: 7 seconds on a desktop. The vendored copy reads `textContent` and uses `currentColor`.
 
 ## Not answered yet
 

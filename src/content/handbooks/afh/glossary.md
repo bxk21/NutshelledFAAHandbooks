@@ -11,7 +11,7 @@ pages: "G-1 to G-19"
 
 ### 14 CFR
 
-(Title 14 of the Code of Federal Regulations. Federal regulations pertaining to aviation activity. Previously known as Federal Aviation Regulations.
+Title 14 of the Code of Federal Regulations. Federal regulations pertaining to aviation activity. Previously known as Federal Aviation Regulations.
 
 ### 100-Hour Inspection
 
@@ -997,7 +997,11 @@ The Mach speed at which some portion of the airflow over the wing first equals M
 
 ### Mach tuck
 
-A condition that can occur when operating a swept-wing airplane in the transonic speed range. A shock wave could form in the root portion of the wing and cause the air behind it to separate. This shock-induced separation causes the center of pressure to move aft. This, combined with the increasing amount of nose down force at higher speeds to maintain left flight, causes the nose to “tuck.” If not corrected, the airplane could enter a steep, sometimes unrecoverable dive. **Mach.** Speed relative to the speed of sound. Mach 1 is the speed of sound.
+A condition that can occur when operating a swept-wing airplane in the transonic speed range. A shock wave could form in the root portion of the wing and cause the air behind it to separate. This shock-induced separation causes the center of pressure to move aft. This, combined with the increasing amount of nose down force at higher speeds to maintain left flight, causes the nose to “tuck.” If not corrected, the airplane could enter a steep, sometimes unrecoverable dive.
+
+### Mach
+
+Speed relative to the speed of sound. Mach 1 is the speed of sound.
 
 ### Magnetic compass
 
@@ -1047,7 +1051,7 @@ The maximum weight, exclusive of usable fuel.
 
 An airspeed at which any further increase in angle of attack, increase in load factor, or reduction in power, would result in an immediate stall.
 
-### Minimum drag speed (L/DMAX)
+### Minimum drag speed (L/D<sub>MAX</sub>)
 
 The point on the total drag curve where the lift-to-drag ratio is the greatest. At this speed, total drag is minimized.
 
@@ -1805,7 +1809,7 @@ Landing gear operating speed. The maximum speed for extending or retracting the 
 
 ### V<sub>LOF</sub>
 
-Lift-off speed. The speed at which the aircraft departs the runway during takeoff.**.**
+Lift-off speed. The speed at which the aircraft departs the runway during takeoff.
 
 ### V<sub>MC</sub>
 
@@ -1813,11 +1817,11 @@ Minimum control airspeed. This is the minimum flight speed at which a twin-engin
 
 ### V<sub>MD</sub>
 
-Minimum drag speed.**.**
+Minimum drag speed.
 
 ### V<sub>MO</sub>
 
-Maximum operating speed expressed in knots.**.**
+Maximum operating speed expressed in knots.
 
 ### V<sub>NE</sub>
 
@@ -1825,7 +1829,7 @@ Never-exceed speed. Operating above this speed is prohibited since it may result
 
 ### V<sub>NO</sub>
 
-Maximum structural cruising speed. Do not exceed this speed except in smooth air. The upper limit of the green arc.**.**
+Maximum structural cruising speed. Do not exceed this speed except in smooth air. The upper limit of the green arc.
 
 ### V<sub>P</sub>
 
@@ -1849,7 +1853,7 @@ Designated speeds for a specific flight condition.
 
 ### V<sub>SSE</sub>
 
-Safe, intentional one-engine inoperative speed. The minimum speed to intentionally render the critical engine inoperative.**.**
+Safe, intentional one-engine inoperative speed. The minimum speed to intentionally render the critical engine inoperative.
 
 ### V-tail
 
@@ -1861,7 +1865,7 @@ Best angle-of-climb speed. The airspeed at which an airplane gains the greatest 
 
 ### V<sub>XSE</sub>
 
-Best angle of climb speed with one engine inoperative. The airspeed at which an airplane gains the greatest amount of altitude**.** in a given distance in a light, twin-engine airplane following an engine failure.
+Best angle of climb speed with one engine inoperative. The airspeed at which an airplane gains the greatest amount of altitude in a given distance in a light, twin-engine airplane following an engine failure.
 
 ### V<sub>Y</sub>
 
@@ -1869,7 +1873,7 @@ Best rate-of-climb speed. This airspeed provides the most altitude gain in a giv
 
 ### V<sub>YSE</sub>
 
-Best rate-of-climb speed with one engine inoperative. This airspeed provides the most altitude gain in a given period of time in a**.** light, twin-engine airplane following an engine failure.
+Best rate-of-climb speed with one engine inoperative. This airspeed provides the most altitude gain in a given period of time in a light, twin-engine airplane following an engine failure.
 
 ## W
 

@@ -80,11 +80,11 @@ function smallPieces(opList) {
   return { pieces: pieces.filter((p) => p.str.trim().length < 8).map((p) => ({ ...p, str: p.str.match(/^\w+/)?.[0] })).filter((p) => p.str), widths };
 }
 
-/** Splits a run at the small pieces it swallowed. */
+/** Splits a run at the small pieces it swallowed, all of them or only those after text that `after` matches. */
 function splitSmall(run, small) {
-  const { pieces, widths } = small;
+  const { pieces, widths, after } = small;
   // The run may begin with the small piece, and then all of it claims that size.
-  const first = pieces.find((p) => Math.abs(run.size - p.size) < 0.2 && Math.abs(p.x - run.x) < 1 && Math.abs(p.y - run.y) < 1 && run.str.startsWith(p.str) && run.str.trim().length > p.str.length);
+  const first = !after && pieces.find((p) => Math.abs(run.size - p.size) < 0.2 && Math.abs(p.x - run.x) < 1 && Math.abs(p.y - run.y) < 1 && run.str.startsWith(p.str) && run.str.trim().length > p.str.length);
   if (first) {
     const w = [...first.str].reduce((sum, c) => sum + (widths.get(c) ?? 0.5) * first.size, 0);
     return [{ ...run, w, str: first.str }, ...splitSmall({ ...run, x: run.x + w, w: run.w - w, y: Math.abs(first.line.y - run.y) < 5 ? first.line.y : run.y + 1.5, size: first.line.size, str: run.str.slice(first.str.length) }, small)];
@@ -103,7 +103,7 @@ function splitSmall(run, small) {
   for (const p of inside) {
     let at = -1;
     for (let i = run.str.indexOf(p.str, from); i >= 0; i = run.str.indexOf(p.str, i + 1)) if (at < 0 || Math.abs(starts[i] - p.x) < Math.abs(starts[at] - p.x)) at = i;
-    if (at < 0 || Math.abs(starts[at] - p.x) > 6) continue;
+    if (at < 0 || Math.abs(starts[at] - p.x) > 6 || (after && !after.test(run.str.slice(0, at)))) continue;
     cut(at);
     out.push({ ...run, x: starts[at], w: starts[at + p.str.length] - starts[at], y: p.y, size: Math.round(p.size * 10) / 10, str: p.str });
     from = at + p.str.length;
@@ -123,14 +123,14 @@ export function joinFractions(runs) {
   }
 }
 
-/** `resizedText`: look for subscripts pdfjs merged into their line (see smallPieces). */
+/** `resizedText`: look for subscripts pdfjs merged into their line (see smallPieces), or a pattern for the text before one. */
 export async function readPage(page, { resizedText = false } = {}) {
   const opList = await page.getOperatorList();
   const text = await page.getTextContent();
   const [, , width, height] = page.view;
 
   const runs = [];
-  const small = resizedText ? smallPieces(opList) : { pieces: [] };
+  const small = resizedText ? { ...smallPieces(opList), after: resizedText instanceof RegExp && resizedText } : { pieces: [] };
   for (const it of text.items) {
     if (!('str' in it) || !it.str.trim()) continue;
     const [a, b, , d, x, y] = it.transform;

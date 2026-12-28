@@ -17,8 +17,8 @@ tools/update/new/
 # minified from src/vendor/ by scripts/build-vendor.mjs
 public/vendor/
 
-# generated before each build by scripts/build-acronyms.mjs
-src/content/handbooks/*/acronyms.md
+# generated before each build by scripts/build-lists.mjs
+src/content/shared/
 
 test-results/
 playwright-report/

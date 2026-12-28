@@ -87,7 +87,7 @@ test('the Instrument Flying Handbook reads as one book with its divided chapters
   await page.goto('/');
   await expect(page.locator('main a[href^="/ifh/06-"]')).toHaveCount(2);
   await page.goto('/ifh/01-the-national-airspace-system');
-  const acronym = page.locator('#content a.nutshell-expandable[href^="/ifh/glossary#"]').first();
+  const acronym = page.locator('#content a.nutshell-expandable[href^="/glossary#"]').first();
   await acronym.click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/\w{4}/);
 });

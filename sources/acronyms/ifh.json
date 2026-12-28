@@ -4,7 +4,7 @@
   "sameInBase": [],
   "entries": [
     ["AC", "advisory circular", "An FAA publication that explains one acceptable way to meet a regulation. It is guidance, not a rule in itself."],
-    ["AC", "convective outlook", "A National Weather Service forecast of where severe and other thunderstorms are expected over the next days. This handbook calls it the severe weather outlook."],
+    ["AC", "convective outlook", "A forecast from the Storm Prediction Center of where thunderstorms, severe ones above all, are expected over the next eight days. The IFH calls it the severe weather outlook."],
     ["AFSS", "automated flight service station", "A flight service station that serves a large area by telephone and radio with weather briefings, flight plans and in-flight help."],
     ["AI", "attitude indicator", ""],
     ["ALT", "altitude", "On a transponder, the switch position that sends the aircraft’s altitude along with its code (Mode C or Mode S)."],
@@ -15,14 +15,13 @@
     ["ATCT", "airport traffic control tower", "The control tower, which directs aircraft on the runways and in the airspace near the airport."],
     ["ATD", "along-track distance", "The distance from a waypoint measured along the course line, as a GPS receiver shows it."],
     ["BCM", "back-course marker", "A marker beacon that shows the final approach fix, or another point, on a localizer back course."],
-    ["CL-MAX", "maximum coefficient of lift", "The most lift a wing can make for its size and airspeed. It is reached just before the wing stalls."],
     ["CWA", "Center Weather Advisory", "An unscheduled warning from an air route traffic control center’s weather staff about conditions that will affect flights within about the next two hours."],
     ["DA/DH", "decision altitude/decision height", "The point on a precision approach where the pilot must either see the runway environment and continue or start the missed approach. DA is measured from sea level, DH from the ground."],
     ["DIST", "distance", "A label on DME and navigation displays."],
     ["EGNOS", "European Geostationary Navigation Overlay Service", "Europe’s counterpart of WAAS: satellites and ground stations that correct GPS signals and make them more accurate."],
     ["EIS", "engine indicating system", "The part of an electronic flight display that shows engine power, temperatures, pressures and fuel."],
     ["EM", "electromagnetic", "Relating to electric and magnetic fields. Radio waves and light are electromagnetic waves."],
-    ["FA", "area forecast", "A forecast of clouds and general weather over several states. In the contiguous United States, Graphical Forecasts for Aviation have since replaced it."],
+    ["FA", "area forecast", "A forecast of clouds and general weather over a large area. Alaska still has them. In the contiguous United States, Graphical Forecasts for Aviation have replaced them."],
     ["FAP", "final approach point", "On an approach without a final approach fix, the point where the aircraft is established inbound after the procedure turn and may start the final descent."],
     ["FAWP", "final approach waypoint", "The waypoint where the final approach segment of a GPS approach begins."],
     ["FDS", "flight director system", "A system that works out the pitch and bank needed to follow a chosen path and shows them to the pilot as command bars."],
@@ -38,9 +37,8 @@
     ["IM", "inner marker", "A marker beacon between the middle marker and the runway threshold on Category II and III instrument landing systems."],
     ["IRS", "inertial reference system", "A set of gyros and accelerometers that work out position, heading and attitude from the aircraft’s own motion, without outside signals."],
     ["ISA", "international standard atmosphere", ""],
-    ["L/DMAX", "maximum lift-to-drag ratio", "The point where the airplane makes the most lift for its drag, which is also where total drag is lowest. It gives the best glide."],
     ["LF/MF", "low frequency and medium frequency", "The radio bands from 30 kHz to 3 MHz. Nondirectional beacons and AM broadcast stations transmit in them."],
-    ["LLWAS", "low-level wind shear alert system", "Wind sensors around an airport that warn controllers when the wind at one differs sharply from the others, a sign of wind shear."],
+    ["LLWAS", "low-level wind shear alert system", "Wind sensors around an airport that warn the tower of wind shear and microbursts."],
     ["LNAV", "lateral navigation", "Guidance left and right along a course. On an approach chart, minimums for flying without vertical guidance."],
     ["LNAV/VNAV", "lateral navigation/vertical navigation", "An approach flown with both course and glidepath guidance, from WAAS or from a barometric system."],
     ["LOA", "letter of agreement", "A written agreement between air traffic facilities, or with other parties, on how they will handle traffic."],
@@ -85,7 +83,7 @@
     ["VNAV", "vertical navigation", "Guidance up and down along a planned path."],
     ["VOR/NDB", "very-high frequency omnidirectional range or nondirectional radio beacon", "Either of the two kinds of ground radio station used for navigation."],
     ["WGS-84", "World Geodetic System of 1984", "The model of the Earth’s shape that GPS uses for positions and altitudes."],
-    ["WW", "severe weather watch", "A bulletin that marks out an area where severe thunderstorms or tornadoes are possible."]
+    ["WW", "severe weather watch", "A bulletin that marks out an area where severe thunderstorms or tornadoes are possible over the next hours."]
   ],
   "contexts": {
     "AC": {
@@ -93,8 +91,7 @@
     }
   },
   "misprints": {
-    "VSO": "V_S0",
-    "VFE": "V_FE"
+    "V_SO": "S0"
   },
   "ignore": {
     "words": {

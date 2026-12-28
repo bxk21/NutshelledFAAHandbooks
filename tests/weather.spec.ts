@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// The Aviation Weather Handbook: numbered sections, real tables, coded reports, no glossary of its own.
+// The Aviation Weather Handbook: numbered sections, real tables, coded reports.
 const OBSERVATIONS = '/awh/24-observations';
 
 test('a table named in the text opens in place, with its rows', async ({ page }) => {
@@ -25,11 +25,11 @@ test('"Appendix G" opens the list of websites in place', async ({ page }) => {
   await expect(bubble.locator('a[href="https://www.faa.gov/pilots/safety/notams_tfr"]')).toBeVisible();
 });
 
-test('its words open the glossary of the Pilot’s Handbook', async ({ page }) => {
+test('its words open the glossary', async ({ page }) => {
   await page.goto('/awh/07-earth-atmosphere-heat-imbalances');
-  await expect(page.locator('header a', { hasText: 'Glossary' })).toHaveAttribute('href', '/phak/glossary');
+  await expect(page.locator('header a', { hasText: 'Glossary' })).toHaveAttribute('href', '/glossary');
   await page.goto('/awh/06-water-vapor');
-  await page.locator('#content a.nutshell-expandable[href^="/phak/glossary#"]').first().click();
+  await page.locator('#content a.nutshell-expandable[href^="/glossary#"]').first().click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/\w{4}/);
 });
 

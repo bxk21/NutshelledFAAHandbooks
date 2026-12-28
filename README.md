@@ -6,7 +6,7 @@ Built for touchscreens first, with light and dark themes, and hosted free as a s
 
 ## What is in it
 
-Every chapter and appendix of four handbooks, and the glossary of the three that have one. Each handbook also has an acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
+Every chapter and appendix of four handbooks, one glossary made of the three they print, and one acronym page written for this site. It is online at <https://nutshelled-faa-handbooks.vercel.app/>.
 
 | Handbook | Edition | Source |
 |---|---|---|
@@ -35,14 +35,14 @@ npm run test:e2e       # browser tests, desktop and phone (run `npm run build` f
 npm run screenshots    # phone and desktop screenshots, light and dark, into test-results/
 ```
 
-Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). How new FAA editions are taken in automatically: [docs/updates.md](docs/updates.md). How acronyms are found and explained: [docs/acronyms.md](docs/acronyms.md). How places are remembered and the site is saved for offline use: [docs/offline.md](docs/offline.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
+Converting a handbook part, and how to fix what the converter gets wrong: [docs/conversion.md](docs/conversion.md). How new FAA editions are taken in automatically: [docs/updates.md](docs/updates.md). How the shared glossary is made: [docs/glossary.md](docs/glossary.md), and which of its entries could say more: [docs/glossary-review.md](docs/glossary-review.md). How acronyms are found and explained: [docs/acronyms.md](docs/acronyms.md). How places are remembered and the site is saved for offline use: [docs/offline.md](docs/offline.md). Why the site uses Nutshell the way it does: [docs/risks.md](docs/risks.md).
 
 ### How it fits together
 
 - **Content**: Markdown per chapter in `src/content/handbooks/`, converted once from the FAA PDFs and committed. Figures are WebP in `public/figures/`.
 - **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns references to figures, tables, sections, chapters and appendices and the first use of each glossary term and acronym into Nutshell links.
 - **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place.
-- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with five small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
+- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with six small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
 
 ## Deploying
 
@@ -58,4 +58,4 @@ Both hosts below are free for a site like this. Neither needs an account until y
 
 1. In the Cloudflare dashboard choose Workers & Pages, then Create, then Pages, then Connect to Git, and pick this repository.
 2. Set the build command to `npm run build` and the output directory to `dist`. Pages reads the Node version from `.nvmrc`.
-3. Save and deploy. Pages serves `/phak/glossary` from `glossary.html` without further setup.
+3. Save and deploy. Pages serves `/glossary` from `glossary.html`, and reads the redirects in `public/_redirects`, without further setup.

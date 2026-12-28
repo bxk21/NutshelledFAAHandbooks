@@ -39,7 +39,7 @@
     ["V_S", "stalling speed", "The stalling speed, or the slowest steady speed at which the airplane can still be controlled."]
   ],
   "notDefinitions": { "about": "MSL opens the glossary's “Altitude (MSL)”, which is the same thing.", "AOA": "and more induced drag", "MSL": "mean sea level" },
-  "misprints": { "V_SO": "S0", "VSO": "V_S0", "VREF": "V_REF", "VEF": "V_EF", "VMCA": "V_MCA", "VMCG": "V_MCG", "VYSE": "V_YSE", "VNE": "V_NE", "VFE": "V_FE" },
+  "misprints": { "V_SO": "S0" },
   "ignore": { "words": { "ordinary words in capitals": ["UP", "IN", "NO", "GO"], "formulas and notation": ["DV", "SE"] } },
   "glossary": {
     "about": "Glossary headings whose bracketed letters are not an abbreviation of the term.",

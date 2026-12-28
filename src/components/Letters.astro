@@ -1,0 +1,11 @@
+---
+interface Props {
+  headings: { slug: string; text: string }[];
+}
+const { headings } = Astro.props;
+---
+<nav aria-label="Letters" data-pagefind-ignore>
+  <ul class="glossary-letters">
+    {headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+  </ul>
+</nav>

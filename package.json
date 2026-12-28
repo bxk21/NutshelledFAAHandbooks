@@ -6,14 +6,14 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "predev": "node scripts/build-vendor.mjs && node scripts/build-acronyms.mjs",
+    "predev": "node scripts/build-vendor.mjs && node scripts/build-lists.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/build-vendor.mjs && node scripts/build-acronyms.mjs",
-    "build": "astro build --force && node scripts/check-headings.mjs dist && pagefind --site dist && node scripts/build-offline.mjs dist",
+    "prebuild": "node scripts/build-vendor.mjs && node scripts/build-lists.mjs",
+    "build": "astro build --force && node scripts/check-headings.mjs dist && pagefind --site dist && node scripts/build-subscripts.mjs dist && node scripts/build-offline.mjs dist",
     "preview": "astro preview",
     "check": "astro check",
     "check:headings": "node scripts/check-headings.mjs dist",
-    "check:acronyms": "node scripts/build-acronyms.mjs --check",
+    "check:acronyms": "node scripts/build-lists.mjs --check",
     "fetch:pdfs": "node tools/fetch-pdfs.mjs",
     "convert": "node tools/convert/convert.mjs",
     "convert:all": "node tools/convert/convert-all.mjs",

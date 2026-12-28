@@ -5,6 +5,7 @@
 // the glideslope in one chapter and groundspeed in another. Where the text never
 // says, the glossary's own "Term (ABC)" headings are used, and after that the
 // entries written for this site in sources/acronyms/.
+import { plainText } from './subscript.mjs';
 
 /** An acronym as printed: 2+ characters, mostly capitals, optional plural s. */
 export const ACRONYM_RE = /(?<![\w/.-])([A-Z][A-Z0-9]*(?:[/&-][A-Z0-9]+)*[A-Z0-9])(s|’s)?(?![\w/-])/g;
@@ -86,7 +87,7 @@ export function paragraphs(markdown) {
   const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<(figure|pre)[\s\S]*?<\/\1>/g, '').replace(/`[^`\n]*`/g, '');
   for (const block of body.split(/\n\n+/)) {
     const h = block.match(/^#{1,6} (.*)$/);
-    if (h) section = plain(h[1]).trim();
+    if (h) section = plainText(h[1]);
     for (const line of block.split('\n')) {
       const text = plain(line.replace(/^(#{1,6}|-|\d+\.|[a-z]\.) /, '')).trim();
       if (text) out.push({ text, section, heading: Boolean(h) });

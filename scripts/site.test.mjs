@@ -97,10 +97,10 @@ test('a term links at its first use in each h2 section, longest form first', () 
     ],
   };
   assert.deepEqual(transform(tree), [
-    ['/phak/glossary#Liftcoefficient', ':Lift coefficient'],
-    ['/phak/glossary#Lift', ':lift'],
-    ['/phak/glossary#Drag', ':drag'],
-    ['/phak/glossary#Lift', ':Lift'],
+    ['/glossary#Liftcoefficient', ':Lift coefficient'],
+    ['/glossary#Lift', ':lift'],
+    ['/glossary#Drag', ':drag'],
+    ['/glossary#Lift', ':Lift'],
   ]);
 });
 
@@ -126,7 +126,7 @@ test('a "See X." entry links straight to X, and figure references open the figur
     ],
   };
   assert.deepEqual(transform(tree), [
-    ['/phak/glossary#Lift', ':LFT'],
+    ['/glossary#Lift', ':LFT'],
     [figureHash('4-2', 'Standard sea level pressure.'), ':Figure 4-2'],
   ]);
 });
@@ -182,18 +182,18 @@ test('appendices, and what is numbered with their letters, open', () => {
   assert.deepEqual(refs.unexplained(), [], 'so does a table of shorthand');
 });
 
-test('a term with a rule links only where the rule lets it, or where the rule says', () => {
+test('a term with a rule links only where the rule lets it', () => {
   const refs = buildReferences({
     handbook: 'phak', parts: PARTS, glossary: GLOSSARY,
-    termRules: { Drag: { chapters: [14] }, Lift: { unless: 'to ‹lift' }, Station: { when: 'weight', otherwise: '/x#Station' } },
+    termRules: { Drag: { chapters: [14] }, Lift: { unless: 'to ‹lift' }, Station: { when: 'weight' } },
   });
   const found = (text, slug = '04-principles-of-flight') => refs.matchTerms(text, slug).map((t) => t.href);
   assert.deepEqual(found('Drag.'), []);
-  assert.deepEqual(found('Drag.', '14-airport-operations'), ['/phak/glossary#Drag']);
+  assert.deepEqual(found('Drag.', '14-airport-operations'), ['/glossary#Drag']);
   assert.deepEqual(found('Begin to lift the nose.'), []);
-  assert.deepEqual(found('The lift grows.'), ['/phak/glossary#Lift']);
-  assert.deepEqual(found('Weight at a station.'), ['/phak/glossary#Station']);
-  assert.deepEqual(found('A radio station.'), ['/x#Station']);
+  assert.deepEqual(found('The lift grows.'), ['/glossary#Lift']);
+  assert.deepEqual(found('Weight at a station.'), ['/glossary#Station']);
+  assert.deepEqual(found('A radio station.'), []);
   assert.deepEqual(buildReferences({ handbook: 'phak', parts: PARTS, glossary: GLOSSARY, skipTerms: ['Drga'] }).unknownTerms, ['Drga']);
 });
 
@@ -201,8 +201,8 @@ test('the words around an acronym can decide which meaning it opens', () => {
   const acronyms = { ...ACRONYMS, contexts: { GS: { glideslope: 'LOC and ‹' } } };
   const refs = buildReferences({ handbook: 'phak', parts: PARTS, glossary: GLOSSARY, acronyms });
   const opens = (text) => refs.acronymsIn(text, '04-principles-of-flight').at(-1).to.href;
-  assert.equal(opens('Fly the LOC and GS.'), '/phak/acronyms#GSglideslope');
-  assert.equal(opens('Compute the GS.'), '/phak/acronyms#GSgroundspeed');
+  assert.equal(opens('Fly the LOC and GS.'), '/acronyms#GSglideslope');
+  assert.equal(opens('Compute the GS.'), '/acronyms#GSgroundspeed');
 });
 
 test('a second handbook’s glossary comes before an entry inherited from the first', () => {
@@ -211,21 +211,33 @@ test('a second handbook’s glossary comes before an entry inherited from the fi
     glossary: '### Localizer (LOC)\n\nThe course part of an ILS.\n',
     acronyms: { entries: [['LOC', 'loss of control', 'Bad.', true]] },
   });
-  assert.equal(refs.acronym('LOC', '01-intro').href, '/ifh/glossary#LocalizerLOC');
+  assert.equal(refs.acronym('LOC', '01-intro').href, '/glossary#LocalizerLOC');
 });
 
 test('an acronym opens the meaning its own chapter spells out, and the usual one elsewhere', () => {
-  assert.deepEqual(transform(page('Check the GS.')), [['/phak/acronyms#GSgroundspeed', ':GS']]);
-  assert.deepEqual(transform(page('Check the GS.'), '14-airport-operations'), [['/phak/acronyms#GSglideslope', ':GS']]);
+  assert.deepEqual(transform(page('Check the GS.')), [['/acronyms#GSgroundspeed', ':GS']]);
+  assert.deepEqual(transform(page('Check the GS.'), '14-airport-operations'), [['/acronyms#GSglideslope', ':GS']]);
 });
 
 test('coded weather reports, places and codes are not linked', () => {
   assert.deepEqual(transform(page('METAR KGGG 161753Z AUTO ILS', 'Go to OK by A1.')), []);
 });
 
-test('a glossary entry links other entries but not itself, and ends with where to read more', () => {
-  const tree = { type: 'root', children: [el('h3', [text('Lift')]), el('p', [text('Lift opposes drag.')])] };
-  assert.deepEqual(transform(tree, 'glossary'), [['#Drag', ':drag'], ['/phak/14-airport-operations#LiftonApproach', ':Lift on Approach']]);
+test('a glossary entry links other entries but not itself, and ends with where to read more in each handbook', () => {
+  const afh = buildReferences({
+    handbook: 'afh', glossary: '### Lift\n\nWhat holds an airplane up.\n',
+    parts: [{ slug: '02-lift', chapter: 2, title: 'Lift', markdown: '## Lift and V<sub>X</sub>\n\nMore lift.\n\n## Flaps\n\nLift, lift.\n\nLift.\n' }],
+  });
+  const read = (from) => {
+    const tree = { type: 'root', children: [el('h3', [text('Lift')]), { type: 'raw', value: `<!--from ${from}-->` }, el('p', [text('Lift opposes drag.')])] };
+    rehypeFaaLinks({ books: [references, afh] })(tree, { path: 'src/content/shared/glossary.md' });
+    assert.ok(!tree.children.some((n) => n.type === 'raw'), 'the marker is gone');
+    return [links(tree), words(tree)];
+  };
+  const more = [['/phak/14-airport-operations#LiftonApproach', ':Lift on Approach'], ['/afh/02-lift#LiftandVX', ':Lift and VX']];
+  assert.deepEqual(read('phak afh')[0], [['#Drag', ':drag'], ...more]);
+  assert.deepEqual(read('afh')[0], more, 'a definition links the words its own handbook links');
+  assert.match(read('phak')[1], /\(PHAK Ch\. 14\).*\(AFH Ch\. 2\)$/);
 });
 
 test('"Figure 5-1" opens the first of 5-1A and 5-1B, and "Figure 4-2A" opens the undivided 4-2', () => {
@@ -244,15 +256,14 @@ test('"Figure 5-1" opens the first of 5-1A and 5-1B, and "Figure 4-2A" opens the
 
 test('a second handbook links an acronym its ignore list would hide, when the first explains it', () => {
   const refs = buildReferences({ handbook: 'afh', parts: [{ slug: '01-intro', chapter: 1, title: 'Intro', markdown: '## Introduction\n\nThe ILS at KILS.\n' }], base: references, acronyms: { ignore: { patterns: ['[KI][A-Z]{2,3}'] } } });
-  assert.equal(refs.acronym('ILS', '01-intro')?.href, '/phak/acronyms#ILSinstrumentlandingsystem');
+  assert.equal(refs.acronym('ILS', '01-intro')?.href, '/acronyms#ILSinstrumentlandingsystem');
   assert.equal(refs.acronym('KILS', '01-intro'), null);
 });
 
 test('a second handbook opens the first one’s explanation, unless it means something else by the letters', () => {
   const chapter = (markdown) => [{ slug: '01-intro', chapter: 1, title: 'Intro', markdown: `## Introduction\n\n${markdown}\n` }];
   const refs = buildReferences({ handbook: 'afh', parts: chapter('Tune the ILS with the global sensor (GS). Hold VSO.'), base: references, acronyms: { entries: [['V_S0', 'stall speed', 'Slowest.']], misprints: { VSO: 'V_S0' } } });
-  assert.equal(refs.acronym('ILS', '01-intro').href, '/phak/acronyms#ILSinstrumentlandingsystem');
-  assert.match(refs.acronym('GS', '01-intro').href, /^\/afh\/acronyms#GSglobalsensor/);
-  assert.match(refs.acronym('VSO', '01-intro').href, /^\/afh\/acronyms#VS0/);
-  assert.deepEqual(refs.acronymPage().borrowed.map((b) => b.abbr), ['ILS']);
+  assert.equal(refs.acronym('ILS', '01-intro').href, '/acronyms#ILSinstrumentlandingsystem');
+  assert.match(refs.acronym('GS', '01-intro').href, /^\/acronyms#GSglobalsensor/);
+  assert.match(refs.acronym('VSO', '01-intro').href, /^\/acronyms#VS0/);
 });

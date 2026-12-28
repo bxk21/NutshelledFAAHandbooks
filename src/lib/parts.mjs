@@ -10,9 +10,9 @@ export const SECTION = String.raw`(?:\d+|[A-Z])(?:\.\d+)+`;
 /** The number some handbooks put before a heading: "24.3.1 ASOS". */
 export const NUMBER_RE = new RegExp(`^(${SECTION}) `);
 
-const RANK = { chapter: 0, appendix: 1, glossary: 2, acronyms: 3 };
+const RANK = { chapter: 0, appendix: 1, glossary: 2 };
 
-/** The order of a book: chapters and their sections, appendices, glossary, acronyms. */
+/** The order of a book: chapters and their sections, appendices, glossary. */
 export function bookOrder(a, b) {
   return (RANK[a.kind] ?? 0) - (RANK[b.kind] ?? 0)
     || (a.chapter ?? 0) - (b.chapter ?? 0)

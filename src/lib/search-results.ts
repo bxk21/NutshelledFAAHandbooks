@@ -14,6 +14,7 @@
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import type { PagefindResultData, PagefindSubResult } from './pagefind';
 import { NUMBER_RE } from './parts.mjs';
+import { withSubscripts } from './subscript.mjs';
 
 export interface Hit {
   key: string;
@@ -24,31 +25,37 @@ export interface Hit {
   pageHref: string;
   source: string;
   excerpt: string;
+  /** What this section writes with a subscript, as V_X: Pagefind keeps plain text. */
+  symbols?: string[];
 }
 
-/** Pagefind indexes dist/phak/glossary.html; the site serves /phak/glossary. */
+/** Pagefind indexes dist/glossary.html; the site serves /glossary. */
 const cleanUrl = (url: string) => url.replace(/\.html(?=#|$)/, '');
 
 const score = (sub: PagefindSubResult) => (sub.weighted_locations ?? []).reduce((sum, l) => sum + l.balanced_score, 0);
 
-/** "Ground effect", "Ground effects" and "V-speeds (V speeds)" are all about "ground effect" or "V speeds". */
-function isAbout(title: string, term: string) {
+/** How well a title names the search: 2 for "Ground effects" and "ground effect", 1 for "CLR (clear icing)" and "clear icing". */
+function naming(title: string, term: string) {
   const plain = (t: string) => normalize(t).replace(/s$/, '');
   title = title.replace(NUMBER_RE, ''); // "24.3.1 ASOS"
   const [, before, inside] = title.match(/^(.*?)\s*\(([^)]*)\)$/) ?? ['', title, ''];
-  return [title, before, inside].some((t) => t && plain(t) === plain(term));
+  const names = (t: string) => Boolean(t) && plain(t) === plain(term);
+  return names(title) || names(before) ? 2 : names(inside) ? 1 : 0;
 }
+
+/** /subscripts.json, written by scripts/build-subscripts.mjs: the symbols of each section, by its address. */
+export type Symbols = Record<string, string[]>;
 
 /**
  * Sections named after the search come first. Otherwise pages keep Pagefind's
  * order; within a page, Pagefind lists sections in page order, so rank them.
  */
-export function hitsFrom(pages: PagefindResultData[], term: string, perPage = 3): Hit[] {
+export function hitsFrom(pages: PagefindResultData[], term: string, symbols: Symbols = {}, perPage = 3): Hit[] {
   const hits: Hit[] = [];
   for (const page of pages) {
     const pageUrl = cleanUrl(page.url).split('#')[0];
     const pageTitle = page.meta.title ?? pageUrl;
-    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => Number(isAbout(b.title, term)) - Number(isAbout(a.title, term)) || score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
+    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => naming(b.title, term) - naming(a.title, term) || score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
     for (const sub of subs.slice(0, perPage)) {
       hits.push({
         key: cleanUrl(sub.url),
@@ -57,11 +64,14 @@ export function hitsFrom(pages: PagefindResultData[], term: string, perPage = 3)
         pageHref: cleanUrl(sub.url),
         source: sub.title === pageTitle ? pageTitle : `${pageTitle} › ${sub.title}`,
         excerpt: sub.excerpt,
+        symbols: symbols[cleanUrl(sub.url)],
       });
     }
   }
-  return hits.sort((a, b) => Number(isAbout(b.title, term)) - Number(isAbout(a.title, term)));
+  return hits.sort((a, b) => naming(b.title, term) - naming(a.title, term));
 }
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 interface HitParts {
   source: HTMLElement;
@@ -78,7 +88,7 @@ function createHit(hit: Hit): HTMLElement {
   const title = document.createElement('p');
   const link = document.createElement('a');
   link.href = hit.nutshellHref;
-  link.textContent = `:${hit.title}`;
+  link.innerHTML = `:${withSubscripts(escapeHtml(hit.title), hit.symbols)}`;
   title.append(link);
   const excerpt = document.createElement('p');
   excerpt.className = 'excerpt';
@@ -94,9 +104,9 @@ function createHit(hit: Hit): HTMLElement {
 function fillHit(el: HTMLElement, hit: Hit) {
   const parts = partsOf.get(el);
   if (!parts) return;
-  parts.source.textContent = hit.source;
+  parts.source.innerHTML = withSubscripts(escapeHtml(hit.source), hit.symbols);
   // Pagefind builds excerpts from indexed text, escaped, with <mark> around matches.
-  parts.excerpt.innerHTML = hit.excerpt;
+  parts.excerpt.innerHTML = withSubscripts(hit.excerpt, hit.symbols);
 }
 
 export function closeBubblesIn(el: Element) {

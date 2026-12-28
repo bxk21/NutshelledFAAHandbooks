@@ -1317,7 +1317,7 @@ A United States Government independent organization responsible for investigatio
 
 ### NAVAID
 
-Naviagtional aid.
+Navigational aid.
 
 ### NAV/COM
 
@@ -1593,7 +1593,11 @@ Transmitted from the GPS satellite, these allow the aircraft’s receiver to det
 
 ### RB
 
-See relative bearing. **RBI.** See relative bearing indicator.
+See relative bearing.
+
+### RBI
+
+See relative bearing indicator.
 
 ### RCO
 

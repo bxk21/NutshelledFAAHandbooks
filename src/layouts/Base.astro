@@ -7,13 +7,8 @@ import handbooks from '../../sources/handbooks.json';
 interface Props {
   title: string;
   description?: string;
-  /** The handbook being read, whose glossary and acronyms the header links. */
-  handbook?: string;
 }
-const { title, description, handbook } = Astro.props;
-// A handbook without a glossary uses the Pilot's Handbook's, as its links do.
-const parts = handbook ? handbooks[handbook as keyof typeof handbooks].parts : [];
-const glossary = parts.some((p) => p.kind === 'glossary') ? handbook : 'phak';
+const { title, description } = Astro.props;
 const filters = Object.values(handbooks).map((h) => h.shortTitle);
 ---
 <!doctype html>
@@ -43,8 +38,8 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
       <a class="site-name" href="/">Nutshelled FAA Handbooks</a>
       <nav aria-label="Handbooks">
         <a href="/">Chapters</a>
-        {handbook && <a href={`/${glossary}/glossary`}>Glossary</a>}
-        {handbook && <a href={`/${handbook}/acronyms`}>Acronyms</a>}
+        <a href="/glossary">Glossary</a>
+        <a href="/acronyms">Acronyms</a>
       </nav>
       <button class="header-button" type="button" id="options-button">Options</button>
       <button class="header-button" type="button" id="theme-toggle">Theme</button>

@@ -8,10 +8,13 @@
 //    the chapter sections that say most about them.
 // The Markdown under src/content stays the FAA's text; links are generated
 // here so they follow when the glossary or a chapter changes.
+import handbooks from '../../sources/handbooks.json' with { type: 'json' };
 import { isCoded } from './acronyms.mjs';
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import { LABEL, NUMBER_RE, SECTION } from './parts.mjs';
 import { loadReferences } from './references.mjs';
+import { FROM_RE } from './shared-lists.mjs';
+import { pieces } from './subscript.mjs';
 
 /** "Figure 10-6", or a list: "Figures 10-6, 10-7 and 10-8". */
 const listOf = (word, number) => new RegExp(String.raw`\b${word}s? ${number}\b(?:(?:,? and |,? or |, | through | to )${number}\b)*`, 'g');
@@ -22,13 +25,19 @@ const CHAPTER_RE = /\bChapter (\d+)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 const TABLE_CAPTION_RE = new RegExp(`^Table ${LABEL}\\.`);
 const APPENDIX_RE = /\bAppendix ([A-Z])\b(?!-)(?:, [“"]?([A-Z][^.,;:)”"]*))?/g;
 
+/** `text` may hold subscripts as V_X. */
 const link = (href, text) => ({
   type: 'element',
   tagName: 'a',
   properties: { href, className: ['xref'] },
   // Nutshell expands links that start with a colon; without scripts it is only noise (Base.astro hides it).
-  children: [{ type: 'element', tagName: 'span', properties: { className: ['colon'] }, children: [{ type: 'text', value: ':' }] }, { type: 'text', value: text }],
+  children: [
+    { type: 'element', tagName: 'span', properties: { className: ['colon'] }, children: [{ type: 'text', value: ':' }] },
+    ...pieces(text).map(([value, isSub]) => (isSub ? subscript(value) : { type: 'text', value })),
+  ],
 });
+
+const subscript = (value) => ({ type: 'element', tagName: 'sub', properties: {}, children: [{ type: 'text', value }] });
 
 // "AC 150/5300-13, Airport Design, Chapter 3" and "Figure 3-1 in AC 150/5300-13" are another document's.
 const OTHER = String.raw`(?:\bAC (?:No\. )?\d[\w/.-]*|\bAIM\b|Aeronautical Information Manual|FAA-[A-Z]+-[\w-]+|Advisory Circular)`;
@@ -64,9 +73,7 @@ function linkSubscripts(node, find) {
     const href = base && find(base, sub.value);
     if (!href) continue;
     text.value = text.value.slice(0, -base.length);
-    const a = link(href, base);
-    a.children.push({ type: 'element', tagName: 'sub', properties: {}, children: [sub] });
-    kids.splice(i + 1, 3, a);
+    kids.splice(i + 1, 3, link(href, `${base}_${sub.value}`));
   }
 }
 
@@ -128,25 +135,45 @@ function crossReferences(value, slug, refs) {
   return hits;
 }
 
-/** "Read more: Lift (Ch. 5), …" for one glossary or acronym entry. */
+/**
+ * Up to `max` sections about an entry: the best one of each handbook, then the
+ * second ones. Where a heading names the entry, sections that only mention it are left out.
+ */
+function sectionsAbout({ href, names }, books, max = 4) {
+  const all = books.map((refs) => refs.related(href, names).map((s) => ({ ...s, handbook: refs.handbook })));
+  const anyNamed = all.flat().some((s) => s.named);
+  const found = all.map((sections) => sections.filter((s) => s.named || !anyNamed));
+  const inTurn = [0, 1, 2].flatMap((i) => found.flatMap((sections) => sections[i] ?? [])).slice(0, max);
+  return books.flatMap((refs) => inTurn.filter((s) => s.handbook === refs.handbook));
+}
+
+/** "Read more: Lift (PHAK Ch. 5); …" for one glossary or acronym entry. */
 function readMore(sections) {
   const children = [{ type: 'text', value: 'Read more: ' }];
   sections.forEach((s, i) => {
     if (i) children.push({ type: 'text', value: '; ' });
-    children.push(link(s.href, s.text), { type: 'text', value: s.appendix ? ` (App. ${s.appendix})` : ` (Ch. ${s.chapter})` });
+    const part = s.appendix ? `App. ${s.appendix}` : `Ch. ${s.chapter}`;
+    children.push(link(s.href, s.marked), { type: 'text', value: ` (${s.handbook.toUpperCase()} ${part})` });
   });
   return { type: 'element', tagName: 'p', properties: { className: ['read-more'], 'data-pagefind-ignore': '' }, children };
 }
+
+/** The directory of the pages all the handbooks share (scripts/build-lists.mjs). */
+const SHARED = 'shared';
+const HANDBOOKS = Object.keys(handbooks);
 
 export default function rehypeFaaLinks(options = {}) {
   return (tree, file) => {
     const path = file.path ?? file.history?.[0] ?? '';
     const [, handbook, slug] = path.match(/([^/]+)\/([^/]+)\.md$/) ?? [];
     if (!handbook) return;
-    const refs = options.references ?? loadReferences(handbook);
-    // In these two parts every h3 is an entry, and each entry is read on its own.
-    const isEntries = slug === 'glossary' || slug === 'acronyms';
-    const isList = refs.lists?.has(slug); // abbreviations that explain themselves
+    // On the glossary and the acronym page every h3 is an entry, read on its own, and
+    // each definition is linked the way the handbook it comes from links its text.
+    const isEntries = handbook === SHARED;
+    const page = isEntries ? `/${slug}` : `/${handbook}/${slug}`;
+    const books = isEntries ? (options.books ?? HANDBOOKS.map(loadReferences)) : [options.references ?? loadReferences(handbook)];
+    let [refs] = books;
+    const isList = !isEntries && refs.lists?.has(slug); // abbreviations that explain themselves
 
     let self = null; // the entry being read, which must not link to itself
     let sectionHeading = '';
@@ -154,12 +181,17 @@ export default function rehypeFaaLinks(options = {}) {
     const out = [];
     const closeEntry = () => {
       if (!self) return;
-      const about = refs.related(self.href, self.names);
+      const about = sectionsAbout(self, books);
       if (about.length) out.push(readMore(about));
       self = null;
     };
 
     for (const node of tree.children) {
+      const from = isEntries && node.type === 'raw' && node.value.trim().match(FROM_RE)?.[1].split(' ')[0];
+      if (from) {
+        refs = books.find((b) => b.handbook === from) ?? books[0];
+        continue;
+      }
       if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
         // The section about a word comes before those that only use it.
         node.properties = { ...node.properties, 'data-pagefind-weight': '8' };
@@ -169,7 +201,7 @@ export default function rehypeFaaLinks(options = {}) {
         if (isEntries || /^h[12]$/.test(node.tagName)) used = new Set();
         if (isEntries && node.tagName === 'h3') {
           const [, base, inner] = text.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [null, text, ''];
-          self = { href: `/${handbook}/${slug}${sectionHash(text)}`, names: slug === 'acronyms' ? [inner] : [base] };
+          self = { href: `${page}${sectionHash(text)}`, names: slug === 'acronyms' ? [inner] : [base] };
         }
         out.push(node);
         continue;
@@ -184,7 +216,7 @@ export default function rehypeFaaLinks(options = {}) {
       if (TABLE_CAPTION_RE.test(textOf(node))) continue; // a table's caption
       if (node.type !== 'element' || !['p', 'ul', 'ol', 'blockquote'].includes(node.tagName)) continue;
 
-      const here = (href) => (href.startsWith(`/${handbook}/${slug}#`) ? href.slice(href.indexOf('#')) : href);
+      const here = (href) => (href.startsWith(`${page}#`) ? href.slice(href.indexOf('#')) : href);
       const take = (href, name) => {
         if (used.has(href) || href === self?.href || name === sectionHeading) return false;
         used.add(href);

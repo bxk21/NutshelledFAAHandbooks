@@ -3,50 +3,52 @@
 // passed over, so this never holds an update back.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadReferences } from '../src/lib/references.mjs';
+import { sectionHash } from '../src/lib/nutshell-match.mjs';
+import { loadReferences, sharedGlossary } from '../src/lib/references.mjs';
+import { plainText } from '../src/lib/subscript.mjs';
 
 const slugOf = (refs, chapter) => (chapter === 'glossary' ? chapter : refs.chapters.get(chapter).slug);
 
 const TERMS = [
   // handbook, chapter, sentence with the word in ‹›, what it opens (null: nothing)
-  ['phak', 5, 'With the aircraft in a nose-high ‹attitude›, there is a vertical component of thrust.', '/afh/glossary#Attitude'],
-  ['phak', 2, 'For example, ‹attitude› affects the quality of decisions.', '/phak/glossary#Attitude'],
-  ['phak', 12, 'An approaching ‹front› of any type brings a change in the weather.', '/phak/glossary#Front'],
+  ['phak', 5, 'With the aircraft in a nose-high ‹attitude›, there is a vertical component of thrust.', '/glossary#Attitude'],
+  ['phak', 2, 'For example, ‹attitude› affects the quality of decisions.', '/glossary#Attitude'],
+  ['phak', 12, 'An approaching ‹front› of any type brings a change in the weather.', '/glossary#Front'],
   ['phak', 14, 'The aircraft is parked in ‹front› of the terminal.', null],
-  ['phak', 14, 'Read back your complete ATC ‹clearance› with your aircraft call sign.', '/phak/glossary#Clearance'],
+  ['phak', 14, 'Read back your complete ATC ‹clearance› with your aircraft call sign.', '/glossary#Clearance'],
   ['phak', 17, 'A pilot must have a medical ‹clearance› from an examiner.', null],
-  ['phak', 8, 'Deviation depends on the heading: a compass error called ‹deviation›.', '/phak/glossary#Deviation'],
+  ['phak', 8, 'Deviation depends on the heading: a compass error called ‹deviation›.', '/glossary#Deviation'],
   ['phak', 14, 'Any ‹deviation› from the taxi instructions is a pilot error.', null],
-  ['phak', 16, 'As the aircraft drifts off ‹course›, the needle moves.', '/phak/glossary#Course'],
+  ['phak', 16, 'As the aircraft drifts off ‹course›, the needle moves.', '/glossary#Course'],
   ['phak', 2, 'Of ‹course›, the pilot may choose another ‹course› of action.', null],
   ['phak', 6, 'Moving the control surface and in ‹holding› it in the desired position.', null],
-  ['phak', 5, 'The pitching ‹moment› changes as the CP moves aft.', '/phak/glossary#Moment'],
+  ['phak', 5, 'The pitching ‹moment› changes as the CP moves aft.', '/glossary#Moment'],
   ['phak', 2, 'At that ‹moment›, the pilot looked up.', null],
   ['phak', 12, 'The ‹stability› of an air mass determines its weather, since stable atmosphere resists.', null],
-  ['afh', 3, 'The ability to sense a skid or ‹slip› is developed over time.', '/afh/glossary#Slip'],
+  ['afh', 3, 'The ability to sense a skid or ‹slip› is developed over time.', '/glossary#Slip'],
   ['afh', 2, 'It can cause the person pulling the propeller through to ‹slip› into the rotating blades.', null],
-  ['afh', 12, 'Rpm can be maintained up to the ‹critical altitude›.', '/afh/glossary#Criticalaltitude'],
+  ['afh', 12, 'Rpm can be maintained up to the ‹critical altitude›.', '/glossary#Criticalaltitude'],
   ['afh', 4, 'Below a certain ‹critical altitude› there is no time left to recover.', null],
   ['afh', 13, 'A simulated low ‹altitude engine› inoperative emergency.', null],
-  ['afh', 5, 'The pilot should ‹roll› the airplane into a bank.', '/afh/glossary#Roll'],
+  ['afh', 5, 'The pilot should ‹roll› the airplane into a bank.', '/glossary#Roll'],
   ['afh', 9, 'The ground ‹roll› is longer with a tailwind.', null],
   ['afh', 9, 'Hard braking may cause the tires to ‹skid›.', null],
   ['afh', 15, 'The engine takes longer to ‹spool› up.', null],
   ['afh', 9, 'The airplane is at an ‹altitude› of 200 feet above the ground.', null],
-  ['ifh', 10, 'On an IFR ‹clearance›, the pilot reads back the route.', '/ifh/glossary#Clearance'],
+  ['ifh', 10, 'On an IFR ‹clearance›, the pilot reads back the route.', '/glossary#Clearance'],
   ['ifh', 1, 'It gives obstruction ‹clearance› within 22 NM of a VOR.', null],
-  ['ifh', 10, 'When leaving any assigned ‹holding› fix or point.', '/ifh/glossary#Holding'],
-  ['ifh', 5, 'The ‹variation› is 10° west of true north.', '/ifh/glossary#Variation'],
-  ['awh', 7, 'This is the ‹dewpoint› of the air.', '/phak/glossary#Dewpoint'],
+  ['ifh', 10, 'When leaving any assigned ‹holding› fix or point.', '/glossary#Holding'],
+  ['ifh', 5, 'The ‹variation› is 10° west of true north.', '/glossary#Variation'],
+  ['awh', 7, 'This is the ‹dewpoint› of the air.', '/glossary#Dewpoint'],
   ['awh', 13, 'A characteristic of an inversion is its ‹stability›.', null],
   ['awh', 12, 'Clouds form given sufficient ‹lift› and moisture.', null],
-  ['awh', 22, 'A gust increases airspeed, which increases ‹lift›.', '/phak/glossary#Lift'],
+  ['awh', 22, 'A gust increases airspeed, which increases ‹lift›.', '/glossary#Lift'],
   ['awh', 2, 'It is one of two ICAO World ‹Area Forecast› Centers.', null],
   ['awh', 11, 'A band of weather, concentrated along the ‹leading edge› of the front.', null],
-  ['awh', 20, 'It forms horns near the top and bottom of the airfoil’s ‹leading edge›.', '/phak/glossary#Leadingedge'],
+  ['awh', 20, 'It forms horns near the top and bottom of the airfoil’s ‹leading edge›.', '/glossary#Leadingedge'],
   ['awh', 25, 'The radiosonde observation from Vandenberg Space ‹Force› Base.', null],
   ['awh', 18, 'A haze layer has a definite ‹ceiling›.', null],
-  ['awh', 24, 'The ‹ceiling› is the lowest broken or overcast layer.', '/phak/glossary#Ceiling'],
+  ['awh', 24, 'The ‹ceiling› is the lowest broken or overcast layer.', '/glossary#Ceiling'],
 ];
 
 test('a word opens its glossary entry only where it means what the entry says', () => {
@@ -55,7 +57,7 @@ test('a word opens its glossary entry only where it means what the entry says', 
     const refs = loadReferences(handbook);
     const text = marked.replace(/[‹›]/g, '');
     const word = marked.match(/‹([^›]+)›/)[1];
-    if (wanted && !loadReferences(wanted.split('/')[1]).entries.some((e) => wanted.endsWith(`#${e.term.replace(/[^A-Za-z0-9]/g, '')}`))) continue;
+    if (wanted && !sharedGlossary().entries.some((e) => wanted === `/glossary${sectionHash(plainText(e.heading))}`)) continue;
     const hits = refs.matchTerms(text, slugOf(refs, chapter)).filter((t) => t.text.toLowerCase() === word.toLowerCase());
     const opens = [...new Set(hits.map((h) => h.href))].join(' ') || null;
     if (opens !== wanted) wrong.push(`${handbook} ${chapter} "${marked}" opens ${opens}, not ${wanted}`);

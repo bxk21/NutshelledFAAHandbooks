@@ -48,3 +48,14 @@ export function loadPagefind(): Promise<PagefindApi> {
   });
   return loading;
 }
+
+let symbols: Promise<Record<string, string[]>> | undefined;
+
+/** Which plain letters in a result are a symbol with a subscript. Without the list, results still show, as plain text. */
+export function loadSymbols(): Promise<Record<string, string[]>> {
+  symbols ??= fetch('/subscripts.json').then((r) => (r.ok ? r.json() : {})).catch(() => {
+    symbols = undefined;
+    return {};
+  });
+  return symbols;
+}

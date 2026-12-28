@@ -47,7 +47,7 @@ test('figures stay on a light card in dark mode and are dimmed, not inverted', a
 
 test('an acronym opens its explanation, which links on to a chapter', async ({ page }) => {
   await page.goto('/phak/12-weather-theory');
-  const acronym = page.locator('#content a.nutshell-expandable[href*="/phak/acronyms#"]').first();
+  const acronym = page.locator('#content a.nutshell-expandable[href^="/acronyms#"]').first();
   await acronym.click();
   const bubble = page.locator('#content .nutshell-bubble').first();
   await expect(bubble).toContainText('Read more:');
@@ -70,10 +70,11 @@ test('chapters named in the text link to them', async ({ page }) => {
 
 test('every chapter is listed on the home page', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(22);
-  await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(20);
-  await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(17);
-  await expect(page.locator('main a[href^="/awh/"]')).toHaveCount(36);
+  await expect(page.locator('main a[href^="/phak/"]')).toHaveCount(20);
+  await expect(page.locator('main a[href^="/afh/"]')).toHaveCount(18);
+  await expect(page.locator('main a[href^="/ifh/"]')).toHaveCount(15);
+  await expect(page.locator('main a[href^="/awh/"]')).toHaveCount(35);
+  for (const shared of ['/glossary', '/acronyms']) await expect(page.locator(`main a[href="${shared}"]`)).toBeVisible();
 });
 
 test('an appendix named in a chapter opens in place, and has its own page', async ({ page }) => {
@@ -148,13 +149,24 @@ test.describe('on a phone', () => {
   });
 });
 
-test('the Airplane Flying Handbook uses its own glossary, and the PHAK for what it lacks', async ({ page }) => {
+test('every handbook opens the shared glossary and acronyms', async ({ page }) => {
   await page.goto('/afh/09-approaches-and-landings');
-  await expect(page.locator('header a[href="/afh/glossary"]')).toBeVisible();
+  await expect(page.locator('header a[href="/glossary"]')).toBeVisible();
   const speed = page.locator('#content a.nutshell-expandable:has(sub)', { hasText: 'VSO' }).first();
   await speed.scrollIntoViewIfNeeded();
   await speed.click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/stall/i);
-  await page.goto('/afh/acronyms');
-  await expect(page.locator('main a[href^="/phak/glossary#"]').first()).toBeVisible();
+  await page.goto('/acronyms');
+  await expect(page.locator('main a[href^="/glossary#"]').first()).toBeVisible();
+});
+
+test('a glossary entry says whose words it is, and keeps the subscripts in its links', async ({ page }) => {
+  await page.goto('/glossary#vx');
+  const note = page.locator('h3#vx ~ p', { hasText: 'Site note:' }).first();
+  await expect(note).toContainText('steeper');
+  await expect(page.locator('h3#vx + p small.from')).toHaveText('(PHAK, AFH)');
+  await note.locator('a.nutshell-expandable', { hasText: 'VY' }).click();
+  await expect(page.locator('#content .nutshell-bubble').first()).toContainText('rate-of-climb');
+  const derivation = page.locator('.read-more a.nutshell-expandable', { hasText: 'Derivation of VMC' }).first();
+  await expect(derivation.locator('sub')).toHaveText('MC');
 });

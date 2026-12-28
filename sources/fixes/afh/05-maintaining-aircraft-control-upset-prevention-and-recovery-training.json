@@ -1,0 +1,7 @@
+[
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "below L/DMAX and",
+    "replace": "below L/D<sub>MAX</sub> and"
+  }
+]

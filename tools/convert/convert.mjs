@@ -1013,7 +1013,10 @@ function glossaryMarkdown(blocks) {
     out.push(`### ${inline(termSegs.map((s) => (s.style === 'strong' ? { ...s, style: '' } : s)))}`);
     out.push(inline(b.segments.slice(i)));
   }
-  return out.join('\n\n');
+  return out.join('\n\n')
+    .replace(/\*\*\.\*\*/g, '') // a full stop left bold beside the real one
+    // An entry with no space above it has joined the one before: "… otherwise specified. **Feeder facilities.** Used by …"
+    .replace(/ \*\*([A-Z][^*]*)\.\*\* /g, '\n\n### $1\n\n');
 }
 
 /** Figure numbers skipped. A chapter's second section carries on from the first one's numbers. */

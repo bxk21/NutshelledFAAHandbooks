@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { loadPagefind } from '../lib/pagefind';
+import { loadPagefind, loadSymbols } from '../lib/pagefind';
 import { closeBubblesIn, hitsFrom, renderHits } from '../lib/search-results';
 
 interface Props {
@@ -68,9 +68,9 @@ export default function Search({ filters }: Props) {
         const pagefind = await loadPagefind();
         const search = await pagefind.debouncedSearch(term, handbook ? { filters: { handbook: [handbook] } } : {}, 200);
         if (!search || cancelled) return;
-        const pages = await Promise.all(search.results.slice(0, shown).map((r) => r.data()));
+        const [symbols, ...pages] = await Promise.all([loadSymbols(), ...search.results.slice(0, shown).map((r) => r.data())]);
         if (cancelled) return;
-        const hits = hitsFrom(pages, term);
+        const hits = hitsFrom(pages, term, symbols);
         const found = search.results.length;
         const best = found > pages.length ? ` These are the best ${pages.length}.` : '';
         statusEl.textContent = hits.length ? `${found} page${found === 1 ? ' matches' : 's match'} “${term}”.${best} Tap a title to read it here.` : `Nothing matches “${term}”.`;

@@ -1,0 +1,32 @@
+[
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "the VNE of",
+    "replace": "the V<sub>NE</sub> of"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "engine at VEF,",
+    "replace": "engine at V<sub>EF</sub>,"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "1.05 × VMCA (",
+    "replace": "1.05 × V<sub>MCA</sub> ("
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "(or VMCG for",
+    "replace": "(or V<sub>MCG</sub> for"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "slows to L/DMAX,",
+    "replace": "slows to L/D<sub>MAX</sub>,"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "slow to L/DMAX.",
+    "replace": "slow to L/D<sub>MAX</sub>."
+  }
+]

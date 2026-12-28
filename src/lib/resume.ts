@@ -3,11 +3,12 @@
 // A place is kept as "this far through the third block after this heading",
 // not as a scroll distance, which means nothing once the phone is turned, the
 // text size changes or a bubble is opened.
+import { marked, pieces } from './subscript.mjs';
 
 interface Place {
   /** Id of the heading above, or '' before the first one. */
   heading: string;
-  /** That heading's words, for the list on the home page. */
+  /** That heading's words, for the list on the home page, with a subscript as V_X. */
   section: string;
   /** Blocks (paragraphs, figures, lists) after the heading. */
   after: number;
@@ -67,7 +68,7 @@ function here(page: HTMLElement): Place {
   const box = blocks[at].getBoundingClientRect();
   // An open bubble makes its paragraph taller, so go back to where the paragraph starts.
   const part = blocks[at].querySelector('.nutshell-bubble') ? 0 : Math.min(1, Math.max(0, -box.top / box.height));
-  return { heading: heading?.id ?? '', section: heading?.textContent?.trim() ?? '', after: at - from, part, at: Date.now() };
+  return { heading: heading?.id ?? '', section: heading ? marked(heading.innerHTML) : '', after: at - from, part, at: Date.now() };
 }
 
 function save(page: HTMLElement) {
@@ -127,6 +128,12 @@ export function resume() {
   });
 }
 
+function sub(text: string) {
+  const el = document.createElement('sub');
+  el.textContent = text;
+  return el;
+}
+
 /** Fills "Continue reading" on the home page. */
 export function listRecent() {
   const nav = document.getElementById('continue');
@@ -140,10 +147,10 @@ export function listRecent() {
       if (!chapter) return []; // no longer on the site
       const link = document.createElement('a');
       link.href = path;
-      link.textContent = `${chapter.closest<HTMLElement>('[data-book]')?.dataset.book} ${chapter.textContent}`;
+      link.textContent = `${chapter.closest<HTMLElement>('[data-book]')?.dataset.book} ${chapter.textContent}`.trim();
       const item = document.createElement('li');
       item.append(link);
-      if (section) item.append(`, at “${section}”`);
+      if (section) item.append(', at “', ...pieces(section).map(([text, isSub]) => (isSub ? sub(text) : text)), '”');
       return [item];
     });
   list.replaceChildren(...items.slice(0, RECENT));

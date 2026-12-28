@@ -18,6 +18,13 @@ const entries = (await getCollection('handbooks')).sort((a, b) => bookOrder(a.da
       <p><strong>Continue reading</strong></p>
       <ul></ul>
     </nav>
+    <section data-book="">
+      <p><strong>For all the handbooks</strong></p>
+      <ul>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/acronyms">Acronyms</a></li>
+      </ul>
+    </section>
     {Object.entries(handbooks).map(([id, book]) => (
       <section data-book={book.shortTitle}>
         <p><strong>{book.title}</strong> ({book.edition})</p>

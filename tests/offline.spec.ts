@@ -24,7 +24,7 @@ test('with everything saved, chapters, figures, links and search work without a 
   const figure = page.locator('figure img').first();
   await figure.scrollIntoViewIfNeeded();
   await expect.poll(() => figure.evaluate((img) => (img instanceof HTMLImageElement ? img.naturalWidth : 0))).toBeGreaterThan(0);
-  await page.locator('#content a.nutshell-expandable[href*="/ifh/glossary#"]').first().click();
+  await page.locator('#content a.nutshell-expandable[href*="/glossary#"]').first().click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText(/\w{4}/);
   await page.getByRole('searchbox').fill('density altitude');
   await expect(page.locator('.result-hit').first()).toBeVisible();
@@ -67,8 +67,8 @@ test('an update downloads only what changed, and removes what is gone', async ({
   await page.evaluate(async () => {
     const cache = await caches.open('handbooks');
     const record = await (await cache.match('/offline-record'))?.json();
-    Object.assign(record, { checked: 0, files: { ...record.files, '/phak/glossary': 'old', '/phak/gone': 'old' } });
-    await cache.put('/phak/glossary', new Response('old'));
+    Object.assign(record, { checked: 0, files: { ...record.files, '/glossary': 'old', '/phak/gone': 'old' } });
+    await cache.put('/glossary', new Response('old'));
     await cache.put('/phak/gone', new Response('old'));
     await cache.put('/offline-record', Response.json(record));
   });
@@ -79,8 +79,8 @@ test('an update downloads only what changed, and removes what is gone', async ({
   await page.reload();
   await expect.poll(() => page.evaluate(async () => (await caches.match('/phak/gone')) === undefined)).toBe(true);
   // The list a second time, to see that the site did not change meanwhile.
-  expect(fetched).toEqual(['/offline.json', '/phak/glossary', '/offline.json']);
-  expect(await page.evaluate(async () => (await (await caches.match('/phak/glossary'))?.text())?.length)).toBeGreaterThan(1000);
+  expect(fetched).toEqual(['/offline.json', '/glossary', '/offline.json']);
+  expect(await page.evaluate(async () => (await (await caches.match('/glossary'))?.text())?.length)).toBeGreaterThan(1000);
 });
 
 test('a new version of the site that comes out during the download is saved whole', async ({ page, context }) => {

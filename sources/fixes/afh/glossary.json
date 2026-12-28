@@ -1,0 +1,12 @@
+[
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "### Minimum drag speed (L/DMAX)",
+    "replace": "### Minimum drag speed (L/D<sub>MAX</sub>)"
+  },
+  {
+    "why": "a parenthesis the FAA never closed",
+    "find": "(Title 14 of the Code",
+    "replace": "Title 14 of the Code"
+  }
+]

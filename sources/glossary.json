@@ -1,0 +1,32 @@
+{
+  "about": "What the shared glossary adds to the handbooks' own. \"same\": headings that name one term; the first is the one shown. \"notes\": this site's own words, shown under the FAA's as a site note. Write a subscript with an underscore: V_X. See docs/glossary.md.",
+  "same": [
+    ["Anti-icing", "Anti-ice"],
+    ["Attitude and heading reference system (AHRS)", "Attitude and heading reference systems (AHRS)"],
+    ["Automated Surface Observing System (ASOS)", "Automated Surface Observing Station (ASOS)"],
+    ["Calibrated airspeed (CAS)", "Calibrated airspeed"],
+    ["Camber", "Cambered"],
+    ["Coefficient of lift (C_L)", "Coefficient of lift", "Lift coefficient"],
+    ["Controllable-pitch propeller (CPP)", "Controllable-pitch propeller"],
+    ["Deicing", "Deice"],
+    ["Global navigation satellite system (GNSS)", "Global navigation satellite systems (GNSS)"],
+    ["Global positioning system (GPS)", "Global position system (GPS)"],
+    ["GPWS", "GWPS"],
+    ["Groundspeed (GS)", "Groundspeed"],
+    ["International Standard Atmosphere (ISA)", "International standard atmosphere (IAS)"],
+    ["Manifold pressure (MP)", "Manifold absolute pressure"],
+    ["Minimum drag speed (L/D_MAX)", "Minimum drag"],
+    ["Selective availability (SA)", "Selective availability"],
+    ["True airspeed (TAS)", "True airspeed"],
+    ["V_MC (minimum control airspeed)", "V_MC"],
+    ["V_X", "Best angle of climb (V_X)"],
+    ["V_Y", "Best rate of climb (V_Y)"],
+    ["VFR terminal area chart", "VFR Terminal Area Charts (1:250,000)"],
+    ["Wind correction angle (WCA)", "Wind correction angle"],
+    ["Wing", "Wings"]
+  ],
+  "notes": {
+    "V_X": "V_X gains the most height for the distance flown, and V_Y the most height in the time taken. V_X is the slower of the two, and the climb it gives is steeper but takes longer. It is for clearing an obstacle after takeoff; once clear, pilots speed up to V_Y. As altitude increases, the airspeed for V_X increases and the one for V_Y decreases, until they meet at the absolute ceiling.",
+    "V_Y": "V_Y gains the most height in the time taken, and V_X the most height for the distance flown. V_Y is the faster of the two, so the climb is shallower but reaches a given altitude sooner. It is the usual climb speed when no obstacle is in the way. As altitude increases, the airspeed for V_Y decreases and the one for V_X increases, until they meet at the absolute ceiling."
+  }
+}

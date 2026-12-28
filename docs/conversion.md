@@ -32,7 +32,7 @@ A handbook published as one PDF (the IFH) has `onePdf` in `sources/handbooks.jso
 
 Pages in no chapter (the preface, the contents, an index, the AWH's feedback form) stay off the site. Any other page with text and no chapter is reported by the update. A title page over several chapters that also introduces them, as in Part 3 of the AWH, goes with the first of those chapters.
 
-The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout (PHAK and IFH): font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. A figure printed sideways is turned upright. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it also recovers subscripts that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
+The handbook's `profile` names the page classifier in `tools/convert/profiles.mjs`. `faa-2col` fits the FAA's two-column handbook layout (PHAK and IFH): font sizes and weights decide the heading levels, and the page header, footer and page numbers are dropped. It recovers a subscript set by shrinking the letters only after V, C or L/D, since this layout changes size for other reasons too. A figure printed sideways is turned upright. `faa-1col` fits the Airplane Flying Handbook, which is laid out in one column in Word: it recovers every subscript that Word sets by shrinking the letters, and reads captions set over several centred lines. A handbook with another layout needs its own profile.
 
 `faa-word` fits the Aviation Weather Handbook, one column made in Word with numbered headings. `tools/convert/word-page.mjs` reads what is particular to it:
 
@@ -85,14 +85,14 @@ Nutshell finds a section by its heading text, ignoring case and anything that is
 
 ## Glossary links
 
-`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its glossary entry. Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/<handbook>.json` corrects that where a bubble would mislead:
+`src/lib/rehype-faa-links.mjs` links the first use of each glossary term in every second-level section to its entry in the [shared glossary](glossary.md). Terms are matched on whole words, longest first, and an abbreviation of three or more capitals only in capitals. `sources/glossary-links/<handbook>.json` corrects that where a bubble would mislead:
 
 - `skip` lists terms never to link, each with its reason: words too plain to be worth a bubble (aircraft, airplane), and terms whose glossary sense is not the one the chapters use (stress, station).
-- `rules` links a term only in some places. `chapters` lists the chapters where it may link. `when` and `unless` are patterns, ignoring case, for the 80 characters on either side, with the term itself in `‹›`: `"unless": "in ‹front"` keeps "in front of" from opening the weather front. `otherwise` is the address it opens everywhere else.
+- `rules` links a term only in some places. `chapters` lists the chapters where it may link. `when` and `unless` are patterns, ignoring case, for the 80 characters on either side, with the term itself in `‹›`: `"unless": "in ‹front"` keeps "in front of" from opening the weather front.
 
 Read a new chapter's links once. `scripts/links.test.mjs` holds the sentences that were once linked wrongly; add to it with each correction. `npm run check:acronyms` names any term in these files that the glossary no longer has.
 
-The AWH has no glossary, so its text and its header link to the PHAK's.
+The AWH has no glossary, so its text links the PHAK's terms.
 
 ## Why this converter
 

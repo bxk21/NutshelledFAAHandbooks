@@ -1093,7 +1093,11 @@ See flight director indicator.
 
 ### Federal airways
 
-Class E airspace areas that extend upward from 1,200 feet to, but not including, 18,000 feet MSL, unless otherwise specified. **Feeder facilities.** Used by ATC to direct aircraft to intervening fixes between the en route structure and the initial approach fix.
+Class E airspace areas that extend upward from 1,200 feet to, but not including, 18,000 feet MSL, unless otherwise specified.
+
+### Feeder facilities
+
+Used by ATC to direct aircraft to intervening fixes between the en route structure and the initial approach fix.
 
 ### Final approach
 
@@ -1901,7 +1905,7 @@ See minimum equipment list.
 
 Lines of longitude.
 
-### Mesophere
+### Mesosphere
 
 A layer of the atmosphere directly above the stratosphere.
 
@@ -1921,7 +1925,7 @@ See magnetic heading.
 
 Megahertz.
 
-### Microburts
+### Microburst
 
 A strong downdraft which normally occurs over horizontal distances of 1 NM or less and vertical distances of less than 1,000 feet. In spite of its small horizontal scale, an intense microburst could induce windspeeds greater than 100 knots and downdrafts as strong as 6,000 feet per minute.
 
@@ -2059,7 +2063,11 @@ See military training route.
 
 ### Multi-function display (MFD)
 
-Small screen (CRT or LCD) in an aircraft that can be used to display information to the pilot in numerous configurable ways. Often an MFD will be used in concert with a primary flight display. **MVA.** See minimum vectoring altitude.
+Small screen (CRT or LCD) in an aircraft that can be used to display information to the pilot in numerous configurable ways. Often an MFD will be used in concert with a primary flight display.
+
+### MVA
+
+See minimum vectoring altitude.
 
 ## N
 
@@ -2223,7 +2231,11 @@ The measured or indicated air temperature (IAT) corrected for compression and fr
 
 ### Overcontrolling
 
-Using more movement in the control column than is necessary to achieve the desired pitch-and-bank condition. **Overboost.** A condition in which a reciprocating engine has exceeded the maximum manifold pressure allowed by the manufacturer. Can cause damage to engine components.
+Using more movement in the control column than is necessary to achieve the desired pitch-and-bank condition.
+
+### Overboost
+
+A condition in which a reciprocating engine has exceeded the maximum manifold pressure allowed by the manufacturer. Can cause damage to engine components.
 
 ### Overpower
 
@@ -2527,7 +2539,11 @@ A system that receives and transmits a signal and an indicator.
 
 ### Reduced vertical separation minimum (RVSM)
 
-Reduces the vertical separation between flight levels (FL) 290 and 410 from 2,000 feet to 1,000 feet, and makes six additional FLs available for operation. Also see DRVSM. **Reference circle (also, distance circle).** The circle depicted in the plan view of an IAP chart that typically has a 10 NM radius, within which chart the elements are drawn to scale.
+Reduces the vertical separation between flight levels (FL) 290 and 410 from 2,000 feet to 1,000 feet, and makes six additional FLs available for operation. Also see DRVSM.
+
+### Reference circle (also, distance circle)
+
+The circle depicted in the plan view of an IAP chart that typically has a 10 NM radius, within which chart the elements are drawn to scale.
 
 ### Regions of command
 
@@ -2647,7 +2663,11 @@ A pair of synchronized flashing lights, located laterally on each side of the ru
 
 ### Runway visibility value (RVV)
 
-The visibility determined for a particular runway by a transmissometer. **Runway visual range (RVR).** The instrumentally derived horizontal distance a pilot should be able to see down the runway from the approach end, based on either the sighting of high-intensity runway lights, or the visual contrast of other objects.
+The visibility determined for a particular runway by a transmissometer.
+
+### Runway visual range (RVR)
+
+The instrumentally derived horizontal distance a pilot should be able to see down the runway from the approach end, based on either the sighting of high-intensity runway lights, or the visual contrast of other objects.
 
 ### RVR
 
@@ -2915,7 +2935,7 @@ The point after which additional descent is permitted within a segment of an IAP
 
 An INS in which the accelerometers and gyros are permanently “strapped down” or aligned with the three axes of the aircraft.
 
-### Stratoshere
+### Stratosphere
 
 A layer of the atmosphere above the tropopause extending to a height of approximately 160,000 feet.
 
@@ -3251,7 +3271,7 @@ See ultra-high frequency.
 
 The range of electromagnetic frequencies between 300 MHz and 3,000 MHz.
 
-### Ulitimate load factor
+### Ultimate load factor
 
 In stress analysis, the load that causes physical breakdown in an aircraft or aircraft component during a strength test, or the load that according to computations, should cause such a breakdown.
 
@@ -3321,7 +3341,7 @@ A force vector is a graphic representation of a force and shows both the magnitu
 
 Navigational guidance by assigning headings.
 
-### VEF
+### V<sub>EF</sub>
 
 Calibrated airspeed at which the critical engine of a multi-engine aircraft is assumed to fail.
 

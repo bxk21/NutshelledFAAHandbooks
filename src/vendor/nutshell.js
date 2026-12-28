@@ -1,17 +1,21 @@
 /* Nutshell v1.0.8 by Nicky Case (CC0, see NUTSHELL-LICENSE), from
    https://raw.githubusercontent.com/ncase/nutshell/v1.0.8/nutshell.js
    (sha256 6aa10306fb1a20891f4096c419db0e723fc2c0b040de1ebe494248f2684c7813).
-   Five local changes, each marked "PATCH (NutshelledFAAHandbooks)":
+   Six local changes, each marked "PATCH (NutshelledFAAHandbooks)":
    1. A #Heading link picks a heading whose whole text matches before falling
       back to the first heading that merely contains it, so "#Pressure" no
       longer opens "Atmospheric Pressure".
    2. Fetched pages are cached per page, not per link, so opening a second
       glossary term does not download and sanitize the glossary again.
-   3. A link that ends in a subscript (V-speeds) keeps it.
+   3. A link keeps its markup, so a subscript (V-speeds) stays one.
    4. Links tell screen readers whether their bubble is open.
    5. A #start= link picks a paragraph that begins with the text before one
       that contains it, so a figure link opens the figure and not a paragraph
-      that repeats its caption. */
+      that repeats its caption.
+   6. Links and headings are read with textContent, and the balls take the
+      link's color as currentColor. innerText and getComputedStyle() work the
+      page's layout or styles out again after each change, which froze the
+      glossary for seconds. */
 /*************************************************************************
 
 
@@ -642,7 +646,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
 
         // Get an array of all links, filtered by if the text starts with a :colon
         let expandables = [...dom.querySelectorAll('a')].filter(
-            link => (link.innerText.trim().indexOf(':')==0)
+            link => (link.textContent.trim().indexOf(':')==0) // PATCH (NutshelledFAAHandbooks) 6
         );
 
         // Turn each one into an Expandable!
@@ -656,12 +660,14 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             // Remove colon, replace with animated balls
             let linkText = document.createElement('span');
             //linkText.innerHTML = ex.innerText.slice(ex.innerText.indexOf(':')+1); // CURSED LINE
-            linkText.innerText = ex.innerText.slice(ex.innerText.indexOf(':')+1);
-            // PATCH (NutshelledFAAHandbooks) 3: keep a trailing subscript (V-speeds).
-            let sub = ex.lastElementChild;
-            if(sub && sub.tagName=='SUB'){
-                linkText.innerText = linkText.innerText.slice(0, -sub.innerText.length);
-                linkText.appendChild(sub.cloneNode(true));
+            // PATCH (NutshelledFAAHandbooks) 3: move the link's own nodes and cut the
+            // colon out of them, where the original kept only their text.
+            linkText.append(...ex.childNodes);
+            let texts = document.createTreeWalker(linkText, NodeFilter.SHOW_TEXT);
+            while(texts.nextNode()){
+                let colonAt = texts.currentNode.nodeValue.indexOf(':');
+                texts.currentNode.nodeValue = texts.currentNode.nodeValue.slice(colonAt+1);
+                if(colonAt>=0) break;
             }
             linkText.className = 'nutshell-expandable-text';
             let ballUp = document.createElement('span');
@@ -674,9 +680,9 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             ex.appendChild(ballDown);
 
             // BALLS ARE SAME AS FONT COLOR
-            let linkStyle = window.getComputedStyle(forThisElement ? forThisElement : ex);
-            ballUp.style.background = linkStyle.color;
-            ballDown.style.background = linkStyle.color;
+            // PATCH (NutshelledFAAHandbooks) 6
+            ballUp.style.background = 'currentColor';
+            ballDown.style.background = 'currentColor';
 
             // Save the punctuation!
             // Extremely inefficient: plop each character one-by-one into the span
@@ -1739,7 +1745,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             heading.classList.add('nutshell-heading');
 
             // Info needed for embed & permalink
-            let headingText = heading.innerText,
+            let headingText = heading.textContent, // PATCH (NutshelledFAAHandbooks) 6
                 sectionID = headingText.replace(/[^A-Za-z0-9]/g,''), // bye punctuation
                 permalink = Nutshell.thisPageURL+"#"+sectionID;
 

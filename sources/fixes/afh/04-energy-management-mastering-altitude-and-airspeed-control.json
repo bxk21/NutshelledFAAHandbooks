@@ -18,5 +18,20 @@
     "why": "stacked fraction",
     "find": "*E*<sub>S</sub> *= h + V²* *2g*",
     "replace": "*E*<sub>S</sub> = *h* + *V*² ÷ 2*g*"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "<em>Energy map depicting specific excess power (PS)",
+    "replace": "<em>Energy map depicting specific excess power (P<sub>S</sub>)"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "<em>The energy depletion scenario viewed in the energy map. Specific excess power (PS)",
+    "replace": "<em>The energy depletion scenario viewed in the energy map. Specific excess power (P<sub>S</sub>)"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "<em>The energy loss scenario recovery viewed in the energy map. Specific excess power (PS)",
+    "replace": "<em>The energy loss scenario recovery viewed in the energy map. Specific excess power (P<sub>S</sub>)"
   }
 ]

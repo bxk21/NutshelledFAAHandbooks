@@ -59,7 +59,7 @@ async function htmlFiles(dir) {
   return out;
 }
 
-/** dist/phak/glossary.html is served at /phak/glossary. */
+/** dist/glossary.html is served at /glossary. */
 const routeOf = (dist, file) => `/${relative(dist, file).replace(/\\/g, '/').replace(/(index)?\.html$/, '')}`.replace(/\/$/, '') || '/';
 
 export async function checkSite(dist) {

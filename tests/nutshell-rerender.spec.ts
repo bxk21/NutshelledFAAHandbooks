@@ -16,7 +16,7 @@ async function makeResults(page: Page) {
     const results = document.getElementById('search-results');
     if (!results) throw new Error('no #search-results');
     results.hidden = false;
-    results.innerHTML = '<p><a href="/phak/glossary#Lift">:Lift</a></p>';
+    results.innerHTML = '<p><a href="/glossary#Lift">:Lift</a></p>';
   });
 }
 
@@ -114,6 +114,14 @@ test.describe('the site’s search results', () => {
     await expect(hit.locator('.nutshell-bubble')).toContainText('oxygen');
   });
 
+  test('"VX" finds the speed, and shows it with its subscript', async ({ page }) => {
+    await page.goto('/');
+    await search(page, 'VX');
+    const hit = page.locator('#search-results .result-hit').first();
+    await expect(hit.locator('a.nutshell-expandable')).toHaveText(/VX/);
+    await expect(hit.locator('a.nutshell-expandable sub')).toHaveText('X');
+  });
+
   test('the handbook chips filter the results', async ({ page }) => {
     await page.goto('/');
     await search(page, 'lift');
@@ -130,7 +138,7 @@ test.describe('fetching', () => {
     await page.goto(CHAPTER);
     let fetches = 0;
     page.on('request', (r) => {
-      if (new URL(r.url()).pathname === '/phak/glossary') fetches++;
+      if (new URL(r.url()).pathname === '/glossary') fetches++;
     });
     for (const term of ['mass', 'drag', 'lift']) {
       await page.locator('#content a.nutshell-expandable', { hasText: new RegExp(`^${term}$`, 'i') }).first().click();
@@ -140,10 +148,22 @@ test.describe('fetching', () => {
     expect(fetches).toBe(1);
   });
 
+  test('the glossary, the longest page, is ready without a long freeze', async ({ page }) => {
+    await page.addInitScript(() => {
+      new PerformanceObserver((list) => {
+        for (const task of list.getEntries()) document.documentElement.dataset.longest = String(Math.max(task.duration, Number(document.documentElement.dataset.longest ?? 0)));
+      }).observe({ type: 'longtask', buffered: true });
+    });
+    await page.goto('/glossary');
+    await expect(page.locator('#content a.nutshell-expandable').first()).toBeAttached();
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => Number(document.documentElement.dataset.longest ?? 0))).toBeLessThan(3000);
+  });
+
   test('what a cleared cache costs: one glossary download and sanitize', async ({ page }) => {
     await page.goto(CHAPTER);
     const cost = await page.evaluate(async () => {
-      const url = new URL('/phak/glossary', location.href).href;
+      const url = new URL('/glossary', location.href).href;
       Nutshell.htmlCache = {};
       const t0 = performance.now();
       const html = await Nutshell.promisePurifiedHTMLFromURL(url);

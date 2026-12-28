@@ -4,5 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:handbook(phak|afh|ifh|awh)/:list(glossary|acronyms)", "destination": "/:list", "permanent": true }
+  ]
 }

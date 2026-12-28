@@ -117,7 +117,8 @@ article thead:not(:has(th:not(:empty))) { display: none; }
 /* Weather reports as they are sent: their columns line up, so they scroll. */
 pre.coded { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; line-height: 1.5; }
 
-/* Where a glossary or acronym entry points on to the chapters. */
+/* Whose words a definition is, and where an entry points on to the chapters. */
+.from { font-family: system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
 .read-more { font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
 
 .glossary-letters { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0; list-style: none; }

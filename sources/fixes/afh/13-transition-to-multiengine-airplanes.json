@@ -23,5 +23,45 @@
     "why": "two sums set as text: weight with maximum fuel, then payload allowed",
     "find": "Basic empty weight 3,200 lbs Maximum usable fuel +1,080 lbs Weight with max. fuel 4,280 lbs Maximum takeoff weight 5,200 lbs Weight with max. fuel –4,280 lbs Payload allowed 920 lbs",
     "replace": "|  |  |\n| --- | ---: |\n| Basic empty weight | 3,200 lbs |\n| Maximum usable fuel | +1,080 lbs |\n| **Weight with max. fuel** | **4,280 lbs** |\n\n|  |  |\n| --- | ---: |\n| Maximum takeoff weight | 5,200 lbs |\n| Weight with max. fuel | –4,280 lbs |\n| **Payload allowed** | **920 lbs** |"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "others to VLOF.)",
+    "replace": "others to V<sub>LOF</sub>.)"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "(e.g.,VREF+5)",
+    "replace": "(e.g., V<sub>REF</sub>+5)"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "or VMO less",
+    "replace": "or V<sub>MO</sub> less"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "and MMO less",
+    "replace": "and M<sub>MO</sub> less"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "well below VSSE and",
+    "replace": "well below V<sub>SSE</sub> and"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "one-engine inoperative speed (VSSE)",
+    "replace": "one-engine inoperative speed (V<sub>SSE</sub>)"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "flown at VYSE with",
+    "replace": "flown at V<sub>YSE</sub> with"
+  },
+  {
+    "why": "the FAA printed this symbol without its subscript",
+    "find": "<em>Graph depicting relationship of VMC to VS.</em>",
+    "replace": "<em>Graph depicting relationship of V<sub>MC</sub> to V<sub>S</sub>.</em>"
   }
 ]

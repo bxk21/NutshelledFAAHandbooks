@@ -14,6 +14,7 @@ export const PROFILES = {
   // PHAK and the other FAA-H-8083 handbooks: two columns, Times body,
   // Helvetica headings, captions "Figure N-N." in Helvetica Bold 8.
   'faa-2col': {
+    resizedText: /(?<![A-Za-z])(?:V|C|L\/D)$/, // anywhere else in this layout, a change of size is not a subscript
     classify(r) {
       if (r.font.startsWith('AgencyFB')) return { type: 'skip' }; // chapter opener title
       if (/^(Helvetica|Arial(MT)?)$/.test(r.font) && r.size === 10 && r.y < 55) return { type: 'pageLabel' };

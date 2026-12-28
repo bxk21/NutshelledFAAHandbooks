@@ -1,5 +1,5 @@
 {
-  "about": "How the build links glossary terms. \"skip\": never linked, with the reason: the glossary defines a different sense from the one the text uses, or the word is too plain to need a definition. \"rules\": linked only in some places. \"chapters\" lists the chapters where a term links; \"when\" and \"unless\" are patterns tested on the 80 characters around it, with the term itself in ‹›; \"otherwise\" is where it links in the other places. See docs/conversion.md.",
+  "about": "How the build links glossary terms. \"skip\": never linked, with the reason: the glossary defines a different sense from the one the text uses, or the word is too plain to need a definition. \"rules\": linked only in some places. \"chapters\" lists the chapters where a term links; \"when\" and \"unless\" are patterns tested on the 80 characters around it, with the term itself in ‹›. See docs/conversion.md.",
   "skip": {
     "Aircraft": "too plain to need a definition",
     "Airplane": "too plain to need a definition",
@@ -14,15 +14,6 @@
     "Maximum altitude": "a chart symbol's sense; the chapters mean any highest or lowest altitude"
   },
   "rules": {
-    "Attitude": {
-      "why": "this glossary has only the state of mind; the aircraft's attitude is in the AFH's",
-      "chapters": [
-        2,
-        17
-      ],
-      "unless": "pitch|bank|indicator|aircraft|airplane|heading|altitude|instrument|flight ‹",
-      "otherwise": "/afh/glossary#Attitude"
-    },
     "Ceiling": {
       "why": "the cloud layer, not an aircraft's highest altitude",
       "unless": "(service|absolute|combat) ‹ceiling|rate of climb, ‹|‹ceiling›, payload"
