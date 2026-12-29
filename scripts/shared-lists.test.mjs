@@ -70,7 +70,7 @@ test('a symbol is one entry with its name, and says what its letters stand for',
   assert.deepEqual(shared.see.map((s) => s.heading), ['V<sub>A</sub>']);
   assert.deepEqual(shared.unknown, ['V_Q']);
   const markdown = glossaryMarkdown(shared, NAMES);
-  assert.match(markdown, /### V<sub>NE<\/sub>\n\n<p class="letters"><ins><strong>N<\/strong>ever <strong>E<\/strong>xceed<\/ins><\/p>\n\n/);
+  assert.match(markdown, /### V<sub>NE<\/sub>\n\n<p data-letters><ins><strong>N<\/strong>ever <strong>E<\/strong>xceed<\/ins><\/p>\n\n/);
   const sentence = '<p><ins>No word for <strong>A</strong>.</ins></p>';
   assert.ok(markdown.includes(`### Maneuvering speed (V<sub>A</sub>)\n\n${sentence}\n\n`));
   assert.ok(markdown.includes(`<ins>Maneuvering speed</ins></a>) ${sentence}</div>`));

@@ -51,11 +51,12 @@ export default function Search({ filters }: Props) {
   useEffect(() => {
     const isMac = /^Mac/.test(navigator.platform);
     const onKeyDown = (e: KeyboardEvent) => {
-      const isFind = e.key.toLowerCase() === 'f' && (isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.shiftKey && !e.altKey;
+      const isFind = /^f$/i.test(e.key) && (isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.shiftKey && !e.altKey;
       const box = bar.current?.querySelector('input');
       if (!isFind || !box || document.activeElement === box) return;
-      e.preventDefault();
       box.focus();
+      if (document.activeElement !== box) return; // behind the open Options window
+      e.preventDefault();
       box.select();
     };
     addEventListener('keydown', onKeyDown);

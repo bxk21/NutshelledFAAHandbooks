@@ -193,7 +193,7 @@ test('what the letters stand for is in the line of the heading, under both names
   await page.goto('/glossary');
   const sameLine = (heading: string, words: string) =>
     page.locator(heading).evaluate((h, w) => {
-      const p = [...(h.parentElement?.querySelectorAll('.letters') ?? [])].find((el) => el.textContent === w && h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const p = [...(h.parentElement?.querySelectorAll('[data-letters]') ?? [])].find((el) => el.textContent === w && h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
       const [a, b] = [h.getClientRects()[0], p?.getClientRects()[0]];
       return b !== undefined && a.top < b.bottom && b.top < a.bottom && b.left > a.left;
     }, words);
@@ -202,6 +202,31 @@ test('what the letters stand for is in the line of the heading, under both names
   await page.locator('#v1').locator('xpath=..').locator('a.nutshell-expandable').click();
   await expect(page.locator('#v1').locator('xpath=..').locator('.nutshell-bubble').first()).toContainText('Velocity 1 of a takeoff');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('a bubble starts with the heading of its section, as formatted there, which links to it', async ({ page }) => {
+  await page.goto('/glossary');
+  await page.locator('#v1').locator('xpath=..').locator('a.nutshell-expandable').click();
+  const bubble = page.locator('#v1').locator('xpath=..').locator('.nutshell-bubble').first();
+  const heading = bubble.locator('.nutshell-bubble-heading');
+  await expect(heading).toHaveText('Takeoff decision speed (V1)');
+  await expect(heading.locator('sub')).toHaveText('1');
+  await expect(heading.locator('a')).toHaveAttribute('href', /\/glossary#takeoff-decision-speed-v1$/);
+  await expect(bubble.locator('[data-letters]')).toHaveCSS('display', 'inline');
+  await expect(bubble.locator('.nutshell-bubble-from')).toHaveCount(0);
+
+  await page.goto('/phak/05-aerodynamics-of-flight');
+  await page.locator('#content a.nutshell-expandable[href*="#start=figure"]').first().click();
+  await expect(page.locator('#content .nutshell-bubble-from').first()).toBeVisible();
+  await expect(page.locator('#content .nutshell-bubble-heading')).toHaveCount(0);
+});
+
+test('the bubble of a whole page starts with its title, which links to it', async ({ page }) => {
+  await page.goto('/awh/02-aviation-weather-service-program');
+  await page.locator('#content a.nutshell-expandable[href="/awh/appendix-g-websites#AppendixGWebsites"]').first().click();
+  const title = page.locator('#content .nutshell-bubble-heading a').first();
+  await expect(title).toHaveText('Appendix G: Websites');
+  await expect(title).toHaveAttribute('href', /\/awh\/appendix-g-websites#AppendixGWebsites$/);
 });
 
 test('the bubble of an entry stops above another name that follows it', async ({ page }) => {
@@ -248,6 +273,9 @@ test('Ctrl+F goes to the search box, and pressed again is left to the browser', 
   expect(await box.evaluate((el: HTMLInputElement) => el.value.slice(el.selectionStart ?? 0, el.selectionEnd ?? 0))).toBe('lift');
   await page.keyboard.press('ControlOrMeta+f');
   await expect(page.locator('html')).toHaveAttribute('data-taken', ' true false');
+  await page.locator('#options-button').click(); // its window covers the box
+  await page.keyboard.press('ControlOrMeta+f');
+  await expect(page.locator('html')).toHaveAttribute('data-taken', ' true false false');
 });
 
 test('search finds the shared glossary only, by either name', async ({ page }) => {

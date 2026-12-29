@@ -1,7 +1,7 @@
 /* Nutshell v1.0.8 by Nicky Case (CC0, see NUTSHELL-LICENSE), from
    https://raw.githubusercontent.com/ncase/nutshell/v1.0.8/nutshell.js
    (sha256 6aa10306fb1a20891f4096c419db0e723fc2c0b040de1ebe494248f2684c7813).
-   Seven local changes, each marked "PATCH (NutshelledFAAHandbooks)":
+   Eight local changes, each marked "PATCH (NutshelledFAAHandbooks)":
    1. A #Heading link picks a heading whose whole text matches before falling
       back to the first heading that merely contains it, so "#Pressure" no
       longer opens "Atmospheric Pressure".
@@ -17,7 +17,10 @@
       page's layout or styles out again after each change, which froze the
       glossary for seconds.
    7. A page of this site is the same page whatever its ?search= says, so a
-      search in the address does not make Nutshell download the page it is on. */
+      search in the address does not make Nutshell download the page it is on.
+   8. The bubble of a section starts with the section's heading, which links to
+      it, in place of the "from" line. It is not an <h*> in the bubble, where
+      it would be one more section of the page the bubble is on. */
 /*************************************************************************
 
 
@@ -1203,7 +1206,8 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
 
             // The container for the Section... get it, boiiiiii.
             let container = document.createElement('div'),
-                containerHTML = '';
+                containerHTML = '',
+                source = _addSource(url); // PATCH (NutshelledFAAHandbooks) 8
 
             // After getting the purified HTML, find section,
             // then put it in a container, and resolve with that.
@@ -1337,6 +1341,12 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
                                 }
                             }
 
+                            // PATCH (NutshelledFAAHandbooks) 8: the heading first, with its markup.
+                            // A page's title is the one heading that is not a link to itself.
+                            let _headingLink = foundHeading.querySelector('a') ? foundHeading.innerHTML
+                                : `<a target='_blank' href='${url}'>${foundHeading.innerHTML}</a>`;
+                            source = `<div class='nutshell-bubble-heading'>${_headingLink}</div>`;
+
                             // Add 'em all!
                             let cut = queryKeys.cut ? parseInt(queryKeys.cut) : 0;
                             for(let i=0;i<htmlsToAdd.length - cut;i++){
@@ -1446,7 +1456,7 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
                 }
 
                 // Now deliver the promised container, containing the section!
-                container.innerHTML = _addSource(url) + containerHTML;
+                container.innerHTML = source + containerHTML;
                 resolve(container);
 
             }).catch((message)=>{

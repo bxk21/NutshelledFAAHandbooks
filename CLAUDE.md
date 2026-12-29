@@ -12,4 +12,6 @@
 - **A term can be found by each of its names**, the written one and the letters or symbol, both in the A to Z list and in search. The full entry is under the written name, and the letters or symbol have a heading that opens it. No entry says only "See ...". How: [docs/glossary.md](docs/glossary.md).
 - **Search leaves out entries that are only a link to another one.** A search for the letters or symbol finds the full entry.
 - **Say what a symbol's letters stand for, in words that match them** (V<sub>NE</sub>: **V**elocity to **N**ever **E**xceed), where a source supports it. They go in the line of the heading, in parentheses with only the words boxed, after the FAA's own meaning if there is one. Where no source has a word, as with the A in V<sub>A</sub>, don't make one up: a sentence under the heading says so. All of this holds for "V<sub>1</sub> (Takeoff decision speed)" and for "Takeoff decision speed (V<sub>1</sub>)".
+- **A bubble starts with the heading of the section it shows**, with its subscripts, boxes and what a symbol's letters stand for, as on the page. The heading is the link to that section, so there is no "from" line, except on a figure or a table, which has no heading.
+- **No icon beside a heading** to say that it is a link.
 - **Ctrl+F (⌘F on a Mac) goes to the site's search box.** Pressed again there, it opens the browser's own.

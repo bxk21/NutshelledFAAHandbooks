@@ -171,16 +171,17 @@ const withHeadings = (entries, write) => {
 const withSubs = (text) => text.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>');
 
 /** rehype-faa-links.mjs marks the heading that these words stand beside. */
-export const LETTERS_RE = /^<p class="letters">/;
+export const LETTERS_RE = /^<p data-letters>/;
 /**
  * What a symbol's letters stand for. global.css puts it in the line of the heading before it, in parentheses.
- * It is not part of the heading, which gives the entry its address and its name in search, and which a bubble
- * leaves out. A sentence, where a letter has no known word, stays under the heading.
+ * It is not part of the heading, which gives the entry its address and its name in search. It has an attribute
+ * and not a class, because Nutshell strips classes from its bubbles. A sentence, where a letter has no known
+ * word, stays under the heading.
  */
 function lettersHtml({ name, text }, heading) {
   const words = withSubs(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const symbol = shows(heading, name.replace('_', '')) ? '' : `${withSubs(name)}: `;
-  return `<p${text.endsWith('.') ? '' : ' class="letters"'}><ins>${symbol}${words}</ins></p>`;
+  return `<p${text.endsWith('.') ? '' : ' data-letters'}><ins>${symbol}${words}</ins></p>`;
 }
 
 /**

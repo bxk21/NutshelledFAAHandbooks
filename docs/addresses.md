@@ -12,7 +12,7 @@ A page of this site is the same whatever follows the `?`, so Nutshell (patch 7) 
 
 ## Sections
 
-Each heading is a link to its own section. A click puts the section in the address and copies the link.
+Each heading is a link to its own section. A click puts the section in the address and copies the link. A bubble starts with the heading of the section it shows, and there the same link opens the section in its own page. A figure or a table has no heading, so its bubble says "from" and the address.
 
 While the reader scrolls, the address follows the section at the top of the screen (`src/lib/sections.ts`), so it can be copied or bookmarked at any time. This replaces the address and adds nothing to the history. A section near the end of a page may be too close to the end to reach the top; a link to one is left as it is while the page is at its end.
 
