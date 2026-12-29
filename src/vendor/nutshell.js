@@ -1,7 +1,7 @@
 /* Nutshell v1.0.8 by Nicky Case (CC0, see NUTSHELL-LICENSE), from
    https://raw.githubusercontent.com/ncase/nutshell/v1.0.8/nutshell.js
    (sha256 6aa10306fb1a20891f4096c419db0e723fc2c0b040de1ebe494248f2684c7813).
-   Six local changes, each marked "PATCH (NutshelledFAAHandbooks)":
+   Seven local changes, each marked "PATCH (NutshelledFAAHandbooks)":
    1. A #Heading link picks a heading whose whole text matches before falling
       back to the first heading that merely contains it, so "#Pressure" no
       longer opens "Atmospheric Pressure".
@@ -15,7 +15,9 @@
    6. Links and headings are read with textContent, and the balls take the
       link's color as currentColor. innerText and getComputedStyle() work the
       page's layout or styles out again after each change, which froze the
-      glossary for seconds. */
+      glossary for seconds.
+   7. A page of this site is the same page whatever its ?search= says, so a
+      search in the address does not make Nutshell download the page it is on. */
 /*************************************************************************
 
 
@@ -149,8 +151,8 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
     //Nutshell.cdn = `https://cdn.jsdelivr.net/gh/ncase/nutshell@${Nutshell.version}/nutshell.js`;
     Nutshell.cdn = `https://cdn.jsdelivr.net/gh/ncase/nutshell/nutshell.js`;
 
-    // What's THIS page's URL? (WITH QUERYSTRING)
-    Nutshell.thisPageURL = location.protocol + '//' + location.host + location.pathname + location.search;
+    // What's THIS page's URL? (PATCH (NutshelledFAAHandbooks) 7: without the querystring)
+    Nutshell.thisPageURL = location.protocol + '//' + location.host + location.pathname;
 
 
     /////////////////////////////////////////////////////////////////////
@@ -875,6 +877,8 @@ Bubble: the box that expands below an expandable, containing a Nutshell Section
             // PATCH (NutshelledFAAHandbooks) 2: key the cache by page, without
             // the #section part (Wikipedia and YouTube answers depend on it).
             let cacheKey = (_isWikipedia(url) || _isYouTube(url)) ? url : url.split('#')[0];
+            // PATCH (NutshelledFAAHandbooks) 7
+            if(url.startsWith(location.origin + '/')) cacheKey = cacheKey.split('?')[0];
 
             // If already in cache, return that.
             if(Nutshell.htmlCache[cacheKey]){

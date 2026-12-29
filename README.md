@@ -40,9 +40,9 @@ Converting a handbook part, and how to fix what the converter gets wrong: [docs/
 ### How it fits together
 
 - **Content**: Markdown per chapter in `src/content/handbooks/`, converted once from the FAA PDFs and committed. Figures are WebP in `public/figures/`.
-- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns references to figures, tables, sections, chapters and appendices and the first use of each glossary term and acronym into Nutshell links.
-- **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place.
-- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with six small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
+- **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns references to figures, tables, sections, chapters and appendices and the first use of each glossary term and acronym into Nutshell links. Another (`src/lib/rehype-section-links.mjs`) makes each heading a link to its own section.
+- **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place. The search is in the address, over the page it was made on: [docs/addresses.md](docs/addresses.md).
+- **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with seven small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
 
 ## Deploying
 

@@ -4,7 +4,7 @@ Both are switches in the Options panel, which opens from the header of every pag
 
 ## Remember where I was
 
-On unless turned off (`src/lib/resume.ts`). Each chapter's place is kept in `localStorage` as a heading, the number of blocks after it, and how far through that block, so it still fits after the screen is turned or the window resized. A link to a section goes to the section instead. The home page lists the last three places. Turning it off deletes them all.
+On unless turned off (`src/lib/resume.ts`). Each chapter's place is kept in `localStorage` as a heading, the number of blocks after it, and how far through that block, so it still fits after the screen is turned or the window resized. A link to a section goes to the section instead, and the place already kept stays until the reader has read on a screen's height from there, so looking something up does not lose it. The home page lists the last three places. Turning it off deletes them all.
 
 ## Save everything for offline use
 

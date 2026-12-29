@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadPagefind, loadSymbols } from '../lib/pagefind';
 import { closeBubblesIn, hitsFrom, renderHits } from '../lib/search-results';
+import * as address from '../lib/search-url';
+import { targetOf } from '../lib/sections';
 
 interface Props {
   /** Handbook short titles, matching each page's data-pagefind-filter="handbook". */
@@ -15,12 +17,47 @@ export default function Search({ filters }: Props) {
   const [handbook, setHandbook] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE_STEP);
   const bar = useRef<HTMLDivElement>(null);
+  const pageTitle = useRef('');
+  /** Where to scroll the results to once they are listed again. */
+  const scrolled = useRef(0);
 
-  // Words typed before this script had loaded are in the box already.
+  const close = () => {
+    setQuery('');
+    address.close();
+  };
+
   useEffect(() => {
+    pageTitle.current = document.title;
+    const follow = () => {
+      const search = address.read();
+      setQuery(search.term);
+      if (search.term) setHandbook(filters.find((f) => f === search.handbook) ?? null);
+      setShown(search.shown ?? PAGE_STEP);
+      scrolled.current = search.scrolled ?? 0;
+    };
+    // Words typed before this script had loaded are in the box already.
     const typed = bar.current?.querySelector('input')?.value;
-    if (typed) setQuery(typed);
+    if (typed && typed !== address.read().term) setQuery(typed);
+    else follow();
+    const onPopState = () => {
+      if (!address.wasClosing()) follow();
+    };
+    addEventListener('popstate', onPopState);
+    return () => removeEventListener('popstate', onPopState);
   }, []);
+
+  const followResult = (e: MouseEvent, results: HTMLElement) => {
+    const link = e.target instanceof Element ? e.target.closest('a') : null;
+    if (!link || link.classList.contains('nutshell-expandable')) return;
+    address.keepScroll(results.scrollTop);
+    const newTab = link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey;
+    if (newTab || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+    // A section of the page already under the results: nothing needs loading.
+    e.preventDefault();
+    history.pushState(null, '', link.pathname + link.hash);
+    setQuery('');
+    targetOf(link.hash)?.scrollIntoView();
+  };
 
   // The results sheet stops where the bar starts, whatever its height.
   useEffect(() => {
@@ -49,13 +86,23 @@ export default function Search({ filters }: Props) {
       more.className = 'chip show-more';
       more.textContent = 'Show more';
       more.addEventListener('click', () => setShown((n) => n + PAGE_STEP));
-      container.append(statusLine, list, more);
+      const top = document.createElement('div');
+      top.className = 'search-top';
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'chip';
+      back.textContent = '← Back to the page';
+      back.addEventListener('click', close);
+      container.addEventListener('click', (e) => followResult(e, container));
+      top.append(back);
+      container.append(top, statusLine, list, more);
     }
     const term = query.trim();
     if (!term) {
       closeBubblesIn(list);
       list.replaceChildren();
       container.hidden = true;
+      document.title = pageTitle.current;
       return;
     }
 
@@ -84,6 +131,10 @@ export default function Search({ filters }: Props) {
         if (moreEl) moreEl.hidden = true;
         container.hidden = false;
       }
+      address.write({ term, handbook, shown });
+      document.title = `“${term}” · Search · Nutshelled FAA Handbooks`;
+      if (scrolled.current) container.scrollTop = scrolled.current;
+      scrolled.current = 0;
     })();
     return () => {
       cancelled = true;
@@ -100,7 +151,7 @@ export default function Search({ filters }: Props) {
       <form role="search" onSubmit={(e) => e.preventDefault()}>
         <input
           type="search"
-          name="q"
+          name="search"
           placeholder="Search the handbooks"
           aria-label="Search the handbooks"
           autocomplete="off"
@@ -109,9 +160,10 @@ export default function Search({ filters }: Props) {
           onInput={(e) => {
             setQuery(e.currentTarget.value);
             setShown(PAGE_STEP);
+            if (!e.currentTarget.value.trim()) address.close();
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Escape') setQuery('');
+            if (e.key === 'Escape') close();
           }}
         />
         <div class="chips" role="group" aria-label="Limit to a handbook">

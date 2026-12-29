@@ -3,6 +3,8 @@
 // A place is kept as "this far through the third block after this heading",
 // not as a scroll distance, which means nothing once the phone is turned, the
 // text size changes or a bubble is opened.
+import { showNote } from './note';
+import { showInAddress, targetOf } from './sections';
 import { marked, pieces } from './subscript.mjs';
 
 interface Place {
@@ -71,10 +73,10 @@ function here(page: HTMLElement): Place {
   return { heading: heading?.id ?? '', section: heading ? marked(heading.innerHTML) : '', after: at - from, part, at: Date.now() };
 }
 
-function save(page: HTMLElement) {
+function save(place: Place) {
   if (!isOn()) return;
   try {
-    localStorage.setItem(PLACES, JSON.stringify({ ...places(), [location.pathname]: here(page) }));
+    localStorage.setItem(PLACES, JSON.stringify({ ...places(), [location.pathname]: place }));
   } catch {}
 }
 
@@ -89,20 +91,10 @@ function goTo(page: HTMLElement, { heading, after, part }: Place): boolean {
 }
 
 function offerTop() {
-  const note = document.createElement('div');
-  note.className = 'resumed';
-  note.setAttribute('role', 'status');
-  const top = document.createElement('button');
-  top.type = 'button';
-  top.className = 'chip';
-  top.textContent = 'Start from the top';
-  top.addEventListener('click', () => {
-    scrollTo({ top: 0, behavior: 'instant' });
-    note.remove();
+  showNote('This is where you stopped reading.', {
+    label: 'Start from the top',
+    onClick: () => scrollTo({ top: 0, behavior: 'instant' }),
   });
-  note.append('This is where you stopped reading.', top);
-  document.body.append(note);
-  setTimeout(() => note.remove(), 10_000);
 }
 
 /** Goes back to the saved place, then keeps it up to date. */
@@ -114,17 +106,28 @@ export function resume() {
   const place = places()[location.pathname];
   if (isOn() && place && location.hash.length < 2 && visit?.type === 'navigate' && scrollY === 0 && goTo(page, place)) offerTop();
 
+  // Following a link to look something up does not lose the place already kept
+  // here, until the reader has read on a screen's height from where it led.
+  let lookedUp = place && visit?.type === 'navigate' ? targetOf(location.hash) : null;
+  const keep = (at: Place) => {
+    if (lookedUp && Math.abs(lookedUp.getBoundingClientRect().top) < innerHeight) return;
+    lookedUp = null;
+    save(at);
+  };
+
   let timer: ReturnType<typeof setTimeout> | undefined;
   addEventListener('scroll', () => {
     timer ??= setTimeout(() => {
       timer = undefined;
-      save(page);
+      const at = here(page);
+      showInAddress(at.heading);
+      keep(at);
     }, 300);
   }, { passive: true });
   // The last moments a phone reports before it closes a tab.
-  addEventListener('pagehide', () => save(page));
+  addEventListener('pagehide', () => keep(here(page)));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') save(page);
+    if (document.visibilityState === 'hidden') keep(here(page));
   });
 }
 

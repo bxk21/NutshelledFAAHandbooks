@@ -78,18 +78,11 @@ const filters = Object.values(handbooks).map((h) => h.shortTitle);
       })();
     </script>
     <script>
-      // Links are written the way Nutshell finds a section (#GroundEffect), not
-      // as the heading's id, so one opened in a new tab needs help to land there.
-      import { resolveHash } from '../lib/nutshell-match.mjs';
       import { resume } from '../lib/resume';
-      const land = () => {
-        const { hash } = location;
-        const content = document.getElementById('content');
-        if (hash.length < 2 || !content || document.getElementById(decodeURIComponent(hash.slice(1)))) return;
-        resolveHash(content, hash)?.scrollIntoView();
-      };
+      import { copySectionLinks, land } from '../lib/sections';
       land();
       resume();
+      copySectionLinks();
       addEventListener('hashchange', land);
     </script>
   </body>
