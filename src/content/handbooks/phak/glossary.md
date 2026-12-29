@@ -1905,7 +1905,7 @@ See minimum equipment list.
 
 Lines of longitude.
 
-### <ins>Mesosphere</ins>
+### Meso<ins>s</ins>phere
 
 A layer of the atmosphere directly above the stratosphere.
 
@@ -1925,7 +1925,7 @@ See magnetic heading.
 
 Megahertz.
 
-### <ins>Microburst</ins>
+### Microbur<ins>st</ins>
 
 A strong downdraft which normally occurs over horizontal distances of 1 NM or less and vertical distances of less than 1,000 feet. In spite of its small horizontal scale, an intense microburst could induce windspeeds greater than 100 knots and downdrafts as strong as 6,000 feet per minute.
 
@@ -2935,7 +2935,7 @@ The point after which additional descent is permitted within a segment of an IAP
 
 An INS in which the accelerometers and gyros are permanently “strapped down” or aligned with the three axes of the aircraft.
 
-### <ins>Stratosphere</ins>
+### Stratos<ins>p</ins>here
 
 A layer of the atmosphere above the tropopause extending to a height of approximately 160,000 feet.
 
@@ -3271,7 +3271,7 @@ See ultra-high frequency.
 
 The range of electromagnetic frequencies between 300 MHz and 3,000 MHz.
 
-### <ins>Ultimate load factor</ins>
+### <ins>Ultimate</ins> load factor
 
 In stress analysis, the load that causes physical breakdown in an aircraft or aircraft component during a strength test, or the load that according to computations, should cause such a breakdown.
 
@@ -3341,7 +3341,7 @@ A force vector is a graphic representation of a force and shows both the magnitu
 
 Navigational guidance by assigning headings.
 
-### <ins>V<sub>EF</sub></ins>
+### V<ins><sub>EF</sub></ins>
 
 Calibrated airspeed at which the critical engine of a multi-engine aircraft is assumed to fail.
 
@@ -3433,7 +3433,7 @@ Landing gear extended speed. The maximum speed at which an airplane can be safel
 
 Landing gear operating speed. The maximum speed for extending or retracting the landing gear if using an airplane equipped with retractable landing gear.
 
-### V<sub>MC</sub> <ins>(minimum control airspeed)</ins>
+### V<sub>MC</sub> (<ins>minimum control airspeed</ins>)
 
 Minimum control airspeed. This is the minimum flight speed at which a light, twin-engine airplane can be satisfactorily controlled when an engine suddenly becomes inoperative and the remaining engine is at takeoff power.
 

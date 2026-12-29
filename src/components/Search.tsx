@@ -47,6 +47,21 @@ export default function Search({ filters }: Props) {
     return () => removeEventListener('popstate', onPopState);
   }, []);
 
+  // Find looks through one page, and this box through every handbook. Pressed again in the box, it is the browser's own.
+  useEffect(() => {
+    const isMac = /^Mac/.test(navigator.platform);
+    const onKeyDown = (e: KeyboardEvent) => {
+      const isFind = e.key.toLowerCase() === 'f' && (isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.shiftKey && !e.altKey;
+      const box = bar.current?.querySelector('input');
+      if (!isFind || !box || document.activeElement === box) return;
+      e.preventDefault();
+      box.focus();
+      box.select();
+    };
+    addEventListener('keydown', onKeyDown);
+    return () => removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const followResult = (e: MouseEvent, results: HTMLElement) => {
     const link = e.target instanceof Element ? e.target.closest('a') : null;
     if (!link || link.classList.contains('nutshell-expandable')) return;

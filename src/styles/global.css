@@ -97,7 +97,7 @@ article h4 { font-size: 1.05rem; font-style: italic; margin-top: 1.5rem; }
 /* A heading links to its own section. The icon is drawn, not written, so that
    it is not read out as part of the heading. */
 :is(h2, h3, h4, h5, h6) > a:only-child { color: inherit; text-decoration: none; }
-article > :is(h2, h3, h4, h5, h6) > a:only-child::after {
+:is(article, .see) > :is(h2, h3, h4, h5, h6) > a:only-child::after {
   content: '';
   display: inline-block;
   width: 0.8em;
@@ -109,7 +109,7 @@ article > :is(h2, h3, h4, h5, h6) > a:only-child::after {
 }
 @media (hover: hover) {
   :is(h2, h3, h4, h5, h6) > a:only-child:hover { text-decoration: underline; }
-  article > :is(h2, h3, h4, h5, h6) > a:only-child:hover::after { background: var(--accent); opacity: 1; }
+  :is(article, .see) > :is(h2, h3, h4, h5, h6) > a:only-child:hover::after { background: var(--accent); opacity: 1; }
 }
 
 /* Figures sit on a light card in both themes: their colours carry meaning, so
@@ -161,8 +161,19 @@ ins > p:first-child { margin-top: 0; }
 ins > p:last-child { margin-bottom: 0; }
 
 /* Another name in the glossary's list, which opens the entry it leads to. */
-.see { margin: 1rem 0; }
-.see > ins:has(> p) { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; padding: 0.2rem 0.6rem; }
+.see { margin: 2rem 0 1rem; }
+.see > h3 { display: inline; margin-right: 0.4rem; }
+
+/* What a symbol's letters stand for, in the line of its heading. Classes and not
+   :has(), which slows every change to a page as long as the glossary. */
+.beside-letters { display: inline-block; margin-bottom: 0; }
+.letters { display: inline; }
+.letters::before { content: '('; }
+.letters::after { content: ')'; }
+.see.with-letters { display: flex; flex-wrap: wrap; align-items: baseline; }
+.with-letters > :is(h3, .letters) { margin-block: 0; }
+.with-letters > a.xref + span { margin-right: 0.4rem; } /* Nutshell's, around the closing parenthesis */
+.with-letters > .nutshell-bubble { order: 1; flex-basis: 100%; }
 
 /* Whose words a definition is, and where an entry points on to the chapters. */
 .from { font-family: system-ui, sans-serif; color: var(--muted); white-space: nowrap; }

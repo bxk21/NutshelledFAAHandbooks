@@ -1,5 +1,5 @@
 {
-  "about": "What the shared glossary adds to the handbooks' own. \"same\": headings that name one term; the first is the one shown. \"letters\": the words a symbol's letters stand for, each of its letters in bold. \"notes\": this site's own words, shown under the FAA's. Write a subscript with an underscore: V_X. See docs/glossary.md.",
+  "about": "What the shared glossary adds to the handbooks' own. \"same\": headings that name one term; the first is the one shown. \"letters\": the words a symbol's letters stand for, each of its letters in bold, or a sentence where a letter has no known word. \"notes\": this site's own words, shown under the FAA's. Write a subscript with an underscore: V_X. See docs/glossary.md.",
   "same": [
     ["Air traffic control radar beacon system (ATCRBS)", "SSR"],
     ["Anti-icing", "Anti-ice"],

@@ -2,7 +2,7 @@
   {
     "why": "V<sub>MC</sub> and VMC read the same once Nutshell drops markup and case, so a link could never reach the second. Qualify the speed with its definition's first words.",
     "find": "### V<sub>MC</sub>\n",
-    "replace": "### V<sub>MC</sub> <ins>(minimum control airspeed)</ins>\n"
+    "replace": "### V<sub>MC</sub> (<ins>minimum control airspeed</ins>)\n"
   },
   {
     "why": "the FAA named an entry it does not have: the entry is \"Weather and radar processor (WARP)\"",
@@ -12,26 +12,26 @@
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "### VEF\n",
-    "replace": "### <ins>V<sub>EF</sub></ins>\n"
+    "replace": "### V<ins><sub>EF</sub></ins>\n"
   },
   {
     "why": "misspelled by the FAA",
     "find": "### Mesophere",
-    "replace": "### <ins>Mesosphere</ins>"
+    "replace": "### Meso<ins>s</ins>phere"
   },
   {
     "why": "misspelled by the FAA",
     "find": "### Microburts",
-    "replace": "### <ins>Microburst</ins>"
+    "replace": "### Microbur<ins>st</ins>"
   },
   {
     "why": "misspelled by the FAA",
     "find": "### Stratoshere",
-    "replace": "### <ins>Stratosphere</ins>"
+    "replace": "### Stratos<ins>p</ins>here"
   },
   {
     "why": "misspelled by the FAA",
     "find": "### Ulitimate load factor",
-    "replace": "### <ins>Ultimate load factor</ins>"
+    "replace": "### <ins>Ultimate</ins> load factor"
   }
 ]

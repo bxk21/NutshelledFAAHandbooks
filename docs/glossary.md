@@ -10,7 +10,7 @@ Each handbook's own glossary, as the FAA printed it, is at `/phak/glossary`, `/a
 
 - A term in several handbooks is one entry. After each definition is the handbook it comes from.
 - Definitions that differ by a word or two are shown once, in the words of the first handbook that has them: PHAK, then AFH, then IFH. Definitions that differ more, or have another number in them, are all shown.
-- An entry that only names another one ("ADC: See air data computer.", "OM: Outer marker.") becomes one line in the list, "ADC: Air data computer", which opens the full entry in place. Its old address, `/glossary#adc`, still works. A search for either name puts the full entry first, and "Also called" in that entry gives the names its heading does not show.
+- An entry that only names another one ("ADC: See air data computer.", "OM: Outer marker.") becomes one line in the list: its heading, and beside it, in parentheses, "Air data computer" in a blue box, which opens the full entry in place. Its old address, `/glossary#adc`, still works. A search for either name puts the full entry first, and "Also called" in that entry gives the names its heading does not show.
 - V<sub>MC</sub> (minimum control speed) and VMC (visual conditions) are two entries: a subscript counts as part of the name.
 
 `src/lib/shared-lists.mjs` does the merging for both the page and the links to it.
@@ -20,7 +20,7 @@ Each handbook's own glossary, as the FAA printed it, is at `/phak/glossary`, `/a
 `sources/glossary.json` holds what the merge cannot know:
 
 - `same` lists headings that name one term, the one to show first: `["Wing", "Wings"]`. A symbol goes under its written name: `["Maneuvering speed (V_A)", "V_A"]`. A name that starts with another letter also gets a line in the list.
-- `letters` gives the words a symbol's letters stand for, shown under the heading, with each of its letters in bold: `"V_NE": "**V**elocity to **N**ever **E**xceed"`. The words are this site's, chosen to fit the FAA's definition. Where nothing says what a letter stands for, as with the A in V<sub>A</sub>, say so and don't make a word up.
+- `letters` gives the words a symbol's letters stand for, with each of its letters in bold: `"V_NE": "**V**elocity to **N**ever **E**xceed"`. The words are this site's, chosen to fit the FAA's definition. They are shown in the line of the heading, in parentheses, after the name when it has one: V<sub>1</sub> (Takeoff decision speed) (**V**elocity **1** of a takeoff, to decide by). Where nothing says what a letter stands for, as with the A in V<sub>A</sub>, don't make a word up but write a sentence, which is shown under the heading. Both go with the symbol's own heading and with the written name's.
 - `notes` holds this site's own explanations, shown under the FAA's definitions in a [blue box](our-words.md). Use one where the FAA's definition is wrong or does not tell a term from its neighbor. [glossary-review.md](glossary-review.md) lists the entries that need one.
 
 Write a subscript with an underscore in both: `V_X`.

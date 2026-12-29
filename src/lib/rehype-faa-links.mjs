@@ -13,7 +13,7 @@ import { isCoded } from './acronyms.mjs';
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import { LABEL, NUMBER_RE, SECTION } from './parts.mjs';
 import { loadReferences } from './references.mjs';
-import { FROM_RE, SEE_RE } from './shared-lists.mjs';
+import { FROM_RE, LETTERS_RE, SEE_RE } from './shared-lists.mjs';
 import { pieces } from './subscript.mjs';
 
 /** "Figure 10-6", or a list: "Figures 10-6, 10-7 and 10-8". */
@@ -217,6 +217,10 @@ export default function rehypeFaaLinks(options = {}) {
         closeEntry(); // another name in the list, which holds its own link
         out.push(node);
         continue;
+      }
+      if (isGlossary && node.type === 'raw' && LETTERS_RE.test(node.value)) {
+        const heading = out.findLast((n) => n.tagName === 'h3');
+        heading.properties.className = ['beside-letters'];
       }
       if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
         // The section about a word comes before those that only use it.

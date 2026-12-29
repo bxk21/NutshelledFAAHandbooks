@@ -17,7 +17,7 @@ The plan is to turn this around later: the FAA's text less prominent, in a light
 | The explanations on the acronym page | `src/lib/shared-lists.mjs` |
 | "Read more" | `src/lib/rehype-faa-links.mjs` |
 
-Mark only the words that differ, not the sentence around them.
+Mark only what differs, not the sentence or the heading around it: `Meso<ins>s</ins>phere`. A heading boxed whole no longer looks like one.
 
 ## What is not
 

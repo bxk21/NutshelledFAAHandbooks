@@ -179,15 +179,34 @@ test('a glossary entry says whose words it is, and keeps the subscripts in its l
 
 test('another name in the glossary is one line that opens the full entry', async ({ page }) => {
   await page.goto('/glossary#va');
-  const line = page.locator('#va');
+  const line = page.locator('#va').locator('xpath=..');
   await expect(line).toBeInViewport();
-  await expect(line).toHaveText(/^VA: :?Maneuvering speed/);
+  await expect(line).toHaveText(/^VA \(:?Maneuvering speed\) V is for velocity/);
+  await expect(line.locator('h3')).toHaveText('VA');
+  await expect(line.locator('h3 ins')).toHaveCount(0);
   await line.locator('a.nutshell-expandable').click();
   await expect(line.locator('.nutshell-bubble').first()).toContainText('design maneuvering speed');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  // The line belongs to no entry: the bubble of the V_MC entry stops above the V_MD line that follows it.
+});
+
+test('what the letters stand for is in the line of the heading, under both names', async ({ page, isMobile }) => {
   await page.goto('/glossary');
-  expect(await page.locator('#vmc-minimum-control-airspeed ~ .see').first().getAttribute('id')).toBe('vmd');
+  const sameLine = (heading: string, words: string) =>
+    page.locator(heading).evaluate((h, w) => {
+      const p = [...(h.parentElement?.querySelectorAll('.letters') ?? [])].find((el) => el.textContent === w && h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const [a, b] = [h.getClientRects()[0], p?.getClientRects()[0]];
+      return b !== undefined && a.top < b.bottom && b.top < a.bottom && b.left > a.left;
+    }, words);
+  expect(await sameLine('#vne', 'Velocity to Never Exceed')).toBe(true);
+  if (!isMobile) expect(await sameLine('#takeoff-decision-speed-v1', 'Velocity 1 of a takeoff, to decide by')).toBe(true); // a phone's line is too short
+  await page.locator('#v1').locator('xpath=..').locator('a.nutshell-expandable').click();
+  await expect(page.locator('#v1').locator('xpath=..').locator('.nutshell-bubble').first()).toContainText('Velocity 1 of a takeoff');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('the bubble of an entry stops above another name that follows it', async ({ page }) => {
+  await page.goto('/glossary', { waitUntil: 'domcontentloaded' });
+  expect(await page.locator('#vmc-minimum-control-airspeed ~ .see > h3').first().getAttribute('id')).toBe('vmd');
   await page.goto('/afh/13-transition-to-multiengine-airplanes');
   await page.locator('#content a.nutshell-expandable[href^="/glossary#VMC"]').first().click();
   const bubble = page.locator('#content .nutshell-bubble').first();
@@ -203,6 +222,32 @@ test('a source opens the entry in that handbook’s own glossary, whose words op
   await expect(page.locator('#lift')).toBeInViewport();
   await expect(page.locator('#content a.nutshell-expandable[href^="/glossary#"]').first()).toBeAttached();
   await expect(page.locator('#content a[href^="/phak/glossary"]')).toHaveCount(0);
+});
+
+test('search leaves out what only links to another entry', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('TRSA');
+  await expect(page.locator('.search-status')).toContainText('“TRSA”');
+  await expect(page.locator('.result-list a[href="/glossary#terminal-radar-service-areas-trsa"]')).toHaveCount(1);
+  await expect(page.locator('.result-list a[href="/acronyms#in-the-faa-glossary"]')).toHaveCount(0);
+});
+
+test('Ctrl+F goes to the search box, and pressed again is left to the browser', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no keyboard');
+  await page.goto('/glossary');
+  const box = page.getByRole('searchbox');
+  await box.fill('lift');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0); // the page's scripts are running
+  await box.blur();
+  // The page's own listener was added first, so by now it has decided.
+  await page.evaluate(() => addEventListener('keydown', (e) => {
+    if (e.key === 'f') document.documentElement.dataset.taken = `${document.documentElement.dataset.taken ?? ''} ${e.defaultPrevented}`;
+  }));
+  await page.keyboard.press('ControlOrMeta+f');
+  await expect(box).toBeFocused();
+  expect(await box.evaluate((el: HTMLInputElement) => el.value.slice(el.selectionStart ?? 0, el.selectionEnd ?? 0))).toBe('lift');
+  await page.keyboard.press('ControlOrMeta+f');
+  await expect(page.locator('html')).toHaveAttribute('data-taken', ' true false');
 });
 
 test('search finds the shared glossary only, by either name', async ({ page }) => {

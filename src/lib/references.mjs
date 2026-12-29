@@ -144,7 +144,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
 
   // Abbreviations with a subscript, written V_NE here: V<sub>MC</sub> is not VMC.
   const subscripted = new Map();
-  for (const m of glossary.matchAll(/^### (.*?([A-Z])\*{0,3}<sub>([A-Z0-9]+)<\/sub>.*)$/gm)) {
+  for (const m of glossary.replace(/<\/?ins>/g, '').matchAll(/^### (.*?([A-Z])\*{0,3}<sub>([A-Z0-9]+)<\/sub>.*)$/gm)) {
     const entry = byNormal.get(normalize(plainText(m[1])));
     if (entry && !subscripted.has(`${m[2]}_${m[3]}`)) subscripted.set(`${m[2]}_${m[3]}`, followSee(entry, byNormal));
   }

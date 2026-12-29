@@ -58,6 +58,11 @@ test('every heading the converter tells apart from an earlier one is marked wher
   assert.deepEqual(unmarked, []);
 });
 
+test('no heading is boxed whole: only what the FAA did not print in it is', () => {
+  const whole = globSync('src/content/handbooks/*/*.md', { cwd: root }).flatMap((file) => readFileSync(root + file, 'utf8').match(/^#{2,6} <ins>[^<]*(<sub>[^<]*<\/sub>)?<\/ins>$/gm) ?? []);
+  assert.deepEqual(whole, []);
+});
+
 const text = (value) => ({ type: 'text', value });
 const raw = (value) => ({ type: 'raw', value });
 const el = (tagName, ...children) => ({ type: 'element', tagName, properties: {}, children });

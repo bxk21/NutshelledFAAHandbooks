@@ -49,11 +49,11 @@ test('an entry that only names another one is a line that opens it', () => {
     book('ifh', '### ADC\n\nSee air data computer.\n'),
   ]);
   assert.deepEqual(shared.entries.map((e) => e.heading), ['Air data computer (ADC)', 'Outer marker', 'SSR']);
-  assert.deepEqual(shared.see, [{ heading: 'ADC', to: 'Air data computer (ADC)' }, { heading: 'OM', to: 'Outer marker' }]);
+  assert.deepEqual(shared.see, [{ heading: 'ADC', to: 'Air data computer (ADC)', letters: [] }, { heading: 'OM', to: 'Outer marker', letters: [] }]);
   assert.equal(shared.headingOf('ADC'), 'Air data computer (ADC)');
   assert.deepEqual(shared.deadEnds, ['SSR: See secondary radar.']);
   const markdown = glossaryMarkdown(shared, NAMES);
-  assert.match(markdown, /<div class="see" id="adc" data-pagefind-ignore><ins><p><strong>ADC<\/strong>: <a class="xref" href="#AirdatacomputerADC"><span class="colon">:<\/span>Air data computer<\/a>/);
+  assert.match(markdown, /<div class="see" data-pagefind-ignore><h3 id="adc"><a href="#adc">ADC<\/a><\/h3> \(<a class="xref" href="#AirdatacomputerADC"><span class="colon">:<\/span><ins>Air data computer<\/ins><\/a>\)/);
   assert.match(markdown, /A beacon\. .*\n\n<ins>\n\nAlso called: OM\.\n\n<\/ins>/); // so that a search for it finds the entry
   assert.doesNotMatch(markdown, /Also called: ADC/);
 });
@@ -65,11 +65,15 @@ test('two entries that only name each other both stay', () => {
 
 test('a symbol is one entry with its name, and says what its letters stand for', () => {
   const books = [book('phak', '### V<sub>A</sub>\n\nSee maneuvering speed.\n\n### Maneuvering speed (V<sub>A</sub>)\n\nA speed.\n'), book('afh', '### V<sub>A</sub>\n\nThe rough air speed.\n\n### V<sub>NE</sub>\n\nA limit.\n')];
-  const shared = mergeGlossaries(books, { same: [['Maneuvering speed (V_A)', 'V_A']], letters: { V_NE: '**N**ever **E**xceed', V_Q: 'none' } });
+  const shared = mergeGlossaries(books, { same: [['Maneuvering speed (V_A)', 'V_A']], letters: { V_NE: '**N**ever **E**xceed', V_A: 'No word for **A**.', V_Q: 'none' } });
   assert.deepEqual(shared.entries.map((e) => [e.heading, e.definitions.map((d) => d.text)]), [['Maneuvering speed (V<sub>A</sub>)', ['A speed.', 'The rough air speed.']], ['V<sub>NE</sub>', ['A limit.']]]);
   assert.deepEqual(shared.see.map((s) => s.heading), ['V<sub>A</sub>']);
   assert.deepEqual(shared.unknown, ['V_Q']);
-  assert.match(glossaryMarkdown(shared, NAMES), /### V<sub>NE<\/sub>\n\n<ins>\*\*N\*\*ever \*\*E\*\*xceed<\/ins>\n\n/);
+  const markdown = glossaryMarkdown(shared, NAMES);
+  assert.match(markdown, /### V<sub>NE<\/sub>\n\n<p class="letters"><ins><strong>N<\/strong>ever <strong>E<\/strong>xceed<\/ins><\/p>\n\n/);
+  const sentence = '<p><ins>No word for <strong>A</strong>.</ins></p>';
+  assert.ok(markdown.includes(`### Maneuvering speed (V<sub>A</sub>)\n\n${sentence}\n\n`));
+  assert.ok(markdown.includes(`<ins>Maneuvering speed</ins></a>) ${sentence}</div>`));
 });
 
 test('the letters in bold spell the symbol they explain', () => {
@@ -96,7 +100,7 @@ test('one meaning of an acronym in two handbooks is one entry, and two explanati
   assert.deepEqual(merged.conflicts, [{ heading: 'VX (climb speed)', texts: ['Steep.', 'Steepest.'] }]);
   const markdown = acronymsMarkdown(merged, NAMES);
   assert.match(markdown, /### V<sub>X<\/sub> \(climb speed\)\n\n<!--from phak afh-->\n\n<ins>\n\nSteep\. .*\n\n<\/ins>/);
-  assert.match(markdown, /- \[:CAS\]\(\/glossary#CAS\): Calibrated airspeed$/);
+  assert.match(markdown, /- \[:CAS\]\(\/glossary#CAS\): Calibrated airspeed\n\n<\/div>$/);
 });
 
 test('a subscript survives as V_X, and comes back in plain text', () => {
@@ -116,7 +120,7 @@ test('symbols are listed by the section they are in', () => {
 });
 
 test('search is told the other names of an entry, by the entry’s address', () => {
-  const html = '<h3 id="moment-arm">Moment arm</h3><p>A distance.</p><div class="see" id="arm"><ins><p><strong>Arm</strong>: <a href="#Momentarm">:Moment arm</a></p></ins></div>';
+  const html = '<h3 id="moment-arm">Moment arm</h3><p>A distance.</p><div class="see"><h3 id="arm"><a href="#arm">Arm</a></h3> <a class="xref" href="#Momentarm">:<ins>Moment arm</ins></a></div>';
   assert.deepEqual(otherNamesOf(html, '/glossary'), { '/glossary#moment-arm': ['Arm'] });
 });
 

@@ -109,6 +109,8 @@ export function mergeGlossaries(books, { same = [], letters = {}, notes = {} } =
   for (const [name, text] of Object.entries(letters)) holding(name)?.letters.push({ name, text });
   for (const [name, note] of Object.entries(notes)) if (isKnown(name)) holding(name).note = note;
 
+  for (const line of see) line.letters = entryOf(line.heading).letters.filter((l) => termKey(l.name) === termKey(line.heading));
+
   const alphabetical = (list) => list.sort((a, b) => order(plainText(a.heading), plainText(b.heading)));
   return {
     entries: alphabetical([...byKey].filter(([key]) => fullKey(key) === key).map(([, entry]) => entry)),
@@ -168,17 +170,33 @@ const withHeadings = (entries, write) => {
 
 const withSubs = (text) => text.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>');
 
+/** rehype-faa-links.mjs marks the heading that these words stand beside. */
+export const LETTERS_RE = /^<p class="letters">/;
 /**
- * "ADC: Air data computer", which opens the full entry in place. The class and the id serve this page; the
- * <hr> keeps the line out of the entry before it, because Nutshell ends a section there.
+ * What a symbol's letters stand for. global.css puts it in the line of the heading before it, in parentheses.
+ * It is not part of the heading, which gives the entry its address and its name in search, and which a bubble
+ * leaves out. A sentence, where a letter has no known word, stays under the heading.
  */
-function seeLine({ heading, to }) {
+function lettersHtml({ name, text }, heading) {
+  const words = withSubs(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const symbol = shows(heading, name.replace('_', '')) ? '' : `${withSubs(name)}: `;
+  return `<p${text.endsWith('.') ? '' : ' class="letters"'}><ins>${symbol}${words}</ins></p>`;
+}
+
+/**
+ * The heading "ADC" with "Air data computer" beside it, which opens the full entry in place. The heading is the
+ * FAA's and the rest is this site's. The <hr> keeps the line out of the entry before it: Nutshell ends a section
+ * there, or at a heading beside the entry's own, which this one, inside a <div>, is not.
+ */
+function seeLine({ heading, to, letters }) {
   const [, name, inside] = to.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [];
   const shown = inside && plainText(inside) === plainText(heading) ? name : to;
-  return `<hr hidden>\n<div class="see" id="${headingId(plainText(heading))}" data-pagefind-ignore><ins><p><strong>${plainHtml(heading)}</strong>: <a class="xref" href="${sectionHash(plainText(to))}"><span class="colon">:</span>${plainHtml(shown)}</a></p></ins></div>`;
+  const id = headingId(plainText(heading));
+  const after = letters.map((l) => lettersHtml(l, heading)).join('');
+  return `<hr hidden>\n<div class="see${LETTERS_RE.test(after) ? ' with-letters' : ''}" data-pagefind-ignore><h3 id="${id}"><a href="#${id}">${plainHtml(heading)}</a></h3> (<a class="xref" href="${sectionHash(plainText(to))}"><span class="colon">:</span><ins>${plainHtml(shown)}</ins></a>) ${after}</div>`;
 }
-export const SEE_RE = /^<hr hidden>\s*<div class="see"/;
-/** A heading's Markdown as HTML, without emphasis or a correction's box: a box is around the whole line. */
+export const SEE_RE = /^<hr hidden>\s*<div class="see/;
+/** A heading's Markdown as HTML, without emphasis or a correction's box. */
 const plainHtml = (heading) => heading.replace(/\*+|<\/?ins>/g, '').replace(/\\(.)/g, '$1');
 
 /**
@@ -192,7 +210,7 @@ export function glossaryMarkdown({ entries, see }, names) {
     const ownWords = [...(also.length ? [`Also called: ${also.map(plainHtml).join(', ')}.`] : []), ...(e.note ? [withSubs(e.note)] : [])];
     return [
       `### ${e.heading}`,
-      ...e.letters.map(({ name, text }) => `<ins>${shows(e.heading, name.replace('_', '')) ? '' : `${withSubs(name)}: `}${withSubs(text)}</ins>`),
+      ...e.letters.map((l) => lettersHtml(l, e.heading)),
       ...e.definitions.flatMap((d) => [fromMark(d.from), `${d.text} ${glossarySource(d, names)}`]),
       ...(ownWords.length ? ours(...ownWords) : []),
     ];
@@ -216,6 +234,6 @@ export function acronymsMarkdown({ own, glossary }, names) {
   });
   return [
     ...withHeadings(entries, (e) => [`### ${e.heading}`, fromMark(e.from), ...ours(`${escapeMd(e.text || sentence(e.expansion))} ${source(e.from.map((b) => names[b]))}`)]),
-    ...(listed.length ? ['## In the FAA glossary', listed.join('\n')] : []),
+    ...(listed.length ? ['## In the FAA glossary', '<div data-pagefind-ignore>', listed.join('\n'), '</div>'] : []),
   ].join('\n\n');
 }

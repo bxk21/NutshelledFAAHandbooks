@@ -17,6 +17,7 @@ export function symbolsOf(html, route) {
   const sections = new Map([[route, '']]);
   let at = route;
   for (const node of document.querySelector('article[data-pagefind-body]')?.children ?? []) {
+    if (node.classList.contains('see')) continue; // belongs to no entry
     if (/^H[2-6]$/.test(node.tagName) && node.id) at = `${route}#${node.id}`;
     sections.set(at, `${sections.get(at) ?? ''} ${node.outerHTML}`);
   }
@@ -29,8 +30,8 @@ export function otherNamesOf(html, route) {
   const ids = new Map([...document.querySelectorAll('h3[id]')].map((h) => [normalize(h.textContent), h.id]));
   const names = {};
   for (const line of document.querySelectorAll('.see')) {
-    const id = ids.get(normalize(line.querySelector('a').getAttribute('href')));
-    (names[`${route}#${id}`] ??= []).push(line.querySelector('strong').textContent);
+    const id = ids.get(normalize(line.querySelector('a.xref').getAttribute('href')));
+    (names[`${route}#${id}`] ??= []).push(line.querySelector('h3').textContent);
   }
   return names;
 }

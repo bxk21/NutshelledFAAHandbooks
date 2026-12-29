@@ -37,7 +37,7 @@ export function showInAddress(headingId: string) {
 export function copySectionLinks() {
   document.querySelector('#content > article')?.addEventListener('click', async (e) => {
     if (!(e instanceof MouseEvent) || e.ctrlKey || e.metaKey || e.shiftKey || !(e.target instanceof Element)) return;
-    const link = e.target.closest<HTMLAnchorElement>('article > :is(h2, h3, h4, h5, h6) > a');
+    const link = e.target.closest<HTMLAnchorElement>(':is(article, .see) > :is(h2, h3, h4, h5, h6) > a');
     if (!link) return;
     try {
       await navigator.clipboard.writeText(link.href);
