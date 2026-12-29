@@ -266,7 +266,7 @@ The landing gear is retracted only after the initial or rough trim is accomplish
 
 Ground effect is a factor in every landing and every takeoff in fixed-wing airplanes. Ground effect can also be an important factor in go-arounds. If the go-around is made close to the ground, the airplane may be in the ground effect area. Pilots are often lulled into a sense of false security by the apparent “cushion of air” under the wings that initially assists in the transition from an approach descent to a climb. This “cushion of air,” however, is imaginary. The apparent increase in airplane performance is, in fact, due to a reduction in induced drag in the ground effect area. It is “borrowed” performance that is repaid when the airplane climbs out of the ground effect area. The pilot needs to factor in ground effect when initiating a go-around close to the ground. An attempt to climb prematurely may result in the airplane not being able to climb or even maintain altitude at full power.
 
-### Common Errors (Go-Arounds (Rejected Landings))
+### Common Errors <ins>(Go-Arounds (Rejected Landings))</ins>
 
 Common errors in the performance of go-arounds (rejected landings) are:
 
@@ -313,7 +313,7 @@ Some pilots try to avoid using forward slips. An approach with flaps allows for 
 
 When demonstrating a forward slip to a landing in an airport traffic pattern, the pilot plans the descent such that a forward slip may be used on final approach. Flaps usually remain retracted, and using a forward slip on downwind or base may be a necessary part of the maneuver. When abeam the landing point on the downwind leg, the pilot initiates a descent by reducing power to idle. If an insufficient rate of descent occurs on downwind, the pilot uses a forward slip to increase the rate of descent. The pilot should make a coordinated turn to base. At this point, ongoing evaluation of height takes place. If the airplane is high on base, continued forward slip should occur. However, the pilot should make a coordinated turn to line up with the final approach course. Once established on a final approach, the height above ground should be sufficient to allow the pilot to use a forward slip and establish a suitable approach path to the runway aiming point. At the appropriate time, when the round out begins, the pilot removes the forward slip and transitions to a normal landing.
 
-### Common Errors (Intentional Slips)
+### Common Errors <ins>(Intentional Slips)</ins>
 
 Common errors with forward slips to a landing:
 
@@ -404,7 +404,7 @@ The headwind component and the crosswind component for a given situation is dete
 <p><a href="/figures/afh/09-approaches-and-landings/figure-9-19.webp" class="figure-zoom"><img src="/figures/afh/09-approaches-and-landings/figure-9-19.webp" alt="Figure 9-19. Crosswind component chart." width="357" height="338" loading="lazy" decoding="async"></a><br><strong>Figure 9-19.</strong> <em>Crosswind component chart.</em></p>
 </figure>
 
-### Common Errors (Crosswind Approach and Landing)
+### Common Errors <ins>(Crosswind Approach and Landing)</ins>
 
 Common errors in the performance of crosswind approaches and landings are:
 
@@ -467,7 +467,7 @@ Touchdown should occur at the minimum controllable airspeed with the airplane in
 
 Upon touchdown, the airplane is held in this positive pitch attitude as long as the elevators remain effective and if recommended by the manufacturer. This provides aerodynamic braking to assist in deceleration. However, immediately upon touchdown of the nose-wheel, maximum braking is applied to minimize the after-landing roll. For most airplanes, aerodynamic drag is the single biggest factor in slowing the aircraft in the first quarter of its speed decay. Brakes become increasingly effective as airspeed and lift decrease. The pilot increases braking effectiveness by holding the wheel or stick full back while smoothly applying brakes. Back pressure is needed because the airplane tends to lean forward with heavy braking. Best braking results are always achieved with the wheels in an “incipient skid condition.” That means a little more brake pressure would lock up the wheels entirely. In an incipient skid, the wheels are turning, but with great reluctance. If the wheels lock, braking effectiveness drops dramatically in a skid and the tires could be damaged. The airplane is normally stopped within the shortest possible distance consistent with safety and controllability. If the proper approach speed has been maintained, resulting in minimum float during the round out and the touchdown made at minimum control speed, excessive braking should not be needed.
 
-### Common Errors (Short-Field Approach and Landing)
+### Common Errors <ins>(Short-Field Approach and Landing)</ins>
 
 Common errors in the performance of short-field approaches and landings are:
 
@@ -502,7 +502,7 @@ Field conditions may warrant that the pilot maintain a flight condition in which
 
 The use of brakes on a soft field is not needed and should be avoided as this may tend to impose a heavy load on the nose-gear due to premature or hard contact with the landing surface, causing the nose-wheel to dig in. The soft or rough surface itself provides sufficient reduction in the airplane’s forward speed. Often upon landing on a very soft field, an increase in power may be needed to keep the airplane moving and from becoming stuck in the soft surface.
 
-### Common Errors (Soft-Field Approach and Landing)
+### Common Errors <ins>(Soft-Field Approach and Landing)</ins>
 
 Common errors in the performance of soft-field approaches and landings are:
 
@@ -575,7 +575,7 @@ The turn onto the base leg is made at an altitude high enough and close enough t
 
 Although the base key position is important, it should not be overemphasized nor considered as a fixed point on the ground. Many inexperienced pilots may gain a conception of it as a particular landmark, such as a tree, crossroad, or other visual reference, to be reached at a certain altitude. This misconception leaves the pilot at a total loss any time such objects are not present. Both altitude and geographical location should be varied as much as is practical to eliminate any such misconceptions. After reaching the base key position, the approach and landing are the same as in the 90° power-off approach.
 
-### Common Errors (Power-Off Accuracy Approaches)
+### Common Errors <ins>(Power-Off Accuracy Approaches)</ins>
 
 Common errors in the performance of power-off accuracy approaches are:
 

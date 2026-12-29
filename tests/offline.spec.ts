@@ -89,6 +89,8 @@ test('a new version of the site that comes out during the download is saved whol
   await context.route('**/offline.json', async (route) => {
     const response = await route.fetch();
     const list: Record<string, [string, string, number][]> = await response.json();
+    // Playwright refuses every request for this one address once a test intercepts any.
+    list.site = list.site.filter(([path]) => path !== '/favicon.ico');
     if (++lists === 1) {
       list.figures.pop();
       list.pages[0][1] = 'old';

@@ -321,7 +321,7 @@ Eights on pylons are performed at bank angles ranging from shallow to steep. *\[
 <p><a href="/figures/afh/07-ground-reference-maneuvers/figure-7-14.webp" class="figure-zoom"><img src="/figures/afh/07-ground-reference-maneuvers/figure-7-14.webp" alt="Figure 7-14. Bank angle versus pivotal altitude." width="809" height="430" loading="lazy" decoding="async"></a><br><strong>Figure 7-14.</strong> <em>Bank angle versus pivotal altitude.</em></p>
 </figure>
 
-### Common Errors (Elementary Eights)
+### Common Errors <ins>(Elementary Eights)</ins>
 
 The most common error in attempting to hold a pylon is incorrect use of the rudder. When the projection of the visual reference line moves forward with respect to the pylon, many pilots tend to apply inside rudder pressure to yaw the wing backward. When the reference line moves behind the pylon, pilots tend to apply outside rudder pressure to yaw the wing forward. The pilot should use the rudder only for coordination.
 

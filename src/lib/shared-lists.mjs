@@ -106,7 +106,9 @@ export function mergeAcronyms(books) {
 const fromMark = (from) => `<!--from ${from.join(' ')}-->`;
 export const FROM_RE = /^<!--from ([a-z ]+)-->$/;
 
-const source = (from, names) => ` <small class="from" data-pagefind-ignore>(${from.map((b) => names[b]).join(', ')})</small>`;
+const source = (from, names) => `<small class="from" data-pagefind-ignore>(${from.map((b) => names[b]).join(', ')})</small>`;
+/** This site's own words, in a box of their own (docs/our-words.md). */
+const ours = (...paragraphs) => ['<ins>', ...paragraphs, '</ins>'];
 const withHeadings = (entries, write) => {
   const out = [];
   let letter = '';
@@ -121,8 +123,8 @@ const withHeadings = (entries, write) => {
 /** The Markdown of the shared glossary's entries. `names`: each handbook's short title. */
 export function glossaryMarkdown(entries, names) {
   return withHeadings(entries, (e) => [
-    ...e.definitions.flatMap((d) => [fromMark(d.from), `${d.text}${source(d.from, names)}`]),
-    ...(e.note ? [`**Site note:** ${e.note.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>')}`] : []),
+    ...e.definitions.flatMap((d) => [fromMark(d.from), `${d.text} <ins>${source(d.from, names)}</ins>`]),
+    ...(e.note ? ours(`**Site note:** ${e.note.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>')}`) : []),
   ]).join('\n\n');
 }
 
@@ -142,7 +144,7 @@ export function acronymsMarkdown({ own, glossary }, names) {
     return `- [:${abbrMd(abbr)}](${href})${name === abbr.replace('_', '') ? '' : `: ${escapeMd(name)}`}`;
   });
   return [
-    ...withHeadings(entries, (e) => [fromMark(e.from), `${escapeMd(e.text || sentence(e.expansion))}${source(e.from, names)}`]),
+    ...withHeadings(entries, (e) => [fromMark(e.from), ...ours(`${escapeMd(e.text || sentence(e.expansion))} ${source(e.from, names)}`)]),
     ...(listed.length ? ['## In the FAA glossary', listed.join('\n')] : []),
   ].join('\n\n');
 }

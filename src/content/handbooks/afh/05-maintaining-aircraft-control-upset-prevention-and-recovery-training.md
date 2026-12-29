@@ -238,7 +238,7 @@ Slow flight should be introduced with the target airspeed sufficiently above the
 
 When practicing slow flight, a pilot learns to divide attention between aircraft control and other demands. How the airplane feels at the slower airspeeds demonstrates that as airspeed decreases, control effectiveness decreases. For instance, reducing airspeed from 30 knots to 20 knots above the stalling speed will result in a certain loss of effectiveness of flight control inputs because of less airflow over the control surfaces. As airspeed is further reduced, the control effectiveness is further reduced and the reduced airflow over the control surfaces results in larger control movements being required to create the same response. Pilots sometimes refer to the feel of this reduced effectiveness as “sloppy” or “mushy” controls.
 
-When flying above the minimum drag speed (L/D<sub>MAX</sub>), more power is required to fly even faster. When flying at speeds below L/D<sub>MAX</sub>, more power is required to fly even slower. Since slow flight will be performed well below L/D<sub>MAX</sub>, the pilot should be aware that large power inputs or a reduction in AOA will be required to prevent the aircraft from decelerating. It is important to note that when flying below L/D<sub>MAX</sub> or *on the backside of the power curve*, as the AOA increases toward the critical AOA and the airplane’s speed continues to decrease, small changes in the pitch control result in disproportionally large changes in induced drag and therefore changes in airspeed. As a result, pitch becomes a more effective control of airspeed when flying below L/D<sub>MAX</sub> and power is an effective control of the path.
+When flying above the minimum drag speed (L/D<sub>MAX</sub>), more power is required to fly even faster. When flying at speeds below L/D<sub>MAX</sub>, more power is required to fly even slower. Since slow flight will be performed well below L/D<sub>MAX</sub>, the pilot should be aware that large power inputs or a reduction in AOA will be required to prevent the aircraft from decelerating. It is important to note that when flying below L/D<sub>MAX</sub> or *on the backside of the power curve*, as the AOA increases toward the critical AOA and the airplane’s speed continues to decrease, small changes in the pitch control result in disproportionally large changes in induced drag and therefore changes in airspeed. As a result, pitch becomes a more effective control of airspeed when flying below <ins>L/D<sub>MAX</sub></ins> and power is an effective control of the path.
 
 It is also important to note that an airplane flying below L/D<sub>MAX</sub>, exhibits a characteristic known as “speed instability” and the airspeed will continue to decay without appropriate pilot action. For example, if the airplane is disturbed by turbulence and the airspeed decreases, the airspeed may continue to decrease without the appropriate pilot action of reducing the AOA or adding power. *\[Figure 5-6\]*
 
@@ -275,7 +275,7 @@ The pilot should also practice climbs and descents by adjusting the power when s
 
 To exit the slow flight maneuver, add power. As airspeed and lift increase, apply forward control pressure to reduce the AOA and maintain altitude. Maintain coordinated flight, level the wings as necessary, and return to the desired flightpath. As airspeed increases, clean up the airplane by retracting flaps and landing gear, if they were extended, and adjust trim as needed. A pilot should anticipate the changes to the AOA as the landing gear and flaps are retracted to avoid a stall.
 
-### Common Errors (Slow Flight)
+### Common Errors <ins>(Slow Flight)</ins>
 
 Common errors in the performance of slow flight are:
 
@@ -477,7 +477,7 @@ When the normal glide is established, the pilot should trim the airplane nose-up
 
 The combined effects of increased propwash over the tail and elevator trim tend to make the nose rise sharply and turn to the left. With the throttle fully advanced, the pitch attitude increases above the normal climbing attitude. When it is apparent the airplane is approaching a stall, the pilot should apply sufficient forward elevator pressure to reduce the AOA and eliminate the stall warning before returning the airplane to the normal climbing attitude. The pilot will need to adjust trim to relieve the heavy control pressures and then complete the normal go around procedures and return to the desired flightpath. If taken to the full stall, recovery will require a significant nose-down attitude to reduce the AOA below its critical AOA, along with a corresponding significant loss of altitude.
 
-### Common Errors (Stalls)
+### Common Errors <ins>(Stalls)</ins>
 
 Common errors in the performance of intentional stalls are:
 
@@ -586,7 +586,7 @@ Such pilots overlook the fact that certification of normal category single-engin
 
 In airplanes that are approved for spins, compliance with weight and balance requirements is important for safe performance and recovery from the spin maneuver. Pilots should know that even minor weight or balance changes can affect the airplane’s spin recovery characteristics. Such changes can either degrade or enhance the spin maneuver and/or recovery characteristics. For example, the addition of weight in the aft baggage compartment, or additional fuel, may still permit the airplane to be operated within CG, but could seriously affect the spin and recovery characteristics. An airplane that may be difficult to spin intentionally in the utility category (restricted aft CG and reduced weight) could have less resistance to spin entry in the normal category (less restricted aft CG and increased weight). This situation arises from the airplane’s ability to generate a higher AOA. An airplane that is approved for spins in the utility category but loaded in accordance with the normal category may not recover from a spin that is allowed to progress beyond one turn.
 
-### Common Errors (2)
+### Common Errors <ins>(2)</ins>
 
 Common errors in the performance of intentional spins are:
 
@@ -619,7 +619,7 @@ In general, spiral dive recovery procedures are summarized in *Figure 5-18.*
 <p><a href="/figures/afh/05-maintaining-aircraft-control-upset-prevention-and-recovery-training/figure-5-18.webp" class="figure-zoom"><img src="/figures/afh/05-maintaining-aircraft-control-upset-prevention-and-recovery-training/figure-5-18.webp" alt="Figure 5-18. Spiral dive recovery template." width="498" height="235" loading="lazy" decoding="async"></a><br><strong>Figure 5-18.</strong> <em>Spiral dive recovery template.</em></p>
 </figure>
 
-### Common Errors (3)
+### Common Errors <ins>(3)</ins>
 
 Common errors in the recovery from spiral dives are:
 

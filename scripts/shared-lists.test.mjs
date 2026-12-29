@@ -15,7 +15,7 @@ test('one definition in two handbooks is one entry; two definitions are both kep
     book('afh', '### Lift\n\nThe upward force on the wing of an airplane, in flight.\n\n### Drag\n\nWhat slows an airplane down.\n'),
   ]);
   assert.deepEqual(entries.map((e) => [e.heading, e.definitions.map((d) => d.from.join(' '))]), [['Drag', ['phak', 'afh']], ['Lift', ['phak afh']]]);
-  assert.match(glossaryMarkdown(entries, NAMES), /### Lift\n\n<!--from phak afh-->\n\nThe upward force .*\(PHAK, AFH\)<\/small>$/);
+  assert.match(glossaryMarkdown(entries, NAMES), /### Lift\n\n<!--from phak afh-->\n\nThe upward force .* <ins><small .*\(PHAK, AFH\)<\/small><\/ins>$/);
 });
 
 test('a number that differs makes another definition', () => {
@@ -38,7 +38,7 @@ test('headings named as one term share an entry, which links find by either name
   assert.deepEqual(shared.entries.map((e) => e.heading), ['Wing']);
   assert.equal(shared.headingOf('Wings'), 'Wing');
   assert.deepEqual(shared.unknown, ['Wnig']);
-  assert.match(glossaryMarkdown(shared.entries, NAMES), /\*\*Site note:\*\* Beside V<sub>X<\/sub>\.$/);
+  assert.match(glossaryMarkdown(shared.entries, NAMES), /\n\n<ins>\n\n\*\*Site note:\*\* Beside V<sub>X<\/sub>\.\n\n<\/ins>$/);
 });
 
 test('"See X." is left out of the entry X is now part of', () => {
@@ -51,7 +51,7 @@ test('one meaning of an acronym in two handbooks is one entry, and two explanati
   const merged = mergeAcronyms([{ handbook: 'phak', page: page('Steep.') }, { handbook: 'afh', page: page('Steepest.') }]);
   assert.deepEqual(merged.conflicts, [{ heading: 'VX (climb speed)', texts: ['Steep.', 'Steepest.'] }]);
   const markdown = acronymsMarkdown(merged, NAMES);
-  assert.match(markdown, /### V<sub>X<\/sub> \(climb speed\)\n\n<!--from phak afh-->\n\nSteep\./);
+  assert.match(markdown, /### V<sub>X<\/sub> \(climb speed\)\n\n<!--from phak afh-->\n\n<ins>\n\nSteep\. .*\n\n<\/ins>/);
   assert.match(markdown, /- \[:CAS\]\(\/glossary#CAS\): Calibrated airspeed$/);
 });
 

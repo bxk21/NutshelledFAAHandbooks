@@ -114,7 +114,7 @@ The bank attitude of a helicopter is the angular relation of its lateral axis to
 <p><a href="/figures/ifh/08-helicopter-attitude-instrument-flying/figure-8-4.webp" class="figure-zoom"><img src="/figures/ifh/08-helicopter-attitude-instrument-flying/figure-8-4.webp" alt="Figure 8-4. The flight instruments used for bank control are the attitude, heading, and turn indicators." width="719" height="260" loading="lazy" decoding="async"></a><br><strong>Figure 8-4.</strong> <em>The flight instruments used for bank control are the attitude, heading, and turn indicators.</em></p>
 </figure>
 
-#### Attitude Indicator (Bank Control)
+#### Attitude Indicator <ins>(Bank Control)</ins>
 
 The attitude indicator gives a direct indication of the bank attitude of the helicopter. For instrument flight, the miniature aircraft and the horizon bar of the attitude indicator are substituted for the actual helicopter and the natural horizon. Any change in bank attitude of the helicopter is indicated instantly by the miniature aircraft. For proper interpretation of this instrument, imagine being in the miniature aircraft. If the helicopter is properly trimmed and the rotor tilts, a turn begins. The turn can be stopped by leveling the miniature aircraft with the horizon bar. The ball in the turn-and-slip indicator should always be kept centered through proper pedal trim.
 
@@ -222,11 +222,11 @@ The level off from a constant airspeed climb must be started before reaching the
 
 A descent may be performed at any normal airspeed the helicopter can attain, but the airspeed must be determined prior to entry. The technique is determined by the type of descent, a constant airspeed, or a constant rate.
 
-### Entry (Straight Descents (Constant Airspeed and Constant Rate))
+### Entry <ins>(Straight Descents (Constant Airspeed and Constant Rate))</ins>
 
 If airspeed is higher than descending airspeed, and a constant airspeed descent is desired, reduce power to a descent power setting and maintain a constant altitude using cyclic pitch control. This slows the helicopter. As the helicopter approaches the descending airspeed, the airspeed indicator becomes primary for pitch and the manifold pressure is primary for power. Holding the airspeed constant causes the helicopter to descend. For a constant rate descent, reduce the power to the approximate setting for the desired rate. If the descent is started at the descending airspeed, the airspeed indicator is primary for pitch until the VSI approaches the desired rate. At this time, the VSI becomes primary for pitch, and the airspeed indicator becomes primary for power. Coordinate power and pitch attitude control as previously described on page 8-10 for constant rate climbs.
 
-### Level Off (Straight Descents (Constant Airspeed and Constant Rate))
+### Level Off <ins>(Straight Descents (Constant Airspeed and Constant Rate))</ins>
 
 The level off from a constant airspeed descent may be made at descending airspeed or at cruise airspeed, if this is higher than descending airspeed. As in a climb level off, the amount of lead depends on the rate of descent and control technique. For a level off at descending airspeed, the lead should be approximately 10 percent of the vertical speed. At the lead altitude, simultaneously increase power to the setting necessary to maintain descending airspeed in level flight. At this point, the altimeter becomes primary for pitch, and the airspeed indicator becomes primary for power.
 

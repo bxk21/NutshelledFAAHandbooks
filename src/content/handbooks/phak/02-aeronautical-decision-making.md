@@ -745,7 +745,7 @@ For example, at the most basic level, managing the autopilot means knowing at al
 
 In advanced avionics aircraft, proper automation management also requires a thorough understanding of how the autopilot interacts with the other systems. For example, with some autopilots, changing the navigation source on the e-HSI from GPS to LOC or VOR while the autopilot is engaged in NAV (course tracking mode) causes the autopilot’s NAV mode to disengage. The autopilot’s lateral control will default to ROL (wing level) until the pilot takes action to reengage the NAV mode to track the desired navigation source.
 
-### Risk Management (Automation)
+### Risk Management <ins>(Automation)</ins>
 
 Risk management is the last of the three flight management skills needed for mastery of the glass flight deck aircraft. The enhanced situational awareness and automation capabilities offered by a glass flight deck airplane vastly expand its safety and utility, especially for personal transportation use. At the same time, there is some risk that lighter workloads could lead to complacency.
 

@@ -122,7 +122,7 @@ Common errors in the performance of normal takeoffs and departure climbs are:
 
 While it is usually preferable to take off directly into the wind whenever possible or practical, there are many instances when circumstances or judgment indicate otherwise. Therefore, the pilot must be familiar with the principles and techniques involved in crosswind takeoffs, as well as those for normal takeoffs. A crosswind affects the airplane during takeoff much as it does during taxiing. With this in mind, the pilot should be aware that the technique used for crosswind correction during takeoffs closely parallels the crosswind correction techniques used for taxiing.
 
-### Takeoff Roll (Crosswind Takeoff)
+### Takeoff Roll <ins>(Crosswind Takeoff)</ins>
 
 The technique used during the initial takeoff roll in a crosswind is generally the same as the technique used in a normal takeoff roll, except that the pilot needs to apply aileron pressure into the crosswind. This raises the aileron on the upwind wing, imposes a downward force on that wing to counteract the lifting force of the crosswind, and thus prevents the wing from rising. The pilot should remember that since the ailerons and rudder are deflected, drag will increase; therefore, less initial takeoff performance should be expected until the airplane is wings-level in coordinated flight in the climb.
 
@@ -144,7 +144,7 @@ This “skipping” is usually indicated by a series of very small bounces cause
 
 During a crosswind takeoff roll, it is important that the pilot hold sufficient aileron pressure into the wind not only to keep the upwind wing from rising but to hold that wing down so that the airplane sideslips into the wind enough to counteract drift immediately after lift-off.
 
-### Lift-Off (Crosswind Takeoff)
+### Lift-Off <ins>(Crosswind Takeoff)</ins>
 
 As the nose-wheel raises off of the runway, the pilot should hold aileron pressure into the wind. This may cause the downwind wing to rise and the downwind main wheel to lift off the runway first, with the remainder of the takeoff roll being made on that one main wheel. This is acceptable and is preferable to side-skipping.
 
@@ -152,7 +152,7 @@ If a significant crosswind exists, the pilot should hold the main wheels on the 
 
 As both main wheels leave the runway, the airplane begins to drift sideways with the wind, as ground friction is no longer a factor in preventing lateral movement. To minimize this lateral movement and to keep the upwind wing from rising, the pilot should establish and maintain the proper amount of crosswind correction prior to lift-off by applying aileron pressure into the wind. The pilot should also apply rudder pressure, as needed, to prevent weathervaning.
 
-### Initial Climb (Crosswind Takeoff)
+### Initial Climb <ins>(Crosswind Takeoff)</ins>
 
 If a proper crosswind correction is applied, the aircraft will maintain alignment with the runway while accelerating to takeoff speed and then maintain that alignment once airborne. As takeoff acceleration occurs, the efficiency of the up-aileron will increase with aircraft speed causing the upwind wing to produce greater downward force and, as a result, counteract the effect of the crosswind. The yoke, having been initially turned into the wind, can be relaxed to the extent necessary to keep the aircraft aligned with the runway. As the aircraft becomes flyable and airborne, the wing that is upwind will have a tendency to be lower relative the other wing, requiring simultaneous rudder input to maintain runway alignment. This will initially cause the aircraft to sideslip. However, as the aircraft establishes its climb, the nose should be turned into the wind to offset the crosswind, wings brought to level, and rudder input adjusted to maintain runway alignment (crabbing). *\[Figure 6-6\]* Firm and positive use of the rudder may be required to keep the airplane pointed down the runway or parallel to the centerline. Unlike landing, the runway alignment (staying over the runway and its extended centerline) is paramount to keeping the aircraft parallel to the centerline. The pilot should then apply rudder pressure firmly and aggressively to keep the airplane headed straight down the runway. However, because the force of a crosswind may vary markedly within a few hundred feet of the ground, the pilot should check the ground track frequently and adjust the wind correction angle, as necessary. The remainder of the climb technique is the same used for normal takeoffs and climbs.
 
@@ -206,13 +206,13 @@ When performing takeoffs and climbs from fields where the takeoff area is short 
 
 The pilot should have adequate knowledge in the use and effectiveness of the best angle-of-climb speed (V<sub>X</sub>) and the best rate-of-climb speed (V<sub>Y</sub>) for the specific make and model of airplane being flown in order to safely accomplish a takeoff at maximum performance.
 
-### Takeoff Roll (Short-Field Takeoff and Maximum Performance Climb)
+### Takeoff Roll <ins>(Short-Field Takeoff and Maximum Performance Climb)</ins>
 
 Taking off from a short field requires the takeoff to be started from the very beginning of the takeoff area. At this point, the airplane is aligned with the intended takeoff path. If the airplane manufacturer recommends the use of flaps, they are extended the proper amount before beginning the takeoff roll. This allows the pilot to devote full attention to the proper technique and the airplane’s performance throughout the takeoff.
 
 The pilot should apply takeoff power smoothly and continuously, without hesitation, to accelerate the airplane as rapidly as possible. Some pilots prefer to hold the brakes until the maximum obtainable engine revolutions per minute (rpm) are achieved before allowing the airplane to begin its takeoff run. However, it has not been established that this procedure results in a shorter takeoff run in all light, single-engine airplanes. The airplane is allowed to roll with its full weight on the main wheels and accelerate to the lift-off speed. As the takeoff roll progresses, the pilot should adjust the airplane’s pitch attitude and AOA to attain minimum drag and maximum acceleration. In nose-wheel type airplanes, this involves little use of the elevator control since the airplane is already in a low-drag attitude.
 
-### Lift-Off (Short-Field Takeoff and Maximum Performance Climb)
+### Lift-Off <ins>(Short-Field Takeoff and Maximum Performance Climb)</ins>
 
 As V<sub>X</sub> approaches, the pilot should apply back-elevator pressure until reaching the appropriate V<sub>X</sub> attitude to ensure a smooth and firm lift-off, or rotation. Since the airplane accelerates more rapidly after lift-off, the pilot should apply additional back-elevator pressure to hold a constant airspeed. After becoming airborne, the pilot will maintain a wings-level climb at V<sub>X</sub> until all obstacles have been cleared, or if no obstacles are present, until reaching an altitude of at least 50 feet above the takeoff surface. Thereafter, the pilot may lower the pitch attitude slightly and continue the climb at V<sub>Y</sub> until reaching a safe maneuvering altitude. The pilot should always remember that an attempt to pull the airplane off the ground prematurely, or to climb too steeply, may cause the airplane to settle back to the runway or make contact with obstacles. Even if the airplane remains airborne, until the pilot reaches V<sub>X</sub>, the initial climb will remain flat, which diminishes the pilot's ability to successfully perform the climb and/or clear obstacles. *\[Figure 6-9\]*
 
@@ -222,7 +222,7 @@ As V<sub>X</sub> approaches, the pilot should apply back-elevator pressure until
 
 The objective is to rotate to the appropriate pitch attitude at (or near) V<sub>X</sub>. The pilot should be aware that some airplanes have a natural tendency to lift off well before reaching V<sub>X</sub>. In these airplanes, it may be necessary to allow the airplane to lift off in ground effect and then reduce pitch attitude to level until the airplane accelerates to V<sub>X</sub> with the wheels just clear of the runway surface. This method is preferable to forcing the airplane to remain on the ground with forward elevator-control pressure until V<sub>X</sub> is attained. Holding the airplane on the ground unnecessarily puts excessive pressure on the nose-wheel and may result in “wheel barrowing.” It also hinders both acceleration and overall airplane performance.
 
-### Initial Climb (Short-Field Takeoff and Maximum Performance Climb)
+### Initial Climb <ins>(Short-Field Takeoff and Maximum Performance Climb)</ins>
 
 On short-field takeoffs, the landing gear and flaps should remain in takeoff position until the airplane is clear of obstacles (or as recommended by the manufacturer) and V<sub>Y</sub> has been established. Until all obstacles have been cleared, the pilot should maintain focus outside the airplane instead of reaching for landing gear or flap controls or looking inside the airplane for any reason. When the airplane is stabilized at V<sub>Y</sub>, the landing gear (if retractable) and flaps should be retracted. It is usually advisable to raise the flaps in increments to avoid sudden loss of lift and settling of the airplane. The pilot should next reduce the power to the normal climb setting or as recommended by the airplane manufacturer.
 
@@ -245,7 +245,7 @@ Takeoffs and climbs from soft fields require the use of operational techniques f
 
 Taking off from a soft surface or through soft surfaces or long, wet grass reduces the airplane’s ability to accelerate during the takeoff roll and may prevent the airplane from reaching adequate takeoff speed if the pilot applies normal takeoff techniques. The pilot should be aware that the correct takeoff procedure for soft fields is quite different from the takeoff procedures used for short fields with firm, smooth surfaces. To minimize the hazards associated with takeoffs from soft or rough fields, the pilot should transfer the support of the airplane’s weight as rapidly as possible from the wheels to the wings as the takeoff roll proceeds by establishing and maintaining a relatively high AOA or nose-high pitch attitude as early as possible. The pilot should lower the wing flaps prior to starting the takeoff (if recommended by the manufacturer) to provide additional lift and to transfer the airplane’s weight from the wheels to the wings as early as possible. The pilot should maintain a continuous motion with sufficient power while lining up for the takeoff roll as stopping on a soft surface, such as mud or snow, might bog the airplane down.
 
-### Takeoff Roll (Soft/Rough-Field Takeoff and Climb)
+### Takeoff Roll <ins>(Soft/Rough-Field Takeoff and Climb)</ins>
 
 As the airplane is aligned with the takeoff path, the pilot should apply takeoff power smoothly and as rapidly as the powerplant can accept without faltering. As the airplane accelerates, the pilot should apply enough back-elevator pressure to establish a positive AOA and to reduce the weight supported by the nose-wheel.
 
@@ -255,11 +255,11 @@ When the airplane is held at a nose-high attitude throughout the takeoff run, th
 <p><a href="/figures/afh/06-takeoffs-and-departure-climbs/figure-6-10.webp" class="figure-zoom"><img src="/figures/afh/06-takeoffs-and-departure-climbs/figure-6-10.webp" alt="Figure 6-10. Soft-field takeoff." width="800" height="187" loading="lazy" decoding="async"></a><br><strong>Figure 6-10.</strong> <em>Soft-field takeoff.</em></p>
 </figure>
 
-### Lift-Off (Soft/Rough-Field Takeoff and Climb)
+### Lift-Off <ins>(Soft/Rough-Field Takeoff and Climb)</ins>
 
 After the airplane becomes airborne, the pilot should gently lower the nose with the wheels clear of the surface to allow the airplane to accelerate to a minimum safe climb out speed, Immediately after the airplane becomes airborne and while it accelerates, the pilot should be aware that, while transitioning out of the ground effect area, the airplane will have a tendency to settle back onto the surface, even with full power applied. Therefore, it is essential that the airplane remain in ground effect until at least V<sub>X</sub> is reached. This requires a good understanding of the control pressures, aircraft responses, visual clues, and acceleration characteristics of that particular airplane.
 
-### Initial Climb (Soft/Rough-Field Takeoff and Climb)
+### Initial Climb <ins>(Soft/Rough-Field Takeoff and Climb)</ins>
 
 After a positive rate of climb is established, and the airplane has accelerated to V<sub>Y</sub>, the pilot should retract the landing gear and flaps, if equipped. If departing from an airstrip with wet snow or slush on the takeoff surface, the gear should not be retracted immediately so that any wet snow or slush can be air-dried. In the event an obstacle needs to be cleared after a soft-field takeoff, the pilot should perform the climb-out at V<sub>X</sub> until the obstacle has been cleared. The pilot should then adjust the pitch attitude to V<sub>Y</sub> and retract the gear and flaps. The power can then be reduced to the normal climb setting.
 

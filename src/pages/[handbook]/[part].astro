@@ -26,7 +26,8 @@ const heading = partName(entry.data);
     <h1 data-pagefind-meta="title">{heading}</h1>
     <p class="article-meta">
       {book.title} ({entry.data.edition}){entry.data.pages && `, pages ${entry.data.pages}`}.{' '}
-      <a href={entry.data.source}>FAA PDF</a>
+      <a href={entry.data.source}>FAA PDF</a>.{' '}
+      <ins>A blue box</ins> marks this site's own words, not the FAA's.
     </p>
     {letters.length > 0 && <Letters headings={letters} />}
     <Content />

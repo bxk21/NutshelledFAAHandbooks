@@ -46,14 +46,14 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 3—Flight instruments and human factors
 
-### Ground Training (Lesson 3—Flight instruments and human factors)
+### Ground Training <ins>(Lesson 3—Flight instruments and human factors)</ins>
 
 - Human factors
 - Flight instruments and systems
 - Aircraft systems
 - Navigation instruments and systems
 
-### Flight Training (Lesson 3—Flight instruments and human factors)
+### Flight Training <ins>(Lesson 3—Flight instruments and human factors)</ins>
 
 - Aircraft and instrument preflight inspection
 - Radio communications
@@ -67,7 +67,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 4—Attitude instrument flying
 
-### Ground Training (Lesson 4—Attitude instrument flying)
+### Ground Training <ins>(Lesson 4—Attitude instrument flying)</ins>
 
 - Human factors
 - Flight instruments and systems
@@ -77,7 +77,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - Fundamental instrument skills
 - Basic flight maneuvers
 
-### Flight Training (Lesson 4—Attitude instrument flying)
+### Flight Training <ins>(Lesson 4—Attitude instrument flying)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -91,13 +91,13 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 5—Aerodynamic factors and basic flight maneuvers
 
-### Ground Training (Lesson 5—Aerodynamic factors and basic flight maneuvers)
+### Ground Training <ins>(Lesson 5—Aerodynamic factors and basic flight maneuvers)</ins>
 
 - Basic aerodynamic factors
 - Basic instrument flight patterns
 - Emergency procedures
 
-### Flight Training (Lesson 5—Aerodynamic factors and basic flight maneuvers)
+### Flight Training <ins>(Lesson 5—Aerodynamic factors and basic flight maneuvers)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -109,13 +109,13 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 6—Partial panel operations
 
-### Ground Training (Lesson 6—Partial panel operations)
+### Ground Training <ins>(Lesson 6—Partial panel operations)</ins>
 
 - ATC system
 - Flight instruments
 - Partial panel operations
 
-### Flight Training (Lesson 6—Partial panel operations)
+### Flight Training <ins>(Lesson 6—Partial panel operations)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -128,13 +128,13 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 7—Recovery from unusual attitudes
 
-### Ground Training (Lesson 7—Recovery from unusual attitudes)
+### Ground Training <ins>(Lesson 7—Recovery from unusual attitudes)</ins>
 
 - Attitude instrument flying
 - ATC system
 - NAS overview
 
-### Flight Training (Lesson 7—Recovery from unusual attitudes)
+### Flight Training <ins>(Lesson 7—Recovery from unusual attitudes)</ins>
 
 - Preflight
 - Aircraft and instrument preflight inspection
@@ -148,13 +148,13 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 8—Navigation systems
 
-### Ground Training (Lesson 8—Navigation systems)
+### Ground Training <ins>(Lesson 8—Navigation systems)</ins>
 
 - ATC clearances
 - Departure procedures
 - IFR en route charts
 
-### Flight Training (Lesson 8—Navigation systems)
+### Flight Training <ins>(Lesson 8—Navigation systems)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -165,7 +165,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lesson 9—Review and practice
 
-### Ground Training (Lesson 9—Review and practice)
+### Ground Training <ins>(Lesson 9—Review and practice)</ins>
 
 - Aerodynamic factors
 - Flight instruments and systems
@@ -175,7 +175,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - ATC
 - Emergency procedures
 
-### Flight Training (Lesson 9—Review and practice)
+### Flight Training <ins>(Lesson 9—Review and practice)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -189,7 +189,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lessons 10 through 19—Orientation, intercepting, tracking, and holding using each navigation system installed in the aircraft
 
-### Ground Training (Lessons 10 through 19—Orientation, intercepting, tracking, and holding using each navigation system installed in the aircraft)
+### Ground Training <ins>(Lessons 10 through 19—Orientation, intercepting, tracking, and holding using each navigation system installed in the aircraft)</ins>
 
 - Preflight planning
 - Navigation systems
@@ -197,7 +197,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - ATC
 - Emergencies
 
-### Flight Training (Lessons 10 through 19—Orientation, intercepting, tracking, and holding using each navigation system installed in the aircraft)
+### Flight Training <ins>(Lessons 10 through 19—Orientation, intercepting, tracking, and holding using each navigation system installed in the aircraft)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -213,7 +213,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lessons 20 and 21—Cross-country flights
 
-### Ground Training (Lessons 20 and 21—Cross-country flights)
+### Ground Training <ins>(Lessons 20 and 21—Cross-country flights)</ins>
 
 - Preflight planning
 - Aircraft performance
@@ -222,7 +222,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - ATC
 - Emergencies
 
-### Flight Training (Lessons 20 and 21—Cross-country flights)
+### Flight Training <ins>(Lessons 20 and 21—Cross-country flights)</ins>
 
 - Emergency procedures
 - Partial panel operation
@@ -239,7 +239,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lessons 22 and 23—Review and practice
 
-### Ground Training (Lessons 22 and 23—Review and practice)
+### Ground Training <ins>(Lessons 22 and 23—Review and practice)</ins>
 
 - Human factors
 - Aerodynamic factors
@@ -251,7 +251,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - ATC
 - Emergency operations
 
-### Flight Training (Lessons 22 and 23—Review and practice)
+### Flight Training <ins>(Lessons 22 and 23—Review and practice)</ins>
 
 - Aircraft and instrument preflight inspection
 - Checklist procedures
@@ -267,7 +267,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 
 ## Lessons 24 and subsequent—Practical test preparation
 
-### Ground Training (Lessons 24 and subsequent—Practical test preparation)
+### Ground Training <ins>(Lessons 24 and subsequent—Practical test preparation)</ins>
 
 - Title 14 of the Code of Federal Regulations (14 CFR) parts 61, 71, 91, 95, and 97
 - *Instrument Flying Handbook*
@@ -276,7 +276,7 @@ When possible, each lesson should incorporate radio communications, basic naviga
 - Equipment requirements
 - Applicant’s requirements
 
-### Flight Training (Lessons 24 and subsequent—Practical test preparation)
+### Flight Training <ins>(Lessons 24 and subsequent—Practical test preparation)</ins>
 
 Review and practice until the student can consistently perform all required tasks in accordance with the appropriate practical test standards.
 

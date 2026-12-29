@@ -1051,7 +1051,7 @@ The maximum weight, exclusive of usable fuel.
 
 An airspeed at which any further increase in angle of attack, increase in load factor, or reduction in power, would result in an immediate stall.
 
-### Minimum drag speed (L/D<sub>MAX</sub>)
+### Minimum drag speed (<ins>L/D<sub>MAX</sub></ins>)
 
 The point on the total drag curve where the lift-to-drag ratio is the greatest. At this speed, total drag is minimized.
 

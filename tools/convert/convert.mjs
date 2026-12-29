@@ -417,7 +417,7 @@ function figureNumber(label) {
   const number = label.str.match(new RegExp(`(${LABEL}[A-Z]?)`))[1];
   if (!part.chapter || Number(number.split('-')[0]) === part.chapter) return number;
   const meant = `${part.chapter}-${number.split('-')[1]}`;
-  review.misnumbered.push(`${number} → ${meant}`);
+  review.misnumbered.push({ number, meant });
   return meant;
 }
 
@@ -886,9 +886,15 @@ function inline(segments) {
     if (style === 'html') return text;
     const core = escapeMd(text.trim());
     if (!core) return text;
-    const wrap = { em: ['*', '*'], strong: ['**', '**'], strongem: ['***', '***'], sub: ['<sub>', '</sub>'], sup: ['<sup>', '</sup>'] }[style] ?? ['', ''];
+    const wrap = { em: ['*', '*'], strong: ['**', '**'], strongem: ['***', '***'], sub: ['<sub>', '</sub>'], sup: ['<sup>', '</sup>'], ins: ['<ins>', '</ins>'] }[style] ?? ['', ''];
     return `${lead}${wrap[0]}${core}${wrap[1]}${trail}`;
   }).join('').replace(/([,.;])<\/sub>/g, '</sub>$1').replace(/\s+/g, ' ').trim();
+}
+
+/** "Figure 7-48." in front of a caption, with a number that corrects the FAA's marked. */
+function figureLabel(number) {
+  const corrected = review.misnumbered.some((m) => m.meant === number);
+  return `<strong>Figure ${corrected ? `<ins>${number}</ins>` : number}.</strong>`;
 }
 
 function figureHtml(f) {
@@ -909,7 +915,7 @@ function figureHtml(f) {
   const attrs = `${credit}${words ? ` data-figure-words="${attr(words)}" data-pagefind-index-attrs="data-figure-words"` : ''}`;
   return [
     `<figure id="figure-${f.number}"${attrs}>`,
-    `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${alt}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a><br><strong>Figure ${f.number}.</strong> <em>${escapeHtml(caption)}</em></p>`,
+    `<p><a href="${src}" class="figure-zoom"><img src="${src}" alt="${alt}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></a><br>${figureLabel(f.number)} <em>${escapeHtml(caption)}</em></p>`,
     '</figure>',
   ].join('\n');
 }
@@ -921,6 +927,7 @@ function escapeHtml(t) {
 // Nutshell finds a section by its heading's text, so a heading that repeats is
 // given its parent's name: "Control" under "Effects of Adverse Balance" becomes
 // "Control (Effects of Adverse Balance)". The first one keeps the FAA's wording.
+// What is added is marked as this site's words (docs/our-words.md).
 function qualifyRepeats(blocks) {
   const text = (b) => blockText(b).replace(/\s+/g, ' ').trim();
   const seen = new Set();
@@ -932,7 +939,7 @@ function qualifyRepeats(blocks) {
       const names = [...path].reverse().map((p) => p.name).filter((p) => normalize(p) !== normalize(own));
       let name = names.map((p) => `${own} (${p})`).find((c) => !seen.has(normalize(c)));
       for (let n = 2; !name; n++) if (!seen.has(normalize(`${own} (${n})`))) name = `${own} (${n})`;
-      b.segments.push({ text: name.slice(own.length), style: '' });
+      b.segments.push({ text: ' ', style: '' }, { text: name.slice(own.length + 1), style: 'ins' });
       review.renamed.push(name);
       review.addedLetters += letters(name.slice(own.length));
     }
@@ -1033,7 +1040,7 @@ function measure(markdown, lettersLost) {
     headings: (markdown.match(/^#+ /gm) ?? []).length,
     figures: review.figures.length,
     captionsWithoutArt: review.captions.filter((n) => !review.figures.some((f) => f.number === n)),
-    emptyCaptions: review.figures.filter((f) => markdown.includes(`<strong>Figure ${f.number}.</strong> <em></em>`)).map((f) => f.number),
+    emptyCaptions: review.figures.filter((f) => markdown.includes(`${figureLabel(f.number)} <em></em>`)).map((f) => f.number),
     figureNumberGaps: figureGaps(),
     slivers: review.figures.filter((f) => f.number && Math.min(f.width, f.height) < 40).map((f) => f.number),
     tableRows: review.tableRows,
@@ -1057,7 +1064,7 @@ function reviewMarkdown() {
   const gaps = figureGaps();
   lines.push('', '## Figures not converted', '', `Captions with no artwork found: ${missing.join(', ') || 'none'}. Numbers with no caption: ${gaps.join(', ') || 'none'}.`);
   lines.push(`Figures the text never mentions (placed by layout): ${review.unreferenced.join(', ') || 'none'}.`);
-  lines.push(`Captions whose chapter number was corrected: ${review.misnumbered.join(', ') || 'none'}.`);
+  lines.push(`Captions whose chapter number was corrected: ${review.misnumbered.map((m) => `${m.number} → ${m.meant}`).join(', ') || 'none'}.`);
   lines.push('', '## Symbols inside sentences', '', review.symbols.map((s) => `- ${s}`).join('\n') || 'None.');
   lines.push('', '## Table rows set as text', '', 'Each needs a hand fix that turns it into a table.', '', review.tableRows.map((r) => `- ${r}`).join('\n') || 'None.');
   lines.push('', '## Text not placed in the flow or in a figure', '');

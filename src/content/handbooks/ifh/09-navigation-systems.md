@@ -220,7 +220,7 @@ The indicator instrument may also be a horizontal situation indicator (HSI), whi
 
 #### Function of VOR
 
-##### Orientation (Function of VOR)
+##### Orientation <ins>(Function of VOR)</ins>
 
 The VOR does not account for the aircraft heading. It only relays the aircraft direction from the station and has the same indications regardless of which way the nose is pointing. Tune the VOR receiver to the appropriate frequency of the selected VOR ground station, turn up the audio volume, and identify the station’s signal audibly. Then, rotate the OBS to center the CDI needle and read the course under or over the index.
 
@@ -853,7 +853,7 @@ The ILS and its components are subject to certain errors, which are listed below
 1. Reflection. Surface vehicles and even other aircraft flying below 5,000 feet above ground level (AGL) may disturb the signal for aircraft on the approach.
 2. False courses. In addition to the desired course, GS facilities inherently produce additional courses at higher vertical angles. The angle of the lowest of these false courses occurs at approximately 9°– 12°. An aircraft flying the LOC/GS course at a constant altitude would observe gyrations of both the GS needle and GS warning flag as the aircraft passed through the various false courses. Getting established on one of these false courses results in either confusion (reversed GS needle indications) or in the need for a very high descent rate. However, if the approach is conducted at the altitudes specified on the appropriate approach chart, these false courses are not encountered.
 
-#### Marker Beacons (ILS Errors)
+#### Marker Beacons <ins>(ILS Errors)</ins>
 
 The very low power and directional antenna of the marker beacon transmitter ensures that the signal is not received any distance from the transmitter site. Problems with signal reception are usually caused by the airborne receiver not being turned on or by incorrect receiver sensitivity.
 

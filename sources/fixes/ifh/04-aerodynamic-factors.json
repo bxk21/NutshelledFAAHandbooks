@@ -1,32 +1,32 @@
 [
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "the addition of flaps to the C<sub>L</sub>-MAX",
-    "replace": "the addition of flaps to the C<sub>L-MAX</sub>"
+    "replace": "the addition of flaps to the <ins>C<sub>L-MAX</sub></ins>"
   },
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "flaps extended to the C<sub>L</sub>-MAX",
-    "replace": "flaps extended to the C<sub>L-MAX</sub>"
+    "replace": "flaps extended to the <ins>C<sub>L-MAX</sub></ins>"
   },
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "C<sub>L</sub>-M<sub>AX</sub>",
-    "replace": "C<sub>L-MAX</sub>"
+    "replace": "<ins>C<sub>L-MAX</sub></ins>"
   },
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "significantly reduces the C<sub>L</sub>-<sub>MAX</sub>",
-    "replace": "significantly reduces the C<sub>L-MAX</sub>"
+    "replace": "significantly reduces the <ins>C<sub>L-MAX</sub></ins>"
   },
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "A significant reduction in C<sub>L</sub>-<sub>MAX</sub>",
-    "replace": "A significant reduction in C<sub>L-MAX</sub>"
+    "replace": "A significant reduction in <ins>C<sub>L-MAX</sub></ins>"
   },
   {
-    "why": "the subscript is broken: C_L-MAX, as in the PHAK",
+    "why": "the FAA broke this subscript: C_L-MAX, as in the PHAK",
     "find": "A reduction of C<sub>L</sub>-<sub>MAX</sub>",
-    "replace": "A reduction of C<sub>L-MAX</sub>"
+    "replace": "A reduction of <ins>C<sub>L-MAX</sub></ins>"
   }
 ]

@@ -70,14 +70,16 @@ What it cannot see is text in the wrong order. Two columns read as one keep ever
 A correction to the converted text goes in `sources/fixes/<handbook>/<slug>.json`, never into the Markdown, so it survives reconversion:
 
 ```json
-[{ "why": "…", "find": "### V<sub>MC</sub>\n", "replace": "### V<sub>MC</sub> (minimum control airspeed)\n" }]
+[{ "why": "…", "find": "### V<sub>MC</sub>\n", "replace": "### V<sub>MC</sub> <ins>(minimum control airspeed)</ins>\n" }]
 ```
+
+Put what the FAA did not print in `<ins>`, as here. The site shows it in a blue box, and a test fails without it ([our-words.md](our-words.md)).
 
 The converter stops if a `find` matches anything other than exactly once, so a fix that stops applying after an FAA revision is caught rather than silently skipped.
 
 ## Repeated headings
 
-Nutshell finds a section by its heading text, ignoring case and anything that is not a letter or digit. Two headings that read the same that way make the second unreachable, and nothing at runtime says so. `scripts/check-headings.mjs` fails the build on any such pair in a page, and on any `:` link whose target cannot be found. In chapters the converter gives the later heading its parent's name ("Instrument Check (Inclinometer)"). Anything left is qualified through a hand fix, as for the glossary's V<sub>MC</sub> and VMC.
+Nutshell finds a section by its heading text, ignoring case and anything that is not a letter or digit. Two headings that read the same that way make the second unreachable, and nothing at runtime says so. `scripts/check-headings.mjs` fails the build on any such pair in a page, and on any `:` link whose target cannot be found. In chapters the converter gives the later heading its parent's name ("Instrument Check (Inclinometer)"), marked as this site's words. Anything left is qualified through a hand fix, as for the glossary's V<sub>MC</sub> and VMC.
 
 ## Tables and numbered sections
 

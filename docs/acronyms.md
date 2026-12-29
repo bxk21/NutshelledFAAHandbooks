@@ -10,7 +10,7 @@ Every acronym in the chapters and appendices opens its explanation the first tim
 6. otherwise what another handbook says, when this one's list `extends` it: the Airplane Flying Handbook (AFH) opens what the PHAK's letters open, unless it spells the letters out as something else. The Aviation Weather Handbook (AWH), which has no glossary, does the same;
 7. otherwise the words the handbook spells it out with anywhere.
 
-If the glossary defines that meaning, the link opens the [shared glossary](glossary.md). If not, it opens `/acronyms`, one page for all the handbooks, which `scripts/build-lists.mjs` generates before every build. A meaning several handbooks use is one entry there, followed by their names. The explanations on that page are this site's words, not the FAA's, and the page says so.
+If the glossary defines that meaning, the link opens the [shared glossary](glossary.md). If not, it opens `/acronyms`, one page for all the handbooks, which `scripts/build-lists.mjs` generates before every build. A meaning several handbooks use is one entry there, followed by their names. The explanations on that page are this site's words, not the FAA's, so they are in a [blue box](our-words.md).
 
 Sample weather reports and other coded lines are left alone, as is anything set as code. So are the appendices that list abbreviations, and the table of clearance shorthand in the IFH: each entry explains itself, and its letters often mean something else in the chapters.
 

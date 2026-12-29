@@ -281,7 +281,7 @@ Unless otherwise authorized or required by ATC, no person may operate an aircraf
 
 If the aircraft radio fails in flight under IFR, the pilot should continue the flight by the route assigned in the last ATC clearance received; or, if being radar vectored, by the direct route from the point of radio failure to the fix, route, or airway specified in the vector clearance. In the absence of an assigned route, the pilot should continue by the route that ATC advised may be expected in a further clearance; or, if a route had not been advised, by the route filed in the flight plan.
 
-##### Uncontrolled Airspace (Operating Rules and Pilot/Equipment Requirements)
+##### Uncontrolled Airspace <ins>(Operating Rules and Pilot/Equipment Requirements)</ins>
 
 It is possible for some airports within Class G airspace to have a control tower (Lake City, FL, for example). Be sure to check the Chart Supplement U.S. (formerly Airport/Facility Directory) to be familiar with the airport and associated airspace prior to flight.
 

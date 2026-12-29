@@ -136,7 +136,7 @@ The bank attitude of an airplane is the angle between the airplane’s wings and
 <p><a href="/figures/ifh/07-airplane-basic-flight-maneuvers-section-i-using-analog-instrumentation/figure-7-16.webp" class="figure-zoom"><img src="/figures/ifh/07-airplane-basic-flight-maneuvers-section-i-using-analog-instrumentation/figure-7-16.webp" alt="Figure 7-16. Instruments used for bank control." width="354" height="466" loading="lazy" decoding="async"></a><br><strong>Figure 7-16.</strong> <em>Instruments used for bank control.</em></p>
 </figure>
 
-#### Attitude Indicator (Bank Control)
+#### Attitude Indicator <ins>(Bank Control)</ins>
 
 The attitude indicator shows any change in bank attitude directly and instantly and is, therefore, a direct indicator. On the standard attitude indicator, the angle of bank is shown pictorially by the relationship of the miniature aircraft to the artificial horizon bar and by the alignment of the pointer with the banking scale at the top of the instrument. On the face of the standard three-inch instrument, small angles of bank can be difficult to detect by reference to the miniature aircraft, especially if leaning to one side or changing a seating position slightly. The position of the scale pointer is a good check against the apparent miniature aircraft position. Disregarding precession error, small deviations from straight coordinated flight can be readily detected on the scale pointer. The banking index may be graduated as shown in *Figure 7-17*, or it may be graduated in 30° increments.
 
@@ -347,7 +347,7 @@ To level off at climbing airspeed, lower the nose to the pitch attitude appropri
 
 A descent can be made at a variety of airspeeds and attitudes by reducing power, adding drag, and lowering the nose to a predetermined attitude. The airspeed eventually stabilizes at a constant value. Meanwhile, the only flight instrument providing a positive attitude reference is the attitude indicator. Without the attitude indicator (such as during a partial panel descent), the ASI, altimeter, and VSI show varying rates of change until the airplane decelerates to a constant airspeed at a constant attitude. During the transition, changes in control pressure and trim, as well as cross-check and interpretation, must be accurate to maintain positive control.
 
-#### Entry (Descents)
+#### Entry <ins>(Descents)</ins>
 
 The following method for entering descents is effective with or without an attitude indicator. First, reduce airspeed to a selected descent airspeed while maintaining straight-and-level flight, then make a further reduction in power (to a predetermined setting). As the power is adjusted, simultaneously lower the nose to maintain constant airspeed, and trim off control pressures.
 
@@ -357,7 +357,7 @@ During a constant airspeed descent, any deviation from the desired airspeed call
 <p><a href="/figures/ifh/07-airplane-basic-flight-maneuvers-section-i-using-analog-instrumentation/figure-7-30.webp" class="figure-zoom"><img src="/figures/ifh/07-airplane-basic-flight-maneuvers-section-i-using-analog-instrumentation/figure-7-30.webp" alt="Figure 7-30. Constant airspeed descent, airspeed high—reduce power." width="669" height="415" loading="lazy" decoding="async"></a><br><strong>Figure 7-30.</strong> <em>Constant airspeed descent, airspeed high—reduce power.</em></p>
 </figure>
 
-#### Leveling Off (Descents)
+#### Leveling Off <ins>(Descents)</ins>
 
 The level off from a descent must be started before reaching the desired altitude. The amount of lead depends upon the rate of descent and control technique. With too little lead, the airplane tends to overshoot the selected altitude unless technique is rapid. Assuming a 500 fpm rate of descent, lead the altitude by 100–150 feet for a level off at an airspeed higher than descending speed. At the lead point, add power to the appropriate level flight cruise setting. *\[Figure 7-31\]* Since the nose tends to rise as the airspeed increases, hold forward elevator pressure to maintain the vertical speed at the descending rate until approximately 50 feet above the altitude, and then smoothly adjust the pitch attitude to the level flight attitude for the airspeed selected.
 
@@ -493,7 +493,7 @@ Until control technique is very smooth, frequent cross-check of the attitude ind
 
 ### Common Errors in Turns
 
-#### Pitch (Common Errors in Turns)
+#### Pitch <ins>(Common Errors in Turns)</ins>
 
 Pitch errors result from the following faults:
 
@@ -518,7 +518,7 @@ Bank and heading errors result from the following faults:
 6. Turning in the wrong direction, due to misreading or misinterpreting the heading indicator, or to confusion regarding the location of points on the compass. Turn in the shortest direction to reach a given heading, unless there is a specific reason to turn the long way around. Study the compass rose and visualize at least the positions of the eight major points around the azimuth. A number of methods can be used to make quick computations for heading changes. For example, to turn from a heading of 305° to a heading of 110°, would a pilot turn right or left for the shortest way around? Subtracting 200 from 305 and adding 20, gives 125° as the reciprocal of 305°; therefore, execute the turn to the right. Likewise, to figure the reciprocal of a heading less than 180°, add 200 and subtract 20. Computations are done more quickly using multiples of 100s and 10s than by adding or subtracting 180° from the actual heading; therefore, the method suggested above may save time and confusion.
 7. Failure to check the ball of the turn coordinator when interpreting the instrument for bank information. If the roll rate is reduced to zero, the miniature aircraft of the turn coordinator indicates only direction and rate of turn. Unless the ball is centered, do not assume the turn is resulting from a banked attitude.
 
-#### Power (Common Errors in Turns)
+#### Power <ins>(Common Errors in Turns)</ins>
 
 Power and airspeed errors result from the following faults:
 
@@ -526,7 +526,7 @@ Power and airspeed errors result from the following faults:
 2. Erratic use of power control. This may be due to improper throttle friction control, inaccurate throttle settings, chasing the airspeed readings, abrupt or overcontrolled pitch-and-bank changes, or failure to recheck the airspeed to note the effect of a power adjustment.
 3. Poor coordination of throttle control with pitch-and-bank changes associated with slow cross-check or failure to understand the aerodynamic factors related to turns.
 
-#### Trim (Common Errors in Turns)
+#### Trim <ins>(Common Errors in Turns)</ins>
 
 Trim errors result from the following faults:
 

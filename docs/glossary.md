@@ -17,7 +17,7 @@ The old addresses (`/phak/glossary`, `/ifh/acronyms`) redirect to the new pages,
 `sources/glossary.json` holds what the merge cannot know:
 
 - `same` lists headings that name one term, the one to show first: `["Wing", "Wings"]`. A definition that only says "See" the other name is then left out.
-- `notes` holds site notes: this site's own words, shown under the FAA's definitions and marked as a site note. Use one where the FAA's definition is wrong or does not tell a term from its neighbor. [glossary-review.md](glossary-review.md) lists the entries that need one.
+- `notes` holds site notes: this site's own words, shown under the FAA's definitions in a [blue box](our-words.md). Use one where the FAA's definition is wrong or does not tell a term from its neighbor. [glossary-review.md](glossary-review.md) lists the entries that need one.
 
 Write a subscript with an underscore in both: `V_X`.
 

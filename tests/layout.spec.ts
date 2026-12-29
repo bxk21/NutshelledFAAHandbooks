@@ -162,11 +162,35 @@ test('every handbook opens the shared glossary and acronyms', async ({ page }) =
 
 test('a glossary entry says whose words it is, and keeps the subscripts in its links', async ({ page }) => {
   await page.goto('/glossary#vx');
-  const note = page.locator('h3#vx ~ p', { hasText: 'Site note:' }).first();
+  const note = page.locator('h3#vx ~ ins > p', { hasText: 'Site note:' }).first();
   await expect(note).toContainText('steeper');
   await expect(page.locator('h3#vx + p small.from')).toHaveText('(PHAK, AFH)');
   await note.locator('a.nutshell-expandable', { hasText: 'VY' }).click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText('rate-of-climb');
   const derivation = page.locator('.read-more a.nutshell-expandable', { hasText: 'Derivation of VMC' }).first();
   await expect(derivation.locator('sub')).toHaveText('MC');
+});
+
+for (const [scheme, background] of [['light', 'rgb(230, 240, 252)'], ['dark', 'rgb(26, 42, 64)']] as const) {
+  test(`this site's own words are in a blue box, in a bubble too (${scheme})`, async ({ page }) => {
+    const color = (el: Element) => getComputedStyle(el).backgroundColor;
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/phak/08-flight-instruments');
+    expect(await page.locator('h4 ins, h3 ins', { hasText: '(Inclinometer)' }).first().evaluate(color)).toBe(background);
+    const speed = page.locator('#content a.nutshell-expandable:has(sub)').first();
+    await speed.click();
+    const from = page.locator('#content .nutshell-bubble ins', { hasText: 'PHAK' }).first();
+    await expect(from).toBeVisible();
+    expect(await from.evaluate(color)).toBe(background);
+    // A figure's card is light in both themes, and so is a box on it.
+    await page.goto('/phak/07-aircraft-systems');
+    expect(await page.locator('#figure-7-48 ins').evaluate(color)).toBe('rgb(230, 240, 252)');
+  });
+}
+
+test('the page has a tab icon', async ({ page }) => {
+  await page.goto('/');
+  const icons = await page.locator('head link[rel$="icon"]').evaluateAll((all) => all.map((l) => (l as HTMLLinkElement).href));
+  expect(icons).toHaveLength(3);
+  for (const icon of icons) expect((await page.request.get(icon)).ok()).toBe(true);
 });

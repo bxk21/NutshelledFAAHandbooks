@@ -2,7 +2,7 @@
   {
     "why": "weights set as text",
     "find": "Basic empty weight 3,200 lbs Zero fuel weight 4,400 lbs Maximum takeoff weight 5,200 lbs Maximum usable fuel 180 gal",
-    "replace": "| Weight or capacity |  |\n| --- | ---: |\n| Basic empty weight | 3,200 lbs |\n| Zero fuel weight | 4,400 lbs |\n| Maximum takeoff weight | 5,200 lbs |\n| Maximum usable fuel | 180 gal |"
+    "replace": "|  |  |\n| --- | ---: |\n| Basic empty weight | 3,200 lbs |\n| Zero fuel weight | 4,400 lbs |\n| Maximum takeoff weight | 5,200 lbs |\n| Maximum usable fuel | 180 gal |"
   },
   {
     "why": "sum set as text: Useful load",
@@ -27,41 +27,41 @@
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "others to VLOF.)",
-    "replace": "others to V<sub>LOF</sub>.)"
+    "replace": "others to <ins>V<sub>LOF</sub></ins>.)"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "(e.g.,VREF+5)",
-    "replace": "(e.g., V<sub>REF</sub>+5)"
+    "replace": "(e.g., <ins>V<sub>REF</sub></ins>+5)"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "or VMO less",
-    "replace": "or V<sub>MO</sub> less"
+    "replace": "or <ins>V<sub>MO</sub></ins> less"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "and MMO less",
-    "replace": "and M<sub>MO</sub> less"
+    "replace": "and <ins>M<sub>MO</sub></ins> less"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "well below VSSE and",
-    "replace": "well below V<sub>SSE</sub> and"
+    "replace": "well below <ins>V<sub>SSE</sub></ins> and"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "one-engine inoperative speed (VSSE)",
-    "replace": "one-engine inoperative speed (V<sub>SSE</sub>)"
+    "replace": "one-engine inoperative speed (<ins>V<sub>SSE</sub></ins>)"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "flown at VYSE with",
-    "replace": "flown at V<sub>YSE</sub> with"
+    "replace": "flown at <ins>V<sub>YSE</sub></ins> with"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "<em>Graph depicting relationship of VMC to VS.</em>",
-    "replace": "<em>Graph depicting relationship of V<sub>MC</sub> to V<sub>S</sub>.</em>"
+    "replace": "<em>Graph depicting relationship of <ins>V<sub>MC</sub></ins> to <ins>V<sub>S</sub></ins>.</em>"
   }
 ]

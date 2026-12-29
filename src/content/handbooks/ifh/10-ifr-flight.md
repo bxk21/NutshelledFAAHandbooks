@@ -353,7 +353,7 @@ When a speed reduction is required, start the reduction when 3 minutes or less f
 
 All aircraft may hold at the following altitudes and maximum holding airspeeds:
 
-| Altitude, mean sea level (MSL) | Airspeed (KIAS) |
+| Altitude Mean Sea Level (MSL) | Airspeed (KIAS) |
 | --- | ---: |
 | Up to 6,000 feet | 200 |
 | 6,001 – 14,000 feet | 230 |

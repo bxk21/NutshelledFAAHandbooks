@@ -116,7 +116,7 @@ The supporting instruments forewarn of an impending altitude deviation. With an 
 
 This discussion assumes the aircraft is being flown in coordinated flight, which means the longitudinal axis of the aircraft is aligned with the relative wind. On the PFD, the attitude indicator shows if the wings are level. The turn rate indicator, slip/skid indicator, and the heading indicator also indicate whether or not the aircraft is maintaining a straight (zero bank) flightpath.
 
-#### Attitude Indicator (Bank Control)
+#### Attitude Indicator <ins>(Bank Control)</ins>
 
 The attitude indicator is the only instrument on the PFD that has the capability of displaying the precise bank angle of the aircraft. This is made possible by the display of the roll scale depicted as part of the attitude indicator.
 
@@ -380,13 +380,13 @@ Descending flight can be accomplished at various airspeeds and pitch attitudes b
 <p><a href="/figures/ifh/07-airplane-basic-flight-maneuvers-section-ii-using-an-electronic-flight-display/figure-7-66.webp" class="figure-zoom"><img src="/figures/ifh/07-airplane-basic-flight-maneuvers-section-ii-using-an-electronic-flight-display/figure-7-66.webp" alt="Figure 7-66. The top image illustrates a reduction of power and descending at 500 fpm to an altitude of 5,000 feet. The bottom image illustrates an increase in power and the initiation of leveling off." width="703" height="639" loading="lazy" decoding="async"></a><br><strong>Figure 7-66.</strong> <em>The top image illustrates a reduction of power and descending at 500 fpm to an altitude of 5,000 feet. The bottom image illustrates an increase in power and the initiation of leveling off.</em></p>
 </figure>
 
-### Entry (Straight Climbs and Descents)
+### Entry <ins>(Straight Climbs and Descents)</ins>
 
 Descents can be accomplished with a constant rate, constant airspeed, or a combination. The following method can accomplish any of these with or without an attitude indicator. Reduce the power to allow the aircraft to decelerate to the desired airspeed while maintaining straight-and-level flight. As the aircraft approaches the desired airspeed, reduce the power to a predetermined value. The airspeed continues to decrease below the desired airspeed unless a simultaneous reduction in pitch is performed. The primary instrument for pitch is the ASI tape. If any deviation from the desired speed is noted, make small pitch corrections by referencing the attitude indicator and validate the changes made with the airspeed tape. Utilize the airspeed trend indicator to judge if the airspeed is increasing and at what rate. Remember to trim off any control pressures.
 
 The entry procedure for a constant rate descent is the same except the primary instrument for pitch is the VSI tape. The primary instrument for power is the ASI. When performing a constant rate descent while maintaining a specific airspeed, coordinated use of pitch and power is required. Any change in pitch directly affects the airspeed. Conversely, any change in airspeed has a direct impact on vertical speed as long as the pitch is being held constant.
 
-#### Leveling Off (Entry)
+#### Leveling Off <ins>(Entry)</ins>
 
 When leveling off from a descent with the intention of returning to cruise airspeed, first start by increasing the power to cruise prior to increasing the pitch back toward the level flight attitude. A technique used to determine how soon to start the level off is to lead the level off by an altitude corresponding to 10 percent of the rate of descent. For example, if the aircraft is descending at 1,000 fpm, start the level off 100 feet above the level off altitude. If the pitch attitude change is started late, there is a tendency to overshoot the desired altitude unless the pitch change is made with a rapid movement. Avoid making any rapid changes that could lead to control issues or spatial disorientation. Once in level pitch attitude, allow the aircraft to accelerate to the desired speed. Monitor the performance on the airspeed and altitude tapes. Make adjustments to the power in order to correct any deviations in the airspeed. Verify that the aircraft is maintaining level flight by cross-checking the altimeter tape. If deviations are noticed, make an appropriate smooth pitch change in order to arrive back at desired altitude. Any change in pitch requires a smooth coordinated change to the power setting. Monitor the airspeed in order to maintain the desired cruise airspeed.
 

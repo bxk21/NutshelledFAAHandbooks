@@ -17,6 +17,8 @@ Every chapter and appendix of four handbooks, one glossary made of the three the
 
 `sources/handbooks.json` records the PDF URL, SHA-256 and retrieval date of every part converted. The FAA handbooks are U.S. government works. A few figures in the Aviation Weather Handbook come from someone else, such as the University Corporation for Atmospheric Research and two journal papers. They are shown with the credit the FAA prints, in the caption, in a footnote under the figure or in the picture itself. The converter lists every credit it finds for review.
 
+Whatever this site adds to the FAA's text or corrects in it is in a blue box: [docs/our-words.md](docs/our-words.md).
+
 ### Order of conversion
 
 Beginners first: the PHAK and the AFH, then the IFH, then the AWH.
@@ -43,6 +45,7 @@ Converting a handbook part, and how to fix what the converter gets wrong: [docs/
 - **Pages**: [Astro](https://astro.build/). A rehype plugin (`src/lib/rehype-faa-links.mjs`) turns references to figures, tables, sections, chapters and appendices and the first use of each glossary term and acronym into Nutshell links. Another (`src/lib/rehype-section-links.mjs`) makes each heading a link to its own section.
 - **Search**: [Pagefind](https://pagefind.app/) builds a chunked static index after the site is built. One Preact component runs the search box; results are rendered outside Preact so Nutshell can expand them in place. The search is in the address, over the page it was made on: [docs/addresses.md](docs/addresses.md).
 - **Nutshell**: a vendored copy of v1.0.8 in `src/vendor/`, with seven small patches marked `PATCH`. Nutshell is by Nicky Case and is public domain (CC0, see `src/vendor/NUTSHELL-LICENSE`).
+- **Icon**: `public/icon.svg`. After changing it, `node tools/icons.mjs` makes the other two formats of it.
 
 ## Deploying
 

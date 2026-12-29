@@ -22,16 +22,16 @@
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "<em>Energy map depicting specific excess power (PS)",
-    "replace": "<em>Energy map depicting specific excess power (P<sub>S</sub>)"
+    "replace": "<em>Energy map depicting specific excess power (<ins>P<sub>S</sub></ins>)"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "<em>The energy depletion scenario viewed in the energy map. Specific excess power (PS)",
-    "replace": "<em>The energy depletion scenario viewed in the energy map. Specific excess power (P<sub>S</sub>)"
+    "replace": "<em>The energy depletion scenario viewed in the energy map. Specific excess power (<ins>P<sub>S</sub></ins>)"
   },
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "<em>The energy loss scenario recovery viewed in the energy map. Specific excess power (PS)",
-    "replace": "<em>The energy loss scenario recovery viewed in the energy map. Specific excess power (P<sub>S</sub>)"
+    "replace": "<em>The energy loss scenario recovery viewed in the energy map. Specific excess power (<ins>P<sub>S</sub></ins>)"
   }
 ]

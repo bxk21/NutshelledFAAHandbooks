@@ -141,9 +141,9 @@ If an aircraft is to move, fly, and perform, work must act upon it. Work involve
 
 Aircraft motion (KE) is described by its velocity (airspeed). Aircraft position (PE) is described by its height (altitude). Both KE and PE are directly proportional to the object’s mass. KE is directly proportional to the square of the object’s velocity (airspeed). PE is directly proportional to the object’s height (altitude). The formulas below summarize these energy relationships:
 
-KE = ½ × m × v<sup>2</sup>, where m = object mass and v = object velocity
+KE = ½ × m × v<sup>2</sup> (m = object mass, v = object velocity)
 
-PE = m × g × h, where m = object mass, g = gravity field strength and h = object height
+PE = m × g × h (m = object mass, g = gravity field strength, h = object height)
 
 We sometimes use the terms “power” and “thrust” interchangeably when discussing climb performance. This erroneously implies the terms are synonymous. It is important to distinguish between these terms. Thrust is a force or pressure exerted on an object. Thrust is measured in pounds (lb) or newtons (N). Power, however, is a measurement of the rate of performing work or transferring energy (KE and PE). Power is typically measured in horsepower (hp) or kilowatts (kw). We can think of power as the motion (KE and PE) a force (thrust) creates when exerted on an object over a period of time.
 
@@ -661,7 +661,7 @@ Every aircraft is tested according to Federal Aviation Administration (FAA) regu
 Refer to *Figure 11-31* to solve this problem. First, determine how many degrees difference there is between the runway and the wind direction. It is known that runway 17 means a direction of 170°; from that subtract the wind direction of 140°. This gives a 30° angular difference or wind angle. Next, locate the 30° mark and draw a line from there until it intersects the correct wind velocity of 25 knots. From there, draw a line straight down and a line straight across. The headwind component is 22 knots and the crosswind component is 13 knots. This information is important when taking off and landing so that, first of all, the appropriate runway can be picked if more than one exists at a particular airport, but also so that the aircraft is not pushed beyond its tested limits.
 
 <figure id="figure-11-31" data-figure-words="Headwind component Crosswind" data-pagefind-index-attrs="data-figure-words">
-<p><a href="/figures/phak/11-aircraft-performance/figure-11-31.webp" class="figure-zoom"><img src="/figures/phak/11-aircraft-performance/figure-11-31.webp" alt="Figure 11-31. Crosswind component chart." width="354" height="334" loading="lazy" decoding="async"></a><br><strong>Figure 11-31.</strong> <em>Crosswind component chart.</em></p>
+<p><a href="/figures/phak/11-aircraft-performance/figure-11-31.webp" class="figure-zoom"><img src="/figures/phak/11-aircraft-performance/figure-11-31.webp" alt="Figure 11-31. Crosswind component chart." width="354" height="334" loading="lazy" decoding="async"></a><br><strong>Figure <ins>11-31</ins>.</strong> <em>Crosswind component chart.</em></p>
 </figure>
 
 ### Landing Charts

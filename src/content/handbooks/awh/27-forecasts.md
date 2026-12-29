@@ -177,7 +177,7 @@ See Table 27-3 for the generic format of the NWS’ TAFs.
 
 **Table 27-3.** *Generic Format of the National Weather Service’s TAFs*
 
-| Group | Meaning |
+| <ins>Group</ins> | <ins>Meaning</ins> |
 | --- | --- |
 | **TAF** or **TAF AMD** or **TAF COR** | Type of report |
 | **CCCC** | Location identifier |
@@ -187,7 +187,7 @@ See Table 27-3 for the generic format of the NWS’ TAFs.
 | **VVVV** | Visibility group |
 | **w’w’** or **NSW** | Significant weather group |
 | **N**<sub>s</sub>**N**<sub>s</sub>**N**<sub>s</sub>**h**<sub>s</sub>**h**<sub>s</sub>**h**<sub>s</sub> or **VVh**<sub>s</sub>**h**<sub>s</sub>**h**<sub>s</sub> or **SKC** | Cloud and vertical obscuration groups |
-| **WSh**<sub>ws</sub>**h**<sub>ws</sub>**h**<sub>ws</sub>**/dddffKT** | Non-convective LLWS group |
+| **WSh**<sub>ws</sub>**h**<sub>ws</sub>**h**<sub>ws</sub>**/<ins>dddffKT</ins>** | Non-convective LLWS group |
 | **TTGGgg** | Forecast change indicator groups |
 | **FMY**<sub>1</sub>**Y**<sub>1</sub>**GGgg** | From group |
 | **TEMPO Y**<sub>1</sub>**Y**<sub>1</sub>**GG/Y**<sub>e</sub>**Y**<sub>e</sub>**G**<sub>e</sub>**G**<sub>e</sub> | Temporary group |

@@ -7,6 +7,6 @@
   {
     "why": "the FAA printed this symbol without its subscript",
     "find": "reaching VFE,",
-    "replace": "reaching V<sub>FE</sub>,"
+    "replace": "reaching <ins>V<sub>FE</sub></ins>,"
   }
 ]

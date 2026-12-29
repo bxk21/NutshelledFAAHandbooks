@@ -120,7 +120,7 @@ The essential bus usually powers the following components:
 5. Communication Radio #1
 6. Standby Indicator Light
 
-### Techniques for Electrical Usage (Aircraft System Malfunctions)
+### Techniques for Electrical Usage <ins>(Aircraft System Malfunctions)</ins>
 
 #### Standby Battery
 
@@ -130,7 +130,7 @@ One technique for conserving the main battery charge is to fly the aircraft to t
 <p><a href="/figures/ifh/11-emergency-operations/figure-11-6.webp" class="figure-zoom"><img src="/figures/ifh/11-emergency-operations/figure-11-6.webp" alt="Figure 11-6. Note the double rocker switch and the standby battery switch in this aircraft. The standby battery must be armed to work correctly; arming should be done prior to departure." width="238" height="360" loading="lazy" decoding="async"></a><br><strong>Figure 11-6.</strong> <em>Note the double rocker switch and the standby battery switch in this aircraft. The standby battery must be armed to work correctly; arming should be done prior to departure.</em></p>
 </figure>
 
-#### Operating on the Main Battery (Techniques for Electrical Usage)
+#### Operating on the Main Battery <ins>(Techniques for Electrical Usage)</ins>
 
 While en route to the airport of intended landing, reduce the electrical load as much as practical. Turn off all unnecessary electrical items, such as duplicate radios, non-essential lighting, etc. If unable to turn off radios, lights, etc., manually, consider pulling circuit breakers to isolate those pieces of equipment from the electrical system. Keep in mind that once the standby battery has exhausted its charge, the flight deck may become very dark depending on what time of day the failure occurs. The priority during this emergency situation is landing the aircraft as soon as possible without jeopardizing safety.
 

@@ -139,17 +139,17 @@ To see how corrections are applied, note the following example:
 
 |  |  |
 | --- | ---: |
-| Airport elevation | 496 feet |
-| Airport temperature | –50 °C |
+| Airport Elevation | 496 feet |
+| Airport Temperature | –50 °C |
 
 A charted IFR approach to the airport provides the following data:
 
 |  |  |
 | --- | ---: |
-| Minimum procedure turn altitude | 1,800 feet |
-| Minimum FAF crossing altitude | 1,200 feet |
-| Straight-in minimum descent altitude | 800 feet |
-| Circling minimum descent altitude (MDA) | 1,000 feet |
+| Minimum Procedure Turn Altitude | 1,800 feet |
+| Minimum FAF Crossing Altitude | 1,200 feet |
+| Straight-in Minimum Descent Altitude | 800 feet |
+| Circling Minimum Descent Altitude (MDA) | 1,000 feet |
 
 The Minimum Procedure Turn Altitude of 1,800 feet is used as an example to demonstrate determination of the appropriate temperature correction. Typically, altitude values are rounded up to the nearest 100-foot level. The charted procedure turn altitude of 1,800 feet minus the airport elevation of 500 feet equals 1,300 feet. The altitude difference of 1,300 feet falls between the correction chart elevations of 1,000 feet and 1,500 feet. At the station temperature of –50 °C, the correction falls between 300 feet and 450 feet. Dividing the difference in compensation values by the difference in altitude above the airport gives the error value per foot.
 
@@ -157,8 +157,8 @@ In this case, 150 feet divided by 500 feet = 0.33 feet for each additional foot 
 
 |  | Charted | Corrected |
 | --- | ---: | ---: |
-| Minimum procedure turn altitude | 1,800 feet | 2,200 feet |
-| Minimum FAF crossing altitude | 1,200 feet | 1,500 feet |
+| Minimum Procedure Turn Altitude | 1,800 feet | 2,200 feet |
+| Minimum FAF Crossing Altitude | 1,200 feet | 1,500 feet |
 | Straight-in MDA | 800 feet | 900 feet |
 | Circling MDA | 1,000 feet | 1,200 feet |
 

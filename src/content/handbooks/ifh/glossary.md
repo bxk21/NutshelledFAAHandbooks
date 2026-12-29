@@ -1317,7 +1317,7 @@ A United States Government independent organization responsible for investigatio
 
 ### NAVAID
 
-Navigational aid.
+<ins>Navigational</ins> aid.
 
 ### NAV/COM
 

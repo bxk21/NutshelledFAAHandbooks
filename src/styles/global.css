@@ -9,6 +9,8 @@
   --border: #d4d6d9;
   --accent: #1f5fa8;
   --mark: #fff1a8;
+  --ours-bg: #e6f0fc;
+  --ours-border: #7ba7dc;
   --figure-filter: none;
   --tap: 44px;
 }
@@ -22,6 +24,8 @@
     --border: #3a3f45;
     --accent: #8ab8ff;
     --mark: #5b4f12;
+    --ours-bg: #1a2a40;
+    --ours-border: #5583b8;
     --figure-filter: brightness(0.88);
   }
 }
@@ -34,6 +38,8 @@
   --border: #3a3f45;
   --accent: #8ab8ff;
   --mark: #5b4f12;
+  --ours-bg: #1a2a40;
+  --ours-border: #5583b8;
   --figure-filter: brightness(0.88);
 }
 
@@ -113,6 +119,8 @@ figure p {
   margin: 0;
   background: #fff;
   color: #1d1f21;
+  --ours-bg: #e6f0fc; /* the light theme's: the card is light in both */
+  --ours-border: #7ba7dc;
   border-radius: 8px;
   padding: 0.75rem;
   font-size: 0.9rem;
@@ -134,6 +142,23 @@ article th, article td { border-bottom: 1px solid var(--border); padding: 0.4rem
 article thead:not(:has(th:not(:empty))) { display: none; }
 /* Weather reports as they are sent: their columns line up, so they scroll. */
 pre.coded { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; line-height: 1.5; }
+
+/* This site's own words, in the FAA's text or beside it (docs/our-words.md). An
+   element and not a class, because Nutshell strips classes from its bubbles. */
+ins {
+  padding: 0 0.25em;
+  border: 1px solid var(--ours-border);
+  border-radius: 4px;
+  background: var(--ours-bg);
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* a box on each line it runs over */
+}
+ins:has(sub) { padding-bottom: 0.25em; } /* which hangs below the line */
+ins:has(> p) { display: block; margin: 1rem 0; padding: 0.6rem 0.9rem; border-radius: 8px; }
+ins > p { margin: 0.6rem 0; }
+ins > p:first-child { margin-top: 0; }
+ins > p:last-child { margin-bottom: 0; }
 
 /* Whose words a definition is, and where an entry points on to the chapters. */
 .from { font-family: system-ui, sans-serif; color: var(--muted); white-space: nowrap; }

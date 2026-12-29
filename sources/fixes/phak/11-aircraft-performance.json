@@ -2,12 +2,12 @@
   {
     "why": "formula and its key set side by side",
     "find": "<sub>2</sub> m = object mass KE = ½ × m × v v = object velocity",
-    "replace": "KE = ½ × m × v<sup>2</sup>, where m = object mass and v = object velocity"
+    "replace": "KE = ½ × m × v<sup>2</sup> (m = object mass, v = object velocity)"
   },
   {
     "why": "formula and its key set side by side",
     "find": "m = object mass PE = m × g × h g = gravity field strength h = object height",
-    "replace": "PE = m × g × h, where m = object mass, g = gravity field strength and h = object height"
+    "replace": "PE = m × g × h (m = object mass, g = gravity field strength, h = object height)"
   },
   {
     "why": "stacked fraction",

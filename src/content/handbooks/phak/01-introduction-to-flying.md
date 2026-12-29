@@ -475,12 +475,12 @@ The minimum aeronautical experience requirements for a recreational pilot licens
 
 When operating as a recreational pilot, some of the following privileges and limitations may apply.
 
-#### Privileges: (Recreational Pilot)
+#### Privileges: <ins>(Recreational Pilot)</ins>
 
 - Carry no more than one passenger;
 - Not pay less than the pro rata share of the operating expenses of a flight with a passenger, provided the expenses involve only fuel, oil, airport expenses, or aircraft rental fees
 
-#### Limitations: (Recreational Pilot)
+#### Limitations: <ins>(Recreational Pilot)</ins>
 
 - A recreational pilot may not act as PIC of an aircraft that is certificated for more than four occupants or has more than one powerplant.
 

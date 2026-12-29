@@ -174,7 +174,7 @@ The VSI, which is sometimes called a vertical velocity indicator (VVI), indicate
 <p><a href="/figures/phak/08-flight-instruments/figure-8-5.webp" class="figure-zoom"><img src="/figures/phak/08-flight-instruments/figure-8-5.webp" alt="Figure 8-5. Vertical speed indicator (VSI)." width="354" height="295" loading="lazy" decoding="async"></a><br><strong>Figure 8-5.</strong> <em>Vertical speed indicator (VSI).</em></p>
 </figure>
 
-#### Principle of Operation (Vertical Speed Indicator (VSI))
+#### Principle of Operation <ins>(Vertical Speed Indicator (VSI))</ins>
 
 Although the VSI operates solely from static pressure, it is a differential pressure instrument. It contains a diaphragm with connecting linkage and gearing to the indicator pointer inside an airtight case. The inside of the diaphragm is connected directly to the static line of the pitot-static system. The area outside the diaphragm, which is inside the instrument case, is also connected to the static line but through a restricted orifice (calibrated leak).
 
@@ -191,7 +191,7 @@ The trend information is the direction of movement of the VSI needle. For exampl
 <p><a href="/figures/phak/08-flight-instruments/figure-8-6.webp" class="figure-zoom"><img src="/figures/phak/08-flight-instruments/figure-8-6.webp" alt="Figure 8-6. An IVSI incorporates accelerometers to help the instrument immediately indicate changes in vertical speed." width="354" height="283" loading="lazy" decoding="async"></a><br><strong>Figure 8-6.</strong> <em>An IVSI incorporates accelerometers to help the instrument immediately indicate changes in vertical speed.</em></p>
 </figure>
 
-#### Instrument Check (Vertical Speed Indicator (VSI))
+#### Instrument Check <ins>(Vertical Speed Indicator (VSI))</ins>
 
 As part of a preflight check, proper operation of the VSI must be established. Make sure the VSI indicates a near zero reading prior to leaving the ramp area and again just before takeoff. If the VSI indicates anything other than zero, that indication can be referenced as the zero mark. Normally, if the needle is not exactly zero, it is only slightly above or below the zero line. After takeoff, the VSI should trend upward to indicate a positive rate of climb and then, once a stabilized climb is established, a rate of climb can be referenced.
 
@@ -243,7 +243,7 @@ Some important airspeed limitations are not marked on the face of the ASI, but a
 - Single-engine best rate-of-climb (V<sub>YSE</sub>)—the best rate-of-climb or minimum rate-of-sink in a light twin-engine aircraft with one engine inoperative. It is marked on the ASI with a blue line. V<sub>YSE</sub> is commonly referred to as “Blue Line.”
 - Minimum control speed (V<sub>MC</sub>)—the minimum flight speed at which a light, twin-engine aircraft can be satisfactorily controlled when an engine suddenly becomes inoperative and the remaining engine is at takeoff power.
 
-#### Instrument Check (Airspeed Indicator (ASI))
+#### Instrument Check <ins>(Airspeed Indicator (ASI))</ins>
 
 Prior to takeoff, the ASI should read zero. However, if there is a strong wind blowing directly into the pitot tube, the ASI may read higher than zero. When beginning the takeoff, make sure the airspeed is increasing at an appropriate rate.
 
@@ -313,11 +313,11 @@ Configured similarly to traditional panel layouts, the ASI is located on the lef
 
 One improvement over analogue instrumentation is the larger attitude indicator on EFD. The artificial horizon spans the entire width of the PFD. *\[Figure 8-12\]* This expanded instrumentation offers better reference through all phases of flight and all flight maneuvers. The attitude indicator receives its information from the Attitude Heading and Reference System (AHRS).
 
-### Altimeter (Electronic Flight Display (EFD))
+### Altimeter <ins>(Electronic Flight Display (EFD))</ins>
 
 The altimeter is located on the right side of the PFD. *\[Figure 8-12\]* As the altitude increases, the larger numbers descend from the top of the display tape, with the current altitude being displayed in the black box in the center of the display tape. The altitude is displayed in increments of 20 feet.
 
-### Vertical Speed Indicator (VSI) (Electronic Flight Display (EFD))
+### Vertical Speed Indicator (VSI) <ins>(Electronic Flight Display (EFD))</ins>
 
 The VSI is displayed to the right of the altimeter tape and can take the form of an arced indicator or a vertical speed tape. *\[Figure 8-12\]* Both are equipped with a vertical speed bug.
 
@@ -459,11 +459,11 @@ To center the ball, apply rudder pressure on the side to which the ball is defle
 
 One additional tool that can be added to the aircraft is a yaw string. A yaw string is simply a string or piece of yarn attached to the center of the wind screen. When in coordinated flight, the string trails straight back over the top of the wind screen. When the aircraft is either slipping or skidding, the yaw string moves to the right or left depending on the direction of slip or skid.
 
-#### Instrument Check (Inclinometer)
+#### Instrument Check <ins>(Inclinometer)</ins>
 
 During preflight, ensure that the inclinometer is full of fluid and has no air bubbles. The ball should also be resting at its lowest point. When taxiing, the turn coordinator should indicate a turn in the correct direction while the ball moves opposite the direction of the turn.
 
-### Attitude Indicator (Gyroscopic Flight Instruments)
+### Attitude Indicator <ins>(Gyroscopic Flight Instruments)</ins>
 
 The attitude indicator, with its miniature aircraft and horizon bar, displays a picture of the attitude of the aircraft. The relationship of the miniature aircraft to the horizon bar is the same as the relationship of the real aircraft to the actual horizon. The instrument gives an instantaneous indication of even the smallest changes in attitude.
 
@@ -483,7 +483,7 @@ Every pilot should be able to interpret the banking scale illustrated in Figure 
 <p><a href="/figures/phak/08-flight-instruments/figure-8-24.webp" class="figure-zoom"><img src="/figures/phak/08-flight-instruments/figure-8-24.webp" alt="Figure 8-24. Attitude representation by the attitude indicator corresponds to the relation of the aircraft to the real horizon." width="724" height="649" loading="lazy" decoding="async"></a><br><strong>Figure 8-24.</strong> <em>Attitude representation by the attitude indicator corresponds to the relation of the aircraft to the real horizon.</em></p>
 </figure>
 
-### Heading Indicator (Gyroscopic Flight Instruments)
+### Heading Indicator <ins>(Gyroscopic Flight Instruments)</ins>
 
 The heading indicator is fundamentally a mechanical instrument designed to facilitate the use of the magnetic compass. Errors in the magnetic compass are numerous, making straight flight and precision turns to headings difficult to accomplish, particularly in turbulent air. A heading indicator, however, is not affected by the forces that make the magnetic compass difficult to interpret. *\[Figure 8-25\]*
 
@@ -551,7 +551,7 @@ The bank and pitch limits of the heading indicator vary with the particular desi
 
 An additional precession error may occur due to a gyro not spinning fast enough to maintain its alignment. When the vacuum system stops producing adequate suction to maintain the gyro speed, the heading indicator and the attitude indicator gyros begin to slow down. As they slow, they become more susceptible to deflection from the plane of rotation. Some aircraft have warning lights to indicate that a low vacuum situation has occurred. Other aircraft may have only a vacuum gauge that indicates the suction.
 
-#### Instrument Check (Remote Indicating Compass)
+#### Instrument Check <ins>(Remote Indicating Compass)</ins>
 
 As the gyro spools up, make sure there are no abnormal sounds. While taxiing, the instrument should indicate turns in the correct direction, and precession should be normal. At idle power settings, the gyroscopic instruments using the vacuum system might not be up to operating speeds and precession might occur more rapidly than during flight.
 

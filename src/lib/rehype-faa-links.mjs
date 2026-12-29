@@ -45,12 +45,19 @@ const OTHER_BEFORE = new RegExp(`${OTHER}[^.;]{0,60}$`);
 const OTHER_AFTER = new RegExp(`^[^.;]{0,40}?\\b(?:in|of) (?:the )?(?:FAA |current )?${OTHER}`);
 const elsewhere = (value, m) => OTHER_BEFORE.test(value.slice(0, m.index)) || OTHER_AFTER.test(value.slice(m.index + m[0].length));
 
-/** Splits text nodes under `node` with `makeLinks`, skipping links, figures and headings. */
+const isTag = (node, tag) => node?.type === 'raw' && node.value.trim() === tag;
+
+/**
+ * Splits text nodes under `node` with `makeLinks`, skipping links, figures and headings, and
+ * this site's words inside a sentence: a bubble would open inside the box around them.
+ */
 function rewriteText(node, makeLinks) {
   if (!node.children) return;
   const out = [];
+  let inBox = false;
   for (const child of node.children) {
-    if (child.type === 'text') {
+    if (isTag(child, '<ins>') || isTag(child, '</ins>')) inBox = child.value.trim() === '<ins>';
+    if (child.type === 'text' && !inBox) {
       out.push(...makeLinks(child.value));
     } else {
       if (child.type === 'element' && !['a', 'figure', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code'].includes(child.tagName)) {
@@ -73,7 +80,13 @@ function linkSubscripts(node, find) {
     const href = base && find(base, sub.value);
     if (!href) continue;
     text.value = text.value.slice(0, -base.length);
-    kids.splice(i + 1, 3, link(href, `${base}_${sub.value}`));
+    const to = link(href, `${base}_${sub.value}`);
+    kids.splice(i + 1, 3, to);
+    if (text.value || !isTag(kids[i - 1], '<ins>') || !isTag(kids[i + 2], '</ins>')) continue;
+    // A symbol this site corrected: the link goes around the box, so that its bubble opens outside it.
+    const [colon, ...symbol] = to.children;
+    to.children = [colon, { type: 'element', tagName: 'ins', properties: {}, children: symbol }];
+    kids.splice(i - 1, 4, text, to);
   }
 }
 
@@ -158,6 +171,13 @@ function readMore(sections) {
   return { type: 'element', tagName: 'p', properties: { className: ['read-more'], 'data-pagefind-ignore': '' }, children };
 }
 
+/** Adds a paragraph of this site's words, in the box that ends `out` if there is one (docs/our-words.md). */
+function addOurs(out, paragraph) {
+  const last = out.findLastIndex((n) => n.type !== 'text' || n.value.trim());
+  if (isTag(out[last], '</ins>')) out.splice(last, 0, paragraph);
+  else out.push({ type: 'element', tagName: 'ins', properties: {}, children: [paragraph] });
+}
+
 /** The directory of the pages all the handbooks share (scripts/build-lists.mjs). */
 const SHARED = 'shared';
 const HANDBOOKS = Object.keys(handbooks);
@@ -182,7 +202,7 @@ export default function rehypeFaaLinks(options = {}) {
     const closeEntry = () => {
       if (!self) return;
       const about = sectionsAbout(self, books);
-      if (about.length) out.push(readMore(about));
+      if (about.length) addOurs(out, readMore(about));
       self = null;
     };
 

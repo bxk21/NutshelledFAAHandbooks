@@ -268,7 +268,7 @@ On other airplanes, release of the uplock is accomplished using compressed gas, 
 <p><a href="/figures/afh/12-transition-to-complex-airplanes/figure-12-14.webp" class="figure-zoom"><img src="/figures/afh/12-transition-to-complex-airplanes/figure-12-14.webp" alt="Figure 12-14. Retractable landing gear inspection checkpoints." width="378" height="901" loading="lazy" decoding="async"></a><br><strong>Figure 12-14.</strong> <em>Retractable landing gear inspection checkpoints.</em></p>
 </figure>
 
-### Operational Procedures (Retractable Landing Gear)
+### Operational Procedures <ins>(Retractable Landing Gear)</ins>
 
 #### Preflight
 

@@ -77,7 +77,7 @@ Experience in an aircraft teaches a pilot approximately how far to move the thro
 
 Another basic method for teaching attitude instrument flying classifies the instruments as they relate to control function, as well as aircraft performance. All maneuvers involve some degree of motion about the lateral (pitch), longitudinal (bank/roll), and vertical (yaw) axes. Attitude control is stressed in this handbook in terms of pitch control, bank control, power control, and trim control. Instruments are grouped as they relate to control function and aircraft performance as pitch control, bank control, power control, and trim.
 
-#### Pitch Control (Attitude Instrument Flying Using the Primary and Supporting Method)
+#### Pitch Control <ins>(Attitude Instrument Flying Using the Primary and Supporting Method)</ins>
 
 Pitch control is controlling the rotation of the aircraft about the lateral axis by movement of the elevators. After interpreting the pitch attitude from the proper flight instruments, exert control pressures to effect the desired pitch attitude with reference to the horizon. These instruments include the attitude indicator, altimeter, VSI, and airspeed indicator. *\[Figure 6-4\]* The attitude indicator displays a direct indication of the aircraft’s pitch attitude while the other pitch attitude control instruments indirectly indicate the pitch attitude of the aircraft.
 
@@ -149,7 +149,7 @@ The altimeter is an important instrument for indicating pitch attitude in level 
 - Improperly using power; and
 - Failing to adequately cross-check the pitch attitude instruments and take corrective action when pitch attitude change is needed.
 
-#### Bank Control (Attitude Instrument Flying Using the Primary and Supporting Method)
+#### Bank Control <ins>(Attitude Instrument Flying Using the Primary and Supporting Method)</ins>
 
 Bank control is controlling the angle made by the wing and the horizon. After interpreting the bank attitude from the appropriate instruments, exert the necessary pressures to move the ailerons and roll the aircraft about the longitudinal axis. As illustrated in *Figure 6-11*, these instruments include:
 
@@ -162,7 +162,7 @@ Bank control is controlling the angle made by the wing and the horizon. After in
 - Magnetic compass
 - Turn coordinator/turn-and-slip indicator
 
-##### Attitude Indicator (Bank Control)
+##### Attitude Indicator <ins>(Bank Control)</ins>
 
 As previously discussed, the attitude indicator is the only instrument that portrays both instantly and directly the actual flight attitude and is the basic attitude reference.
 
@@ -182,7 +182,7 @@ Both of these instruments provide turn information. *\[Figure 6-12\]* The turn c
 <p><a href="/figures/ifh/06-airplane-attitude-instrument-flying-section-i-using-analog-instrumentation/figure-6-12.webp" class="figure-zoom"><img src="/figures/ifh/06-airplane-attitude-instrument-flying-section-i-using-analog-instrumentation/figure-6-12.webp" alt="Figure 6-12. Turn coordinator and turn-and-slip indicator." width="345" height="167" loading="lazy" decoding="async"></a><br><strong>Figure 6-12.</strong> <em>Turn coordinator and turn-and-slip indicator.</em></p>
 </figure>
 
-#### Power Control (Attitude Instrument Flying Using the Primary and Supporting Method)
+#### Power Control <ins>(Attitude Instrument Flying Using the Primary and Supporting Method)</ins>
 
 A power change to adjust airspeed may cause movement around some or all of the aircraft axes. The amount and direction of movement depends on how much or how rapidly the power is changed, whether single-engine or multiengine airplane or helicopter. The effect on pitch attitude and airspeed caused by power changes during level flight is illustrated in *Figures 6-13* and *6-14*. During or immediately after adjusting the power control(s), the power instruments should be cross-checked to see if the power adjustment is as desired. Whether or not the need for a power adjustment is indicated by another instrument(s), adjustment is made by cross-checking the power instruments. Aircraft are powered by a variety of powerplants, each powerplant having certain instruments that indicate the amount of power being applied to operate the aircraft. During instrument flight, these instruments must be used to make the required power adjustments.
 
@@ -203,7 +203,7 @@ As illustrated in *Figure 6-15,* power indicator instruments include:
 - Airspeed indicator
 - Engine instruments
 
-##### Airspeed Indicator (Power Control)
+##### Airspeed Indicator <ins>(Power Control)</ins>
 
 The airspeed indicator provides an indication of power best observed initially in level flight where the aircraft is in balance and trim. If in level flight the airspeed is increasing, it can generally be assumed that the power has increased, necessitating the need to adjust power or re-trim the aircraft.
 

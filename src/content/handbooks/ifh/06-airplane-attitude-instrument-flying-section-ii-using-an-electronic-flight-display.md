@@ -136,7 +136,7 @@ The second method for performing attitude instrument flight is a direct extensio
 
 Similar to the control/power method, all changes to aircraft attitude need to be made using the attitude indicator and the power instruments (tachometer, manifold pressure gauge, etc.). The following explains how each component of the aircraft attitude is monitored for performance.
 
-#### Pitch Control (Attitude Instrument Flying—Primary and Supporting Method)
+#### Pitch Control <ins>(Attitude Instrument Flying—Primary and Supporting Method)</ins>
 
 The pitch of the aircraft refers to the angle between the longitudinal axis of the aircraft and the natural horizon. When flying in instrument meteorological conditions (IMC), the natural horizon is unavailable for reference and an artificial horizon is utilized in its place. *\[Figure 6-30\]* The only instrument capable of depicting the aircraft attitude is the attitude indicator displayed on the PFD. The attitude and heading reference system (AHRS) is the engine that drives the attitude display. The AHRS unit is capable of precisely tracking minute changes in the pitch, bank, and yaw axes, thereby making the PFD very accurate and reliable. The AHRS unit determines the angle between the aircraft’s longitudinal axis and the horizon line on initialization. There is no need or means for the pilot to adjust the position of the yellow chevron, which represents the nose of the aircraft.
 
