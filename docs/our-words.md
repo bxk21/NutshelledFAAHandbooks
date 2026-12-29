@@ -13,7 +13,7 @@ The plan is to turn this around later: the FAA's text less prominent, in a light
 | A correction of something the FAA misprinted, a missing subscript included | `<ins>` in the `replace` of the fix, in `sources/fixes/` |
 | What a repeated heading is given to tell it from the first: "Instrument Check (Inclinometer)" | the converter, or `<ins>` in a fix |
 | A figure number that the FAA printed with the wrong chapter | the converter |
-| Site notes, and the handbooks named after each definition, in the glossary | `src/lib/shared-lists.mjs` |
+| Explanations, what a symbol's letters stand for, and lines that lead from one name to another, in the glossary | `src/lib/shared-lists.mjs` |
 | The explanations on the acronym page | `src/lib/shared-lists.mjs` |
 | "Read more" | `src/lib/rehype-faa-links.mjs` |
 
@@ -23,9 +23,10 @@ Mark only the words that differ, not the sentence around them.
 
 - **Layout.** A formula on one line instead of a stacked fraction, a table made of tabbed columns, a cell repeated because Markdown has no merged ones: the words are the FAA's.
 - **Links.** The dotted underline adds no words.
+- **The handbooks named after each definition** in the glossary, which say where the FAA's words are from.
 - **The site around the text**: the header, the search, the home page, the line under a title.
 - **What was left out**, such as "Error! Reference source not found." There is nothing to put a box around. The fix's `why` or [conversion.md](conversion.md) records it.
-- **Search results and the home page's "Continue reading"**, which keep plain text. A site note still starts with "Site note:" there.
+- **Search results and the home page's "Continue reading"**, which keep plain text.
 
 ## How it is checked
 

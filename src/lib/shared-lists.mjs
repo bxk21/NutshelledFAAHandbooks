@@ -1,7 +1,7 @@
 // The glossary and the acronym list all the handbooks share. Three handbooks
 // print a glossary, and most of their terms are in two or three of them, so the
 // site has one entry a term. See docs/glossary.md.
-import { normalize } from './nutshell-match.mjs';
+import { headingId, normalize, sectionHash } from './nutshell-match.mjs';
 import { marked, plainText } from './subscript.mjs';
 
 const letterOf = (heading) => (/^[A-Za-z]/.test(heading) ? heading[0].toUpperCase() : '0–9');
@@ -33,48 +33,92 @@ export function isSameWording(one, other) {
 }
 
 /** The term a "See lift coefficient." definition names. */
-const pointsTo = (definition) => definition.match(/^See ([^.]+)\.$/)?.[1];
-const isPointer = (definition) => Boolean(pointsTo(definition));
+export const pointsTo = (definition) => plainText(definition).match(/^See (?!.*\.\s)(.+?)\.?$/)?.[1];
+const withoutLetters = (heading) => plainText(heading).replace(/\s*\([^)]*\)$/, '');
+/** Whether `heading` shows the words or letters `name`. */
+const shows = (heading, name) => new RegExp(`(?<![A-Za-z0-9])${plainText(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])`, 'i').test(plainText(heading));
 
 /**
  * @param {{ handbook: string, entries: { heading: string, term: string, definition: string }[] }[]} books
  *   in the order their wording is preferred
- * @param {{ same?: string[][], notes?: Record<string, string> }} edits
- *   `same`: headings that name one term, the one to show first. `notes`: this site's own words, by heading.
- *   Both write a subscript with an underscore: V_X.
+ * @param {{ same?: string[][], letters?: Record<string, string>, notes?: Record<string, string> }} edits
+ *   `same`: headings that name one term, the one to show first. `letters`: the words a symbol's letters
+ *   stand for, by heading. `notes`: this site's own words, by heading. All write a subscript with an underscore: V_X.
  */
-export function mergeGlossaries(books, { same = [], notes = {} } = {}) {
+export function mergeGlossaries(books, { same = [], letters = {}, notes = {} } = {}) {
   const shownKey = new Map(same.flatMap(([shown, ...others]) => others.map((o) => [termKey(o), termKey(shown)])));
   const keyOf = (heading) => shownKey.get(termKey(heading)) ?? termKey(heading);
+  const headings = books.flatMap((b) => b.entries.map((e) => e.heading));
   const byKey = new Map();
   for (const { handbook, entries } of books) {
     for (const { heading, definition } of entries) {
       const key = keyOf(heading);
-      const entry = byKey.get(key) ?? { heading, definitions: [] };
+      const entry = byKey.get(key) ?? { heading, definitions: [], also: [], letters: [] };
       if (termKey(heading) === key && termKey(entry.heading) !== key) entry.heading = heading;
       const alike = entry.definitions.find((d) => isSameWording(d.text, definition));
-      if (!alike) entry.definitions.push({ text: definition, from: [handbook] });
-      else if (!alike.from.includes(handbook)) alike.from.push(handbook);
+      if (!alike) entry.definitions.push({ text: definition, from: [handbook], headings: { [handbook]: heading } });
+      else if (!alike.from.includes(handbook)) {
+        alike.from.push(handbook);
+        alike.headings[handbook] = heading;
+      }
       byKey.set(key, entry);
     }
   }
-  const sameTerm = new Map([...shownKey].map(([key, shown]) => [key.replace(/_/g, ''), shown]));
+
+  // ---- entries that only name another one: "ADC: See air data computer." and "OM: Outer marker."
+  const byName = new Map();
+  for (const name of [plainText, withoutLetters]) {
+    for (const h of headings) if (!byName.has(normalize(name(h)))) byName.set(normalize(name(h)), keyOf(h));
+  }
+  const named = (d) => byName.get(normalize(pointsTo(d.text) ?? plainText(d.text)));
+  const leadsTo = new Map();
   for (const [key, entry] of byKey) {
-    const toItself = (d) => pointsTo(d.text) && sameTerm.get(normalize(pointsTo(d.text))) === key;
-    if (!entry.definitions.every(toItself)) entry.definitions = entry.definitions.filter((d) => !toItself(d));
-    entry.definitions.sort((a, b) => isPointer(a.text) - isPointer(b.text));
+    const says = entry.definitions.filter((d) => !pointsTo(d.text) || (named(d) ?? key) !== key);
+    if (says.length) entry.definitions = says;
+    entry.definitions.sort((a, b) => Boolean(pointsTo(a.text)) - Boolean(pointsTo(b.text)));
+    if (entry.definitions.every((d) => (named(d) ?? key) !== key)) leadsTo.set(key, named(entry.definitions[0]));
+  }
+  /** The key of the full entry that `key` leads to; itself when it is one, or when two only name each other. */
+  const fullKey = (key) => {
+    const passed = new Set();
+    for (let at = key; !passed.has(at); at = leadsTo.get(at)) {
+      if (!leadsTo.has(at)) return at;
+      passed.add(at);
+    }
+    return key;
+  };
+  const entryOf = (heading) => byKey.get(fullKey(keyOf(heading)));
+
+  // ---- the other names of an entry, each a line of its own in the list
+  const see = [];
+  const addName = (heading) => {
+    const to = entryOf(heading);
+    if (see.some((s) => termKey(s.heading) === termKey(heading))) return;
+    see.push({ heading, to: to.heading });
+    if (!shows(to.heading, withoutLetters(heading))) to.also.push(heading);
+  };
+  for (const [key, entry] of byKey) if (fullKey(key) !== key) addName(entry.heading);
+  for (const other of same.flatMap(([, ...others]) => others)) {
+    const heading = headings.find((h) => termKey(h) === termKey(other));
+    // "Wings" would stand beside "Wing".
+    if (heading && letterOf(plainText(heading)) !== letterOf(plainText(entryOf(heading).heading))) addName(heading);
   }
 
-  const unknown = [...same.flat(), ...Object.keys(notes)].filter((name) => !books.some((b) => b.entries.some((e) => termKey(e.heading) === termKey(name))));
-  for (const [name, note] of Object.entries(notes)) {
-    const entry = byKey.get(keyOf(name));
-    if (entry) entry.note = note;
-  }
+  const isKnown = (name) => headings.some((h) => termKey(h) === termKey(name) || marked(h).includes(`(${name})`));
+  const holding = (name) => entryOf(headings.find((h) => termKey(h) === termKey(name)) ?? headings.find((h) => marked(h).includes(`(${name})`)) ?? name);
+  for (const [name, text] of Object.entries(letters)) holding(name)?.letters.push({ name, text });
+  for (const [name, note] of Object.entries(notes)) if (isKnown(name)) holding(name).note = note;
+
+  const alphabetical = (list) => list.sort((a, b) => order(plainText(a.heading), plainText(b.heading)));
   return {
-    entries: [...byKey.values()].sort((a, b) => order(plainText(a.heading), plainText(b.heading))),
+    entries: alphabetical([...byKey].filter(([key]) => fullKey(key) === key).map(([, entry]) => entry)),
+    /** Other names, and the heading of the entry each one leads to. */
+    see: alphabetical(see),
     /** The shared heading of the entry a handbook calls `heading`, as plain text. */
-    headingOf: (heading) => plainText(byKey.get(keyOf(heading))?.heading ?? heading),
-    unknown,
+    headingOf: (heading) => plainText(entryOf(heading)?.heading ?? heading),
+    unknown: [...same.flat().filter((name) => !headings.some((h) => termKey(h) === termKey(name))), ...[...Object.keys(letters), ...Object.keys(notes)].filter((name) => !isKnown(name))],
+    /** Entries that only say "See X." where no glossary has an X. */
+    deadEnds: [...byKey.values()].filter((e) => e.definitions.every((d) => pointsTo(d.text) && !named(d))).map((e) => `${plainText(e.heading)}: ${plainText(e.definitions[0].text)}`),
   };
 }
 
@@ -106,7 +150,9 @@ export function mergeAcronyms(books) {
 const fromMark = (from) => `<!--from ${from.join(' ')}-->`;
 export const FROM_RE = /^<!--from ([a-z ]+)-->$/;
 
-const source = (from, names) => `<small class="from" data-pagefind-ignore>(${from.map((b) => names[b]).join(', ')})</small>`;
+const source = (names) => `<small class="from" data-pagefind-ignore>(${names.join(', ')})</small>`;
+/** The handbooks a definition is from, each a link to the entry in its own glossary. */
+const glossarySource = ({ from, headings }, names) => source(from.map((b) => `<a href="/${b}/glossary#${headingId(plainText(headings[b]))}">${names[b]}</a>`));
 /** This site's own words, in a box of their own (docs/our-words.md). */
 const ours = (...paragraphs) => ['<ins>', ...paragraphs, '</ins>'];
 const withHeadings = (entries, write) => {
@@ -115,17 +161,42 @@ const withHeadings = (entries, write) => {
   for (const e of entries) {
     const next = letterOf(plainText(e.heading));
     if (next !== letter) out.push(`## ${(letter = next)}`);
-    out.push(`### ${e.heading}`, ...write(e));
+    out.push(...write(e));
   }
   return out;
 };
 
-/** The Markdown of the shared glossary's entries. `names`: each handbook's short title. */
-export function glossaryMarkdown(entries, names) {
-  return withHeadings(entries, (e) => [
-    ...e.definitions.flatMap((d) => [fromMark(d.from), `${d.text} <ins>${source(d.from, names)}</ins>`]),
-    ...(e.note ? ours(`**Site note:** ${e.note.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>')}`) : []),
-  ]).join('\n\n');
+const withSubs = (text) => text.replace(/_([A-Z0-9]+)/g, '<sub>$1</sub>');
+
+/**
+ * "ADC: Air data computer", which opens the full entry in place. The class and the id serve this page; the
+ * <hr> keeps the line out of the entry before it, because Nutshell ends a section there.
+ */
+function seeLine({ heading, to }) {
+  const [, name, inside] = to.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [];
+  const shown = inside && plainText(inside) === plainText(heading) ? name : to;
+  return `<hr hidden>\n<div class="see" id="${headingId(plainText(heading))}" data-pagefind-ignore><ins><p><strong>${plainHtml(heading)}</strong>: <a class="xref" href="${sectionHash(plainText(to))}"><span class="colon">:</span>${plainHtml(shown)}</a></p></ins></div>`;
+}
+export const SEE_RE = /^<hr hidden>\s*<div class="see"/;
+/** A heading's Markdown as HTML, without emphasis or a correction's box: a box is around the whole line. */
+const plainHtml = (heading) => heading.replace(/\*+|<\/?ins>/g, '').replace(/\\(.)/g, '$1');
+
+/**
+ * The Markdown of the shared glossary, as mergeGlossaries() returns it. `names`: each handbook's short title.
+ */
+export function glossaryMarkdown({ entries, see }, names) {
+  const all = [...entries, ...see].sort((a, b) => order(plainText(a.heading), plainText(b.heading)));
+  return withHeadings(all, (e) => {
+    if (e.to) return [seeLine(e)];
+    const also = e.also.filter((name) => !e.letters.some((l) => termKey(l.name) === termKey(name)));
+    const ownWords = [...(also.length ? [`Also called: ${also.map(plainHtml).join(', ')}.`] : []), ...(e.note ? [withSubs(e.note)] : [])];
+    return [
+      `### ${e.heading}`,
+      ...e.letters.map(({ name, text }) => `<ins>${shows(e.heading, name.replace('_', '')) ? '' : `${withSubs(name)}: `}${withSubs(text)}</ins>`),
+      ...e.definitions.flatMap((d) => [fromMark(d.from), `${d.text} ${glossarySource(d, names)}`]),
+      ...(ownWords.length ? ours(...ownWords) : []),
+    ];
+  }).join('\n\n');
 }
 
 const escapeMd = (t) => t.replace(/([\\`*_[\]<>])/g, '\\$1');
@@ -144,7 +215,7 @@ export function acronymsMarkdown({ own, glossary }, names) {
     return `- [:${abbrMd(abbr)}](${href})${name === abbr.replace('_', '') ? '' : `: ${escapeMd(name)}`}`;
   });
   return [
-    ...withHeadings(entries, (e) => [fromMark(e.from), ...ours(`${escapeMd(e.text || sentence(e.expansion))} ${source(e.from, names)}`)]),
+    ...withHeadings(entries, (e) => [`### ${e.heading}`, fromMark(e.from), ...ours(`${escapeMd(e.text || sentence(e.expansion))} ${source(e.from.map((b) => names[b]))}`)]),
     ...(listed.length ? ['## In the FAA glossary', listed.join('\n')] : []),
   ].join('\n\n');
 }

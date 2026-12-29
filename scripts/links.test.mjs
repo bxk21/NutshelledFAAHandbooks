@@ -73,6 +73,7 @@ const ACRONYMS = [
   ['phak', 14, 'Remain cautious and maintain ‹SA›.', /situational/i],
   ['phak', 16, 'For a ‹TC› of 065° the TH would be the same.', /true course/i],
   ['phak', 3, 'A ‹TC› is issued to the aircraft as a whole.', /type certificate/i],
+  ['afh', 5, 'Continued flight from visual conditions into marginal ‹VMC›.', /visual meteorological/i],
   ['ifh', 1, 'The ‹TAA› is controlled airspace.', /terminal arrival area/i],
   ['ifh', 9, 'The angular movement of a conventional ‹LOC› needle.', /localizer/i],
   ['ifh', 1, 'File and fly a ‹DP› at night.', /departure/i],

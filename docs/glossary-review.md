@@ -1,8 +1,8 @@
 # Glossary entries that could say more
 
-A reading of all 1,141 entries of the shared glossary in December 2026. These are the ones that leave a student short: they are wrong, they do not say how the term differs from the one it is confused with, or they only spell out letters.
+A reading of all the entries of the shared glossary in December 2026, before those that only name another one became lines in the list. These are the ones that leave a student short: they are wrong, they do not say how the term differs from the one it is confused with, or they only spell out letters.
 
-The FAA's definitions stay as printed. What is missing goes in a site note, in `notes` in `sources/glossary.json` (see [glossary.md](glossary.md)). V<sub>X</sub> and V<sub>Y</sub> have one. The rest of this list is still to be written.
+The FAA's definitions stay as printed. What is missing goes in `notes` in `sources/glossary.json` (see [glossary.md](glossary.md)). V<sub>X</sub> and V<sub>Y</sub> have one. The rest of this list is still to be written.
 
 ## Wrong or misleading
 
@@ -45,7 +45,7 @@ These define one term of a pair or a family as if the other did not exist, as V<
 | V<sub>MC</sub>, VMC | Minimum control speed, and weather good enough for visual flight. The letters are the same |
 | V<sub>1</sub>, V<sub>EF</sub>, V<sub>R</sub>, V<sub>LOF</sub>, V<sub>2</sub> | The order they come in on one takeoff, and what the pilot does at each |
 | V<sub>MO</sub>, M<sub>MO</sub> | One limit in knots and one in Mach, and why a jet needs both |
-| V<sub>MD</sub>, Minimum drag speed (L/D<sub>MAX</sub>), Best glide | How they are related. V<sub>MD</sub> says only "Minimum drag speed" |
+| Minimum drag speed (L/D<sub>MAX</sub>, V<sub>MD</sub>), Best glide | How they are related |
 | Indicated, calibrated, equivalent and true airspeed, Groundspeed | The chain: which correction turns each into the next |
 
 **Altitudes and minimums**
@@ -115,6 +115,6 @@ Things that have ended or changed their names. Check the date before writing any
 
 ## Letters only
 
-These spell out the letters and stop. Most have a full entry or an acronym entry that says more, and the letters should lead there:
+These spell out the letters and stop. An acronym entry often says more, and the letters should lead there:
 
-A.C., ATC, CAS, CDI, D.C., DGPS, DOD, EM wave, FAA, GAMA, HF, Hg, KIAS, MHz, MM, Mode C, NAV/COM, NAVAID, NM, NOAA, NWS, OM, RF.
+A.C., ATC, CDI, D.C., DOD, EM wave, FAA, GAMA, HF, Hg, KIAS, MHz, MM, Mode C, NAV/COM, NAVAID, NM, NOAA, NWS.

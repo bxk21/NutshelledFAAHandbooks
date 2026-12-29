@@ -34,28 +34,38 @@ const cleanUrl = (url: string) => url.replace(/\.html(?=#|$)/, '');
 
 const score = (sub: PagefindSubResult) => (sub.weighted_locations ?? []).reduce((sum, l) => sum + l.balanced_score, 0);
 
-/** How well a title names the search: 2 for "Ground effects" and "ground effect", 1 for "CLR (clear icing)" and "clear icing". */
-function naming(title: string, term: string) {
+/**
+ * How well a section names the search: 2 for "Ground effects" and "ground effect", or for one of the
+ * section's other names; 1 for "CLR (clear icing)" and "clear icing".
+ */
+function naming(title: string, term: string, others: string[] = []) {
   const plain = (t: string) => normalize(t).replace(/s$/, '');
   title = title.replace(NUMBER_RE, ''); // "24.3.1 ASOS"
   const [, before, inside] = title.match(/^(.*?)\s*\(([^)]*)\)$/) ?? ['', title, ''];
   const names = (t: string) => Boolean(t) && plain(t) === plain(term);
-  return names(title) || names(before) ? 2 : names(inside) ? 1 : 0;
+  return names(title) || names(before) || others.some(names) ? 2 : names(inside) ? 1 : 0;
 }
 
 /** /subscripts.json, written by scripts/build-subscripts.mjs: the symbols of each section, by its address. */
 export type Symbols = Record<string, string[]>;
+/** /other-names.json, written by the same script: the names a glossary entry is also listed under, by its address. */
+export type OtherNames = Record<string, string[]>;
+
+/** Whether `page` holds an entry that is also listed under exactly this name. */
+export const holdsOtherName = (page: PagefindResultData, term: string, otherNames: OtherNames) =>
+  Object.entries(otherNames).some(([address, names]) => address.startsWith(`${cleanUrl(page.url).split('#')[0]}#`) && names.some((n) => normalize(n) === normalize(term)));
 
 /**
  * Sections named after the search come first. Otherwise pages keep Pagefind's
  * order; within a page, Pagefind lists sections in page order, so rank them.
  */
-export function hitsFrom(pages: PagefindResultData[], term: string, symbols: Symbols = {}, perPage = 3): Hit[] {
+export function hitsFrom(pages: PagefindResultData[], term: string, symbols: Symbols = {}, otherNames: OtherNames = {}, perPage = 3): Hit[] {
+  const named = (title: string, url: string) => naming(title, term, otherNames[cleanUrl(url)]);
   const hits: Hit[] = [];
   for (const page of pages) {
     const pageUrl = cleanUrl(page.url).split('#')[0];
     const pageTitle = page.meta.title ?? pageUrl;
-    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => naming(b.title, term) - naming(a.title, term) || score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
+    const subs = page.sub_results.length ? page.sub_results.toSorted((a, b) => named(b.title, b.url) - named(a.title, a.url) || score(b) - score(a)) : [{ title: pageTitle, url: page.url, excerpt: page.excerpt }];
     for (const sub of subs.slice(0, perPage)) {
       hits.push({
         key: cleanUrl(sub.url),
@@ -68,7 +78,7 @@ export function hitsFrom(pages: PagefindResultData[], term: string, symbols: Sym
       });
     }
   }
-  return hits.sort((a, b) => naming(b.title, term) - naming(a.title, term));
+  return hits.sort((a, b) => named(b.title, b.pageHref) - named(a.title, a.pageHref));
 }
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

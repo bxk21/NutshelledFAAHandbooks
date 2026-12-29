@@ -161,14 +161,59 @@ test('every handbook opens the shared glossary and acronyms', async ({ page }) =
 });
 
 test('a glossary entry says whose words it is, and keeps the subscripts in its links', async ({ page }) => {
-  await page.goto('/glossary#vx');
-  const note = page.locator('h3#vx ~ ins > p', { hasText: 'Site note:' }).first();
+  await page.goto('/glossary#best-angle-of-climb-vx');
+  const entry = page.locator('h3#best-angle-of-climb-vx');
+  const note = entry.locator('xpath=following-sibling::ins[1]/p[1]');
   await expect(note).toContainText('steeper');
-  await expect(page.locator('h3#vx + p small.from')).toHaveText('(PHAK, AFH)');
+  await expect(note).not.toContainText('note:');
+  await expect(entry.locator('xpath=following-sibling::p[1]')).toContainText('V is for velocity');
+  const from = entry.locator('xpath=following-sibling::p[2]').locator('small.from');
+  await expect(from).toHaveText('(PHAK, AFH)');
+  await expect(page.locator('ins .from')).toHaveCount(0);
+  await expect(from.locator('a').first()).toHaveAttribute('href', '/phak/glossary#vx');
   await note.locator('a.nutshell-expandable', { hasText: 'VY' }).click();
   await expect(page.locator('#content .nutshell-bubble').first()).toContainText('rate-of-climb');
   const derivation = page.locator('.read-more a.nutshell-expandable', { hasText: 'Derivation of VMC' }).first();
   await expect(derivation.locator('sub')).toHaveText('MC');
+});
+
+test('another name in the glossary is one line that opens the full entry', async ({ page }) => {
+  await page.goto('/glossary#va');
+  const line = page.locator('#va');
+  await expect(line).toBeInViewport();
+  await expect(line).toHaveText(/^VA: :?Maneuvering speed/);
+  await line.locator('a.nutshell-expandable').click();
+  await expect(line.locator('.nutshell-bubble').first()).toContainText('design maneuvering speed');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  // The line belongs to no entry: the bubble of the V_MC entry stops above the V_MD line that follows it.
+  await page.goto('/glossary');
+  expect(await page.locator('#vmc-minimum-control-airspeed ~ .see').first().getAttribute('id')).toBe('vmd');
+  await page.goto('/afh/13-transition-to-multiengine-airplanes');
+  await page.locator('#content a.nutshell-expandable[href^="/glossary#VMC"]').first().click();
+  const bubble = page.locator('#content .nutshell-bubble').first();
+  await expect(bubble).toContainText('Minimum control airspeed');
+  await expect(bubble).not.toContainText('Minimum drag');
+});
+
+test('a source opens the entry in that handbook’s own glossary, whose words open the shared one', async ({ page }) => {
+  await page.goto('/glossary#lift');
+  await page.locator('h3#lift + p small.from a', { hasText: 'PHAK' }).click();
+  await expect(page).toHaveURL(/\/phak\/glossary#lift$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('PHAK Glossary');
+  await expect(page.locator('#lift')).toBeInViewport();
+  await expect(page.locator('#content a.nutshell-expandable[href^="/glossary#"]').first()).toBeAttached();
+  await expect(page.locator('#content a[href^="/phak/glossary"]')).toHaveCount(0);
+});
+
+test('search finds the shared glossary only, by either name', async ({ page }) => {
+  await page.goto('/');
+  for (const [term, entry] of [['GPS', 'Global positioning system (GPS)'], ['VA', 'Maneuvering speed (VA)'], ['tailwheel aircraft', 'Conventional landing gear'], ['standard day', 'Standard atmosphere']]) {
+    await page.getByRole('searchbox').fill(term);
+    await expect(page.locator('.search-status')).toContainText(`“${term}”`);
+    // VA is volcanic ash too, on the acronym page.
+    await expect.poll(async () => (await page.locator('.result-source').allTextContents()).slice(0, 2)).toContain(`Glossary › ${entry}`);
+    await expect(page.locator('.result-source', { hasText: 'PHAK Glossary' })).toHaveCount(0);
+  }
 });
 
 for (const [scheme, background] of [['light', 'rgb(230, 240, 252)'], ['dark', 'rgb(26, 42, 64)']] as const) {
@@ -179,9 +224,9 @@ for (const [scheme, background] of [['light', 'rgb(230, 240, 252)'], ['dark', 'r
     expect(await page.locator('h4 ins, h3 ins', { hasText: '(Inclinometer)' }).first().evaluate(color)).toBe(background);
     const speed = page.locator('#content a.nutshell-expandable:has(sub)').first();
     await speed.click();
-    const from = page.locator('#content .nutshell-bubble ins', { hasText: 'PHAK' }).first();
-    await expect(from).toBeVisible();
-    expect(await from.evaluate(color)).toBe(background);
+    const ours = page.locator('#content .nutshell-bubble ins').first();
+    await expect(ours).toContainText('Velocity');
+    expect(await ours.evaluate(color)).toBe(background);
     // A figure's card is light in both themes, and so is a box on it.
     await page.goto('/phak/07-aircraft-systems');
     expect(await page.locator('#figure-7-48 ins').evaluate(color)).toBe('rgb(230, 240, 252)');

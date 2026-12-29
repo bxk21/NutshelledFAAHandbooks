@@ -49,13 +49,20 @@ export function loadPagefind(): Promise<PagefindApi> {
   return loading;
 }
 
-let symbols: Promise<Record<string, string[]>> | undefined;
+type BySection = Record<string, string[]>;
+const lists = new Map<string, Promise<BySection>>();
 
-/** Which plain letters in a result are a symbol with a subscript. Without the list, results still show, as plain text. */
-export function loadSymbols(): Promise<Record<string, string[]>> {
-  symbols ??= fetch('/subscripts.json').then((r) => (r.ok ? r.json() : {})).catch(() => {
-    symbols = undefined;
+/** A list written by scripts/build-subscripts.mjs. Without it, results still show. */
+function loadList(address: string): Promise<BySection> {
+  const list = lists.get(address) ?? fetch(address).then((r) => (r.ok ? r.json() : {})).catch(() => {
+    lists.delete(address);
     return {};
   });
-  return symbols;
+  lists.set(address, list);
+  return list;
 }
+
+/** Which plain letters in a result are a symbol with a subscript. */
+export const loadSymbols = () => loadList('/subscripts.json');
+/** Which glossary entries are also listed under another name. */
+export const loadOtherNames = () => loadList('/other-names.json');

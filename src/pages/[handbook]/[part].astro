@@ -19,15 +19,18 @@ const book = handbooks[entry.data.handbook as keyof typeof handbooks];
 // An appendix that lists abbreviations goes from A to Z.
 const tops = headings.filter((h) => h.depth === 2);
 const letters = tops.length > 5 && tops.every((h) => /^[A-Z]$/.test(h.text)) ? tops : [];
-const heading = partName(entry.data);
+// The FAA's own glossary, which the shared one names as its source. Search finds the shared one.
+const isGlossary = entry.data.kind === 'glossary';
+const heading = isGlossary ? `${book.shortTitle} ${entry.data.title}` : partName(entry.data);
 ---
 <Base title={heading} description={`${book.title}, ${entry.data.edition}`}>
-  <article data-pagefind-body data-pagefind-filter={`handbook:${book.shortTitle}`}>
+  <article data-reading data-pagefind-body={isGlossary ? undefined : ''} data-pagefind-filter={`handbook:${book.shortTitle}`}>
     <h1 data-pagefind-meta="title">{heading}</h1>
     <p class="article-meta">
       {book.title} ({entry.data.edition}){entry.data.pages && `, pages ${entry.data.pages}`}.{' '}
       <a href={entry.data.source}>FAA PDF</a>.{' '}
       <ins>A blue box</ins> marks this site's own words, not the FAA's.
+      {isGlossary && <>The <a href="/glossary">shared glossary</a> has these terms together with the other handbooks'.</>}
     </p>
     {letters.length > 0 && <Letters headings={letters} />}
     <Content />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { loadPagefind, loadSymbols } from '../lib/pagefind';
-import { closeBubblesIn, hitsFrom, renderHits } from '../lib/search-results';
+import { normalize } from '../lib/nutshell-match.mjs';
+import { loadOtherNames, loadPagefind, loadSymbols } from '../lib/pagefind';
+import { closeBubblesIn, hitsFrom, holdsOtherName, renderHits } from '../lib/search-results';
 import * as address from '../lib/search-url';
 import { targetOf } from '../lib/sections';
 
@@ -115,13 +116,20 @@ export default function Search({ filters }: Props) {
         const pagefind = await loadPagefind();
         const search = await pagefind.debouncedSearch(term, handbook ? { filters: { handbook: [handbook] } } : {}, 200);
         if (!search || cancelled) return;
-        const [symbols, ...pages] = await Promise.all([loadSymbols(), ...search.results.slice(0, shown).map((r) => r.data())]);
+        const [symbols, otherNames, ...pages] = await Promise.all([loadSymbols(), loadOtherNames(), ...search.results.slice(0, shown).map((r) => r.data())]);
+        const count = pages.length;
+        // The glossary is so long that Pagefind can put it far down for a name one of its entries has.
+        const isNamed = Object.values(otherNames).some((names) => names.some((n) => normalize(n) === normalize(term)));
+        if (isNamed && !pages.some((p) => holdsOtherName(p, term, otherNames))) {
+          const rest = await Promise.all(search.results.slice(shown).map((r) => r.data()));
+          pages.push(...rest.filter((p) => holdsOtherName(p, term, otherNames)));
+        }
         if (cancelled) return;
-        const hits = hitsFrom(pages, term, symbols);
+        const hits = hitsFrom(pages, term, symbols, otherNames);
         const found = search.results.length;
-        const best = found > pages.length ? ` These are the best ${pages.length}.` : '';
+        const best = found > count ? ` These are the best ${count}.` : '';
         statusEl.textContent = hits.length ? `${found} page${found === 1 ? ' matches' : 's match'} “${term}”.${best} Tap a title to read it here.` : `Nothing matches “${term}”.`;
-        if (moreEl) moreEl.hidden = found <= pages.length;
+        if (moreEl) moreEl.hidden = found <= count;
         renderHits(container, listEl, hits);
       } catch {
         if (cancelled) return; // a later search has already said how it went

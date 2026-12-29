@@ -160,6 +160,10 @@ ins > p { margin: 0.6rem 0; }
 ins > p:first-child { margin-top: 0; }
 ins > p:last-child { margin-bottom: 0; }
 
+/* Another name in the glossary's list, which opens the entry it leads to. */
+.see { margin: 1rem 0; }
+.see > ins:has(> p) { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; padding: 0.2rem 0.6rem; }
+
 /* Whose words a definition is, and where an entry points on to the chapters. */
 .from { font-family: system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
 .read-more { font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }

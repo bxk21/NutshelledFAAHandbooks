@@ -3,14 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const handbooks = defineCollection({
-  // The handbooks' glossaries are read by src/lib/references.mjs, which makes the shared one of them.
-  loader: glob({ pattern: ['**/*.md', '!**/{glossary,acronyms}.md'], base: './src/content/handbooks' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/handbooks' }),
   schema: z.object({
     title: z.string(),
     handbook: z.string(),
     chapter: z.number().optional(),
     appendix: z.string().optional(),
-    kind: z.enum(['chapter', 'appendix']),
+    kind: z.enum(['chapter', 'appendix', 'glossary']),
     edition: z.string(),
     source: z.url(),
     pages: z.string().optional(),

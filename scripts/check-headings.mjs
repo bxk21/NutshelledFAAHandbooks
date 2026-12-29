@@ -5,6 +5,7 @@
 // 2. Every Nutshell link on every page must open what it promises: a heading
 //    link must match a heading exactly, and a figure link must land on the
 //    paragraph holding that figure's image, and a table link must reach its table.
+// 3. A plain link to a section of this site must name an id that is there, once.
 // Exits 1 and lists each problem otherwise.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -71,17 +72,24 @@ export async function checkSite(dist) {
   const problems = [];
   const resolvers = new Map(); // one per page, for the thousands of links into the glossaries
   const resolverFor = (root) => resolvers.get(root) ?? resolvers.set(root, resolver(root)).get(root);
+  const ids = new Map();
+  const idsOf = (route) => ids.get(route) ?? ids.set(route, new Set([...(pages.get(route)?.querySelectorAll('[id]') ?? [])].map((el) => el.id))).get(route);
   for (const [route, document] of pages) {
     const content = document.querySelector('#content');
     if (!content) continue;
     for (const [text, count] of duplicateHeadings(document.body)) {
       problems.push(`${route}: heading "${text}" appears ${count} times`);
     }
+    const all = [...content.querySelectorAll('[id]')].map((el) => el.id);
+    for (const id of new Set(all.filter((id, i) => all.indexOf(id) !== i))) problems.push(`${route}: id "${id}" appears more than once`);
     for (const a of content.querySelectorAll('a[href]')) {
-      if (!a.textContent.trim().startsWith(':')) continue;
       const href = a.getAttribute('href');
       const [path, hash = ''] = href.split('#');
       if (/^[a-z]+:/i.test(path)) continue;
+      if (!a.textContent.trim().startsWith(':')) {
+        if (hash && !idsOf(path === '' ? route : path).has(decodeURIComponent(hash))) problems.push(`${route}: "${a.textContent.trim()}" (${href}) names no id`);
+        continue;
+      }
       // A link to this page is resolved against the cached #content; any
       // other page is fetched and searched whole.
       const target = path === '' || path === route ? content : pages.get(path)?.body;

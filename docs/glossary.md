@@ -1,13 +1,16 @@
 # The shared glossary
 
-Three handbooks print a glossary, and most of their terms are in two or three of them. The site has one page instead, `/glossary`, written before every build by `scripts/build-lists.mjs` from the three converted glossaries. `/acronyms` is made the same way (see [acronyms.md](acronyms.md)). Neither page is committed.
+Three handbooks print a glossary, and most of their terms are in two or three of them. The site merges them into one page, `/glossary`, written before every build by `scripts/build-lists.mjs` from the three converted glossaries. `/acronyms` is made the same way (see [acronyms.md](acronyms.md)). Neither page is committed.
 
-The old addresses (`/phak/glossary`, `/ifh/acronyms`) redirect to the new pages, in `vercel.json` for Vercel and `public/_redirects` for Cloudflare.
+Each handbook's own glossary, as the FAA printed it, is at `/phak/glossary`, `/afh/glossary` and `/ifh/glossary`. Only the handbook names on the shared page lead there. Every other link opens the shared page, the links in those three glossaries included, and search leaves them out.
+
+`/awh/glossary` and the handbooks' old acronym pages redirect to the shared pages, in `vercel.json` for Vercel and `public/_redirects` for Cloudflare.
 
 ## How entries are merged
 
 - A term in several handbooks is one entry. After each definition is the handbook it comes from.
 - Definitions that differ by a word or two are shown once, in the words of the first handbook that has them: PHAK, then AFH, then IFH. Definitions that differ more, or have another number in them, are all shown.
+- An entry that only names another one ("ADC: See air data computer.", "OM: Outer marker.") becomes one line in the list, "ADC: Air data computer", which opens the full entry in place. Its old address, `/glossary#adc`, still works. A search for either name puts the full entry first, and "Also called" in that entry gives the names its heading does not show.
 - V<sub>MC</sub> (minimum control speed) and VMC (visual conditions) are two entries: a subscript counts as part of the name.
 
 `src/lib/shared-lists.mjs` does the merging for both the page and the links to it.
@@ -16,12 +19,13 @@ The old addresses (`/phak/glossary`, `/ifh/acronyms`) redirect to the new pages,
 
 `sources/glossary.json` holds what the merge cannot know:
 
-- `same` lists headings that name one term, the one to show first: `["Wing", "Wings"]`. A definition that only says "See" the other name is then left out.
-- `notes` holds site notes: this site's own words, shown under the FAA's definitions in a [blue box](our-words.md). Use one where the FAA's definition is wrong or does not tell a term from its neighbor. [glossary-review.md](glossary-review.md) lists the entries that need one.
+- `same` lists headings that name one term, the one to show first: `["Wing", "Wings"]`. A symbol goes under its written name: `["Maneuvering speed (V_A)", "V_A"]`. A name that starts with another letter also gets a line in the list.
+- `letters` gives the words a symbol's letters stand for, shown under the heading, with each of its letters in bold: `"V_NE": "**V**elocity to **N**ever **E**xceed"`. The words are this site's, chosen to fit the FAA's definition. Where nothing says what a letter stands for, as with the A in V<sub>A</sub>, say so and don't make a word up.
+- `notes` holds this site's own explanations, shown under the FAA's definitions in a [blue box](our-words.md). Use one where the FAA's definition is wrong or does not tell a term from its neighbor. [glossary-review.md](glossary-review.md) lists the entries that need one.
 
 Write a subscript with an underscore in both: `V_X`.
 
-Fix a misprint in the definition itself in `sources/fixes/<handbook>/glossary.json`, as for any chapter. `npm run check:acronyms` names any heading in `sources/glossary.json` that no glossary has.
+Fix a misprint in the definition itself in `sources/fixes/<handbook>/glossary.json`, as for any chapter. `npm run check:acronyms` names any heading in `sources/glossary.json` that no glossary has, and any entry that says to see one that does not exist.
 
 ## Links
 

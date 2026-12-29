@@ -5,6 +5,11 @@
     "replace": "### V<sub>MC</sub> <ins>(minimum control airspeed)</ins>\n"
   },
   {
+    "why": "the FAA named an entry it does not have: the entry is \"Weather and radar processor (WARP)\"",
+    "find": "See weather and radar processing.",
+    "replace": "See weather and radar <ins>processor</ins>."
+  },
+  {
     "why": "the FAA printed this symbol without its subscript",
     "find": "### VEF\n",
     "replace": "### <ins>V<sub>EF</sub></ins>\n"

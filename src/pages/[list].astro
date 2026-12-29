@@ -12,18 +12,18 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { title } = entry.data;
 const { Content, headings } = await render(entry);
-const books = Object.values(handbooks);
-const glossaries = books.flatMap((book) => book.parts.filter((p) => p.kind === 'glossary').map((p) => ({ name: book.shortTitle, edition: book.edition, pdf: p.pdf })));
+const books = Object.entries(handbooks);
+const glossaries = books.filter(([, book]) => book.parts.some((p) => p.kind === 'glossary')).map(([id, book]) => ({ href: `/${id}/glossary`, name: book.shortTitle, edition: book.edition }));
 ---
 <Base title={title} description={`The ${title.toLowerCase()} of the FAA's pilot handbooks in one list`}>
-  <article data-pagefind-body>
+  <article data-reading data-pagefind-body>
     <h1 data-pagefind-meta="title">{title}</h1>
-    {books.map((book) => <span hidden data-pagefind-filter={`handbook:${book.shortTitle}`} />)}
+    {books.map(([, book]) => <span hidden data-pagefind-filter={`handbook:${book.shortTitle}`} />)}
     {entry.id === 'glossary' ? (
       <p class="article-meta">
         The FAA's definitions from the glossaries of the {glossaries.map((g, i) => (
-          <>{i > 0 && (i === glossaries.length - 1 ? ' and the ' : ', the ')}<a href={g.pdf}>{g.name}</a> ({g.edition})</>
-        ))}. After each definition is the handbook it comes from. A term they define differently has a definition from each.
+          <>{i > 0 && (i === glossaries.length - 1 ? ' and the ' : ', the ')}<a href={g.href}>{g.name}</a> ({g.edition})</>
+        ))}. After each definition is the handbook it comes from, which opens that handbook's own glossary. A term they define differently has a definition from each.
         <ins>A blue box</ins> marks this site's own words, not the FAA's.
       </p>
     ) : (

@@ -13,7 +13,7 @@ import { isCoded } from './acronyms.mjs';
 import { normalize, sectionHash } from './nutshell-match.mjs';
 import { LABEL, NUMBER_RE, SECTION } from './parts.mjs';
 import { loadReferences } from './references.mjs';
-import { FROM_RE } from './shared-lists.mjs';
+import { FROM_RE, SEE_RE } from './shared-lists.mjs';
 import { pieces } from './subscript.mjs';
 
 /** "Figure 10-6", or a list: "Figures 10-6, 10-7 and 10-8". */
@@ -193,6 +193,7 @@ export default function rehypeFaaLinks(options = {}) {
     const page = isEntries ? `/${slug}` : `/${handbook}/${slug}`;
     const books = isEntries ? (options.books ?? HANDBOOKS.map(loadReferences)) : [options.references ?? loadReferences(handbook)];
     let [refs] = books;
+    const isGlossary = isEntries || slug === 'glossary';
     const isList = !isEntries && refs.lists?.has(slug); // abbreviations that explain themselves
 
     let self = null; // the entry being read, which must not link to itself
@@ -212,13 +213,18 @@ export default function rehypeFaaLinks(options = {}) {
         refs = books.find((b) => b.handbook === from) ?? books[0];
         continue;
       }
+      if (isEntries && node.type === 'raw' && SEE_RE.test(node.value)) {
+        closeEntry(); // another name in the list, which holds its own link
+        out.push(node);
+        continue;
+      }
       if (node.type === 'element' && /^h[1-6]$/.test(node.tagName)) {
         // The section about a word comes before those that only use it.
         node.properties = { ...node.properties, 'data-pagefind-weight': '8' };
         if (isEntries) closeEntry();
         const text = textOf(node).trim();
         sectionHeading = normalize(text.replace(NUMBER_RE, ''));
-        if (isEntries || /^h[12]$/.test(node.tagName)) used = new Set();
+        if (isGlossary || /^h[12]$/.test(node.tagName)) used = new Set();
         if (isEntries && node.tagName === 'h3') {
           const [, base, inner] = text.match(/^(.*?)\s*\(([^)]*)\)$/) ?? [null, text, ''];
           self = { href: `${page}${sectionHash(text)}`, names: slug === 'acronyms' ? [inner] : [base] };

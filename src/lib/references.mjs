@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACRONYM_RE, definitionsIn, expansionKey, glossaryAcronyms, hyphenated, isCoded, paragraphs } from './acronyms.mjs';
 import { figureHash, normalize, sectionHash, tableHash } from './nutshell-match.mjs';
 import { LABEL, NUMBER_RE, isWordList, partName, withoutShorthand } from './parts.mjs';
-import { mergeGlossaries } from './shared-lists.mjs';
+import { mergeGlossaries, pointsTo } from './shared-lists.mjs';
 import { marked, plainText } from './subscript.mjs';
 
 const CONTENT = new URL('../content/handbooks/', import.meta.url);
@@ -69,8 +69,8 @@ function opening(part) {
 
 /** "See air data computer." entries stand for the entry they name. */
 function followSee(entry, byNormal) {
-  const see = entry.definition.match(/^See ([^.]+)\.$/);
-  return (see && byNormal.get(normalize(see[1]))) || entry;
+  const name = pointsTo(entry.definition);
+  return (name && byNormal.get(normalize(name))) || entry;
 }
 
 /**
@@ -205,7 +205,7 @@ export function buildReferences({ handbook, parts, glossary = '', skipTerms = []
     if (senses.length && !(g && senses[0].inherited)) return fromOwn(senses[0]);
     if (g) return fromGlossary(g);
     const exact = byNormal.get(normalize(abbr));
-    if (exact && exact.term === abbr) return fromGlossary(followSee(exact, byNormal));
+    if (exact && exact.term === abbr && !exact.heading.includes('<sub>')) return fromGlossary(followSee(exact, byNormal));
     if (auto.has(abbr)) return fromOwn(auto.get(abbr)[0]);
     const other = fromBase(abbr);
     if (other) return other;

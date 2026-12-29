@@ -6,7 +6,7 @@
 //   node scripts/build-lists.mjs           write the pages
 //   node scripts/build-lists.mjs --check   also exit 1 when a chapter uses an acronym nothing explains,
 //                                          opens another meaning than the one it spells out, two handbooks'
-//                                          lists explain one meaning differently, or sources/glossary.json or
+//                                          lists explain one meaning differently, a glossary entry leads nowhere, or sources/glossary.json or
 //                                          sources/glossary-links/ names a term the glossary lacks
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadReferences, sharedGlossary } from '../src/lib/references.mjs';
@@ -27,12 +27,13 @@ const acronyms = mergeAcronyms(Object.keys(handbooks).map((handbook) => ({ handb
 const out = new URL('src/content/shared/', root);
 mkdirSync(out, { recursive: true });
 const write = (name, title, body) => writeFileSync(new URL(`${name}.md`, out), `---\ntitle: ${title}\n---\n\n${body}\n`);
-write('glossary', 'Glossary', glossaryMarkdown(glossary.entries, names));
+write('glossary', 'Glossary', glossaryMarkdown(glossary, names));
 write('acronyms', 'Acronyms', acronymsMarkdown(acronyms, names));
 
 const several = glossary.entries.filter((e) => e.definitions.length > 1).length;
-console.log(`glossary: ${glossary.entries.length} terms, ${several} with more than one definition`);
+console.log(`glossary: ${glossary.entries.length} terms, ${several} with more than one definition, and ${glossary.see.length} other names for them`);
 for (const name of glossary.unknown) problem(`sources/glossary.json names "${name}", which is in no glossary`);
+for (const entry of glossary.deadEnds) problem(`leads nowhere: ${entry} Name its entry under "same" in sources/glossary.json`);
 
 console.log(`acronyms: ${acronyms.own.length} explained here, ${acronyms.glossary.length} by the glossary`);
 for (const c of acronyms.conflicts) problem(`explained in two ways: ${c.heading}: "${c.texts.join('" and "')}"`);

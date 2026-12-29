@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/:handbook(phak|afh|ifh|awh)/:list(glossary|acronyms)", "destination": "/:list", "permanent": true }
+    { "source": "/:handbook(phak|afh|ifh|awh)/acronyms", "destination": "/acronyms", "permanent": true },
+    { "source": "/awh/glossary", "destination": "/glossary", "permanent": true }
   ]
 }

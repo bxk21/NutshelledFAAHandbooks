@@ -18,6 +18,9 @@ export function sectionHash(headingText) {
   return `#${headingText.replace(/[^A-Za-z0-9]/g, '')}`;
 }
 
+/** The id Astro gives a heading, for a plain link to it. check-headings.mjs checks that each such link arrives. */
+export const headingId = (headingText) => headingText.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, '').replace(/ /g, '-');
+
 /**
  * Hash that opens the paragraph holding a figure. The start of the caption
  * keeps "Figure 4-1" from also matching "Figure 4-10".

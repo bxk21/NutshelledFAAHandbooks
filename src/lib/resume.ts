@@ -57,7 +57,7 @@ function places(): Record<string, Place> {
 }
 
 /** The chapter, glossary or acronym page being read; null on the home page. */
-const article = () => document.querySelector<HTMLElement>('#content > article[data-pagefind-body]');
+const article = () => document.querySelector<HTMLElement>('#content > article[data-reading]');
 const isHeading = (el: Element) => /^H[2-6]$/.test(el.tagName) && el.id !== '';
 
 function here(page: HTMLElement): Place {

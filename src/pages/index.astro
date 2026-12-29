@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import handbooks from '../../sources/handbooks.json';
 import { bookOrder, partName } from '../lib/parts.mjs';
 
-const entries = (await getCollection('handbooks')).sort((a, b) => bookOrder(a.data, b.data) || a.id.localeCompare(b.id));
+// A handbook's own glossary is reached from the shared one.
+const entries = (await getCollection('handbooks')).filter((e) => e.data.kind !== 'glossary').sort((a, b) => bookOrder(a.data, b.data) || a.id.localeCompare(b.id));
 ---
 <Base title="Home">
   <article>
